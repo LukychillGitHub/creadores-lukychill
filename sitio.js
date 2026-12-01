@@ -75,7 +75,8 @@
         '<label for="lk-n">Tu nombre</label><input class="lk-in" id="lk-n" autocomplete="name" maxlength="80">'+
         '<label for="lk-e">Tu mail</label><input class="lk-in" id="lk-e" type="email" autocomplete="email" maxlength="120">'+
         '<label for="lk-q">Tu consulta</label><textarea class="lk-in" id="lk-q" maxlength="2000" placeholder="Contame en qué te puedo ayudar"></textarea>'+
-        '<div class="lk-err" role="alert"></div><button class="lk-send" type="submit">Enviar</button></form></div>';
+        '<input type="text" name="sitio_web" id="lk-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
+'<div class="lk-err" role="alert"></div><button class="lk-send" type="submit">Enviar</button></form></div>';
       var f=ov.querySelector('form');
       f.addEventListener('submit',function(e){
         e.preventDefault();
@@ -83,6 +84,8 @@
         if(!n){er.textContent='Decime tu nombre.';return}
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er.textContent='Revisá tu mail, así te puedo responder.';return}
         if(q.length<3){er.textContent='Escribí tu consulta.';return}
+var hp=ov.querySelector('#lk-hp');if(hp&&hp.value){ov.querySelector('.lk-box').innerHTML='<div class="lk-ok"><h3 id="lk-t">¡Recibido!</h3></div>';return}
+try{var last=+localStorage.getItem('lk-contacto-t')||0;if(Date.now()-last<60000){er.textContent='Ya recibí tu mensaje. Esperá un minuto para mandar otro.';return}localStorage.setItem('lk-contacto-t',Date.now())}catch(_){}
         var bt=ov.querySelector('.lk-send');bt.disabled=true;bt.textContent='Enviando…';
         send(m,n,em,q).then(function(){
           track('contacto',{motivo:m});

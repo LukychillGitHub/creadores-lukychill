@@ -516,6 +516,12 @@ body.checkout .sec-head{margin-bottom:26px}
 .tcard .who a{color:var(--muted);text-decoration:none}
 footer .flinks{flex-wrap:wrap}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"https://creadores.lukychill.com/#lukychill","name":"Lukychill","alternateName":"LukyChill","url":"https://creadores.lukychill.com/","sameAs":["https://www.tiktok.com/@lukychill","https://www.youtube.com/lukychill","https://www.instagram.com/lukychill/","https://www.twitch.tv/lukychill","https://kick.com/lukychill","https://store.lukychill.com/"]},
+ {"@type":"WebSite","@id":"https://creadores.lukychill.com/#web","url":"https://creadores.lukychill.com/","name":"Lukychill · Edición automática para creadores","inLanguage":"es-AR","publisher":{"@id":"https://creadores.lukychill.com/#lukychill"}}
+]}
+</script>
 </head>
 <body>
 <a class="skip" href="#planes">Saltar a planes y precios</a>
@@ -1147,7 +1153,7 @@ footer .flinks{flex-wrap:wrap}
     pendiente:['Tu pago está en proceso','Apenas se acredite te escribo. Mientras tanto podés completar el diagnóstico.',1],
     error:['El pago no se completó','No se cobró nada. Podés intentarlo de nuevo cuando quieras.',0],
     cancelado:['No se activó el soporte','No se cobró nada. Podés activarlo más adelante o escribirme por el formulario.',0]}[pg];
-    if(PG){if(pg==='ok'&&window.lkTrack)window.lkTrack('compra',{currency:'ARS'});if(PG[2]){try{localStorage.removeItem(KEY)}catch(e){}cart.plan=null;cart.sup=false;render()}
+    if(PG){if(PG[2]){try{localStorage.removeItem(KEY)}catch(e){}cart.plan=null;cart.sup=false;render()}
       if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
       $('#modal-box').innerHTML=MODAL_X+(PG[2]?'<div class="modal-ic">'+ICK+'</div>':'')+'<h3 id="modal-t">'+PG[0]+'</h3><p>'+PG[1]+'</p>'+(PG[2]?'<a class="btn btn-main" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>':'');
       $('#modal').hidden=false;document.body.style.overflow='hidden';

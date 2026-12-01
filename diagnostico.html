@@ -207,6 +207,7 @@ footer a:hover{color:var(--ink)}
           </div>
         </div>
 
+        <input type="text" name="sitio_web" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err" id="err" role="alert"></p>
         <div class="acts" id="acts">
           <button class="btn btn-ghost" type="button" id="prev" hidden>Atrás</button>
@@ -284,6 +285,8 @@ footer a:hover{color:var(--ink)}
     e.preventDefault();
     if(!valid(cur))return;
     if(cur<TOTAL){go(cur+1);return}
+    if($('hp').value){go(TOTAL+1);return}
+    try{var last=+localStorage.getItem('lk-diag-t')||0;if(Date.now()-last<60000){$('err').textContent='Ya recibí tu diagnóstico. Esperá un minuto para mandar otro.';return}localStorage.setItem('lk-diag-t',Date.now())}catch(_){}
     var p=new URLSearchParams();
     vals('tipo').forEach(function(v){if(v==='Otro'){p.append('entry.'+Q.tipo.id,'__other_option__');p.append('entry.'+Q.tipo.id+'.other_option_response',otro.value.trim())}else p.append('entry.'+Q.tipo.id,v)});
     ['semana','edicion','pesa','trabajo','presupuesto'].forEach(function(n){vals(n).forEach(function(v){p.append('entry.'+Q[n].id,v)})});
