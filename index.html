@@ -1065,7 +1065,7 @@ footer .flinks{flex-wrap:wrap}
   function closeCart(){$('#drawer').hidden=true;$('#drawer-bg').hidden=true;document.body.style.overflow=''}
   var MODAL_DEFAULT=null,MODAL_X='<button type="button" class="x" data-close-modal aria-label="Cerrar">×</button>';
   // Cobro en pesos con la API de Mercado Pago (función crear-pago en Supabase). Si falla, cae al formulario.
-  var MP_API='https://tordvdesfpgahqhyvrxh.supabase.co/functions/v1/crear-pago';
+  var MP_API='/api/crear-pago';
   function pesos(n){return '$'+Math.round(n).toLocaleString('es-AR')}
   function checkoutMP(){
     var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup;
@@ -1084,7 +1084,7 @@ footer .flinks{flex-wrap:wrap}
       .catch(function(){m.innerHTML=MODAL_DEFAULT;var s='<div><span>Plan '+p.name+'</span><b>'+usd(p.price)+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':'');$('#modal-sum')&&($('#modal-sum').innerHTML=s)});
   }
   // Cobro en dólares con PayPal (botones oficiales: cuenta PayPal o tarjeta sin cuenta). Servidor: función paypal en Supabase.
-  var PP_API='https://tordvdesfpgahqhyvrxh.supabase.co/functions/v1/paypal';
+  var PP_API='/api/paypal';
   var PP_CLIENT='BAAk-I71iPAhmf9pzDyJctorVUX4kFwh9zUrQQFHC6beXIShL6WyxqiXQwFVjZXtUHKAGQHvW1U7EgHpLQ';
   var FORM_URL='diagnostico.html';
   var ppLoad=null;
