@@ -1,9 +1,9 @@
 // Crea y captura cobros de PayPal (Orders API v2) en dólares. Los montos se fijan acá, nunca en la página.
-// Al capturar se controla que el monto y el plan coincidan con PLANS; si no, la compra queda "a revisar".
+// Al capturar se controla que el monto y el producto (plan + formato) coincidan con PRECIOS; si no, la compra queda "a revisar".
 // Cada venta se registra (planilla + mails + WhatsApp) vía el Apps Script.
 // Variables de entorno: PAYPAL_SECRET (prueba), PAYPAL_LIVE_SECRET (real), MAIL_CLAVE.
 import type { Config, Context } from "@netlify/functions";
-import { PLANS, SUP, SITE, esPlan, json, origenValido, registrarVenta, permitir, demasiados } from "../lib/comun.mts";
+import { SUP, SITE, producto, leerClave, conSoporte, json, origenValido, registrarVenta, permitir, demasiados } from "../lib/comun.mts";
 
 // Client IDs (públicos). Si existe PAYPAL_LIVE_SECRET se cobra de verdad; si no, en modo prueba.
 const SANDBOX_CLIENT_ID = "BAAk-I71iPAhmf9pzDyJctorVUX4kFwh9zUrQQFHC6beXIShL6WyxqiXQwFVjZXtUHKAGQHvW1U7EgHpLQ";
@@ -72,13 +72,13 @@ export default async (req: Request, context: Context) => {
     if (!(await permitir(context.ip, "pp", limite, 600))) return demasiados();
 
     if (b.action === "create") {
-      const plan = String(b.plan || "");
-      if (!esPlan(plan)) return json({ error: "Plan inválido" }, 400);
-      const p = PLANS[plan], v = p.usd.toFixed(2);
+      const p = producto(String(b.plan || ""), String(b.fmt || "shorts"));
+      if (!p) return json({ error: "Plan inválido" }, 400);
+      const v = p.usd.toFixed(2);
       const o = await pp("/v2/checkout/orders", {
         intent: "CAPTURE",
         purchase_units: [{
-          reference_id: plan,
+          reference_id: p.clave,
           description: p.name,
           amount: { currency_code: "USD", value: v, breakdown: { item_total: { currency_code: "USD", value: v } } },
           items: [{ name: p.name, quantity: "1", unit_amount: { currency_code: "USD", value: v }, category: "DIGITAL_GOODS" }],
@@ -95,7 +95,7 @@ export default async (req: Request, context: Context) => {
       if (c.status !== "COMPLETED") return json({ status: c.status });
 
       const u = c.purchase_units?.[0] || {}, cap = u.payments?.captures?.[0] || {};
-      const plan = String(u.reference_id || ""), p = esPlan(plan) ? PLANS[plan] : undefined;
+      const plan = String(u.reference_id || ""), k = leerClave(plan), p = k ? producto(k.plan, k.fmt) : null;
       const monto = Number(cap.amount?.value), moneda = String(cap.amount?.currency_code || "");
       const cliente = {
         email: c.payer?.email_address,
@@ -108,7 +108,7 @@ export default async (req: Request, context: Context) => {
         console.error("pago sospechoso", { id, plan, monto, moneda, capStatus: cap.status });
         await registrarVenta({
           ...cliente, id: ventaId, medio: "PayPal", plan: plan || "desconocido", moneda,
-          monto: isFinite(monto) ? monto : "", soporte: false, soportePedido: b.sup === true,
+          monto: isFinite(monto) ? monto : "", soporte: false, soportePedido: b.sup === true && !!k && conSoporte(k.plan),
           alerta: "REVISAR: el monto o el plan no coinciden con los precios. No entregar hasta revisar.",
         });
         return json({ status: "REVIEW" });
@@ -117,7 +117,7 @@ export default async (req: Request, context: Context) => {
       // El soporte no se da por pagado acá: se cobra aparte, con la suscripción.
       const r = await registrarVenta({
         ...cliente, id: ventaId, medio: "PayPal", plan, moneda: "USD", monto,
-        soporte: false, soportePedido: b.sup === true,
+        soporte: false, soportePedido: b.sup === true && !!k && conSoporte(k.plan),
       });
       if (r === "error") console.error("PAGO COBRADO SIN REGISTRAR", ventaId, plan, monto, cliente.email);
       return json({ status: "COMPLETED" });

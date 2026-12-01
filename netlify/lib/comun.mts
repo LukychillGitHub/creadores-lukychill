@@ -4,14 +4,39 @@ import { getStore } from "@netlify/blobs";
 
 export const SITE = "https://creadores.lukychill.com";
 
-export const PLANS: Record<string, { name: string; usd: number }> = {
-  starter: { name: "Plan Starter – Automatización de edición", usd: 150 },
-  pro: { name: "Plan Pro – Automatización de edición", usd: 500 },
+// Precios en USD por plan y formato (Shorts = videos verticales, Horizontal = video largo de YouTube, Combo = los dos).
+// Si cambian, se cambian acá y en PRECIOS de index.html y comprar.html (la página solo muestra; el precio lo fija el servidor).
+export const PRECIOS: Record<string, Record<string, number>> = {
+  kit: { shorts: 70, horizontal: 150, combo: 200 },
+  starter: { shorts: 200, horizontal: 350, combo: 500 },
+  pro: { shorts: 500, horizontal: 700, combo: 1000 },
 };
+const NOMBRE: Record<string, string> = { kit: "KIT", starter: "Starter", pro: "Pro" };
+const FORMATO: Record<string, string> = { shorts: "Shorts", horizontal: "Horizontal", combo: "Combo" };
+// El soporte mensual se suma solo a Starter y Pro.
+export const conSoporte = (plan: string) => plan === "starter" || plan === "pro";
+
+// Solo acepta planes y formatos propios (evita trucos como "constructor" o "__proto__").
+const propio = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+export const esPlan = (k: string) => propio(PRECIOS, k);
+export const esFormato = (k: string) => propio(FORMATO, k);
+
+// Producto = plan + formato. Clave "kit-shorts", "starter-combo", etc. (va en la referencia de MP y PayPal).
+export function producto(plan: string, fmt: string) {
+  if (!esPlan(plan) || !esFormato(fmt)) return null;
+  return {
+    clave: plan + "-" + fmt,
+    name: `Plan ${NOMBRE[plan]} ${FORMATO[fmt]} – ${plan === "kit" ? "Editor Automático (descarga)" : "Automatización de edición"}`,
+    usd: PRECIOS[plan][fmt],
+  };
+}
+// Lee "kit-shorts" (o los viejos "starter" y "pro", que eran el formato Shorts).
+export function leerClave(clave: string) {
+  const [plan, fmt = "shorts"] = clave.split("-");
+  return producto(plan, fmt) ? { plan, fmt } : null;
+}
 export const SUP = { name: "Mantenimiento y soporte (mensual)", usd: 80 };
 
-// Solo acepta planes propios (evita trucos como "constructor" o "__proto__").
-export const esPlan = (k: string) => Object.prototype.hasOwnProperty.call(PLANS, k);
 
 export const json = (b: unknown, status = 200) => Response.json(b, { status });
 

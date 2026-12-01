@@ -3,10 +3,12 @@
 // vía el Apps Script. Si el registro falla, se responde error para que Mercado Pago reintente.
 // Variables de entorno: MP_ACCESS_TOKEN, MAIL_CLAVE, META_CAPI_TOKEN (opcional).
 import type { Config } from "@netlify/functions";
-import { cotizacionTarjeta, registrarVenta } from "../lib/comun.mts";
+import { cotizacionTarjeta, registrarVenta, leerClave, producto } from "../lib/comun.mts";
 
-const REF = /^(starter|pro)(-soporte)?$/;
-const PLANS_USD: Record<string, number> = { starter: 150, pro: 500 };
+// Referencia: "plan-formato" (+ "-soporte"), por ejemplo "kit-shorts" o "pro-combo-soporte".
+// Se aceptan también las viejas "starter" y "pro" (formato Shorts).
+const REF = /^(kit|starter|pro)(-(shorts|horizontal|combo))?(-soporte)?$/;
+const clavePlan = (ref: string) => ref.replace(/-soporte$/, "");
 
 // Compra en pesos para Meta (API de Conversiones). Así las ventas de Mercado Pago cuentan en los anuncios.
 const META_PIXEL = "1249866514223902";
@@ -36,7 +38,7 @@ async function avisarMeta(d: { id: string; email?: string; plan: string; moneda:
 // En pesos el monto depende del dólar del día: se marca para revisar si quedó por debajo del 80 % esperado.
 // Si no se puede verificar (sin cotización), también se marca para revisar.
 async function montoRaro(plan: string, moneda: string, monto: number) {
-  const usd = PLANS_USD[plan];
+  const k = leerClave(plan), usd = k ? producto(k.plan, k.fmt)?.usd : undefined;
   if (!usd || moneda !== "ARS" || !(monto > 0)) return true;
   try { return monto < usd * (await cotizacionTarjeta()) * 0.8; } catch { return true; }
 }
@@ -79,7 +81,7 @@ export default async (req: Request) => {
       const nombre = [p.payer?.first_name, p.payer?.last_name].filter(Boolean).join(" ") ||
         [p.additional_info?.payer?.first_name, p.additional_info?.payer?.last_name].filter(Boolean).join(" ");
       const listo = await procesar({
-        id: "mp-" + (p.order?.id || p.id), email: p.payer?.email, nombre, plan: ref.split("-")[0],
+        id: "mp-" + (p.order?.id || p.id), email: p.payer?.email, nombre, plan: clavePlan(ref),
         moneda: p.currency_id || "ARS", monto: Number(p.transaction_amount), soporte: ref.endsWith("-soporte"),
       });
       return listo ? ok() : reintentar();
@@ -90,7 +92,7 @@ export default async (req: Request) => {
       const pay = o.transactions?.payments?.[0] || {};
       const listo = await procesar({
         id: "mp-" + o.id, email: o.payer?.email, nombre: [o.payer?.first_name, o.payer?.last_name].filter(Boolean).join(" "),
-        plan: ref.split("-")[0], moneda: o.currency || "ARS",
+        plan: clavePlan(ref), moneda: o.currency || "ARS",
         monto: Number(pay.paid_amount || o.total_paid_amount || o.total_amount), soporte: ref.endsWith("-soporte"),
       });
       return listo ? ok() : reintentar();
