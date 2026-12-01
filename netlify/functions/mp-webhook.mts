@@ -1,0 +1,105 @@
+// Mercado Pago avisa acá cada pago. No se confía en lo que llega: se vuelve a consultar el pago con
+// nuestra clave. Si es una venta aprobada de un plan real, se registra (planilla + mails + WhatsApp)
+// vía el Apps Script. Si el registro falla, se responde error para que Mercado Pago reintente.
+// Variables de entorno: MP_ACCESS_TOKEN, MAIL_CLAVE, META_CAPI_TOKEN (opcional).
+import type { Config } from "@netlify/functions";
+import { cotizacionTarjeta, registrarVenta } from "../lib/comun.mts";
+
+const REF = /^(starter|pro)(-soporte)?$/;
+const PLANS_USD: Record<string, number> = { starter: 150, pro: 500 };
+
+// Compra en pesos para Meta (API de Conversiones). Así las ventas de Mercado Pago cuentan en los anuncios.
+const META_PIXEL = "1249866514223902";
+async function sha256(t: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t.trim().toLowerCase()));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function avisarMeta(d: { id: string; email?: string; plan: string; moneda: string; monto: number }) {
+  const token = Netlify.env.get("META_CAPI_TOKEN");
+  if (!token) return;
+  try {
+    const user_data: Record<string, unknown> = {};
+    if (d.email) user_data.em = [await sha256(d.email)];
+    const r = await fetch(`https://graph.facebook.com/v25.0/${META_PIXEL}/events?access_token=${encodeURIComponent(token)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: [{
+        event_name: "Purchase", event_time: Math.floor(Date.now() / 1000), event_id: d.id, action_source: "website",
+        event_source_url: "https://creadores.lukychill.com/comprar.html", user_data,
+        custom_data: { currency: d.moneda || "ARS", value: d.monto, content_name: d.plan },
+      }] }),
+    });
+    console.log("meta", r.status);
+  } catch (e) { console.error("meta", e); }
+}
+
+// En pesos el monto depende del dólar del día: se marca para revisar si quedó por debajo del 80 % esperado.
+// Si no se puede verificar (sin cotización), también se marca para revisar.
+async function montoRaro(plan: string, moneda: string, monto: number) {
+  const usd = PLANS_USD[plan];
+  if (!usd || moneda !== "ARS" || !(monto > 0)) return true;
+  try { return monto < usd * (await cotizacionTarjeta()) * 0.8; } catch { return true; }
+}
+
+type Venta = { id: string; email?: string; nombre: string; plan: string; moneda: string; monto: number; soporte: boolean };
+async function procesar(d: Venta) {
+  const raro = await montoRaro(d.plan, d.moneda, d.monto);
+  const alerta = raro ? "REVISAR: el monto es menor al esperado para este plan (o no se pudo verificar). No entregar hasta revisar." : "";
+  const r = await registrarVenta({
+    id: d.id, email: d.email, nombre: d.nombre, plan: d.plan, moneda: d.moneda, monto: d.monto,
+    soporte: false, soportePedido: d.soporte, medio: "Mercado Pago", ...(alerta ? { alerta } : {}),
+  });
+  if (r === "error") return false;
+  if (r === "nueva" && !raro) await avisarMeta(d);
+  return true;
+}
+
+export default async (req: Request) => {
+  const ok = () => new Response("ok", { status: 200 });
+  const reintentar = () => new Response("reintentar", { status: 500 });
+  const token = Netlify.env.get("MP_ACCESS_TOKEN");
+  if (!token) return reintentar();
+  const u = new URL(req.url);
+  let b: Record<string, any> = {};
+  try { b = await req.json(); } catch { /* puede venir sin cuerpo */ }
+  const tipo = String(b.type || b.topic || u.searchParams.get("type") || u.searchParams.get("topic") || "");
+  const id = String(b.data?.id || u.searchParams.get("data.id") || u.searchParams.get("id") || "");
+  if (!/^[A-Za-z0-9]{5,40}$/.test(id)) return ok();
+  const get = async (path: string) => {
+    const r = await fetch("https://api.mercadopago.com" + path, { headers: { Authorization: "Bearer " + token } });
+    if (!r.ok) { console.error("mp", path.split("/")[2], r.status); return null; }
+    return await r.json();
+  };
+  try {
+    // El mismo pedido puede avisar como "payment" y como "order": la clave es el id del pedido.
+    if (tipo === "payment" && /^\d+$/.test(id)) {
+      const p = await get("/v1/payments/" + id);
+      const ref = String(p?.external_reference || "");
+      if (!p || p.status !== "approved" || !REF.test(ref)) return ok();
+      const nombre = [p.payer?.first_name, p.payer?.last_name].filter(Boolean).join(" ") ||
+        [p.additional_info?.payer?.first_name, p.additional_info?.payer?.last_name].filter(Boolean).join(" ");
+      const listo = await procesar({
+        id: "mp-" + (p.order?.id || p.id), email: p.payer?.email, nombre, plan: ref.split("-")[0],
+        moneda: p.currency_id || "ARS", monto: Number(p.transaction_amount), soporte: ref.endsWith("-soporte"),
+      });
+      return listo ? ok() : reintentar();
+    } else if (tipo === "order") {
+      const o = await get("/v1/orders/" + id);
+      const ref = String(o?.external_reference || "");
+      if (!o || o.status !== "processed" || !REF.test(ref)) return ok();
+      const pay = o.transactions?.payments?.[0] || {};
+      const listo = await procesar({
+        id: "mp-" + o.id, email: o.payer?.email, nombre: [o.payer?.first_name, o.payer?.last_name].filter(Boolean).join(" "),
+        plan: ref.split("-")[0], moneda: o.currency || "ARS",
+        monto: Number(pay.paid_amount || o.total_paid_amount || o.total_amount), soporte: ref.endsWith("-soporte"),
+      });
+      return listo ? ok() : reintentar();
+    }
+  } catch (e) { console.error(e); return reintentar(); }
+  return ok();
+};
+
+export const config: Config = {
+  path: "/api/mp-webhook",
+  method: ["POST"],
+};

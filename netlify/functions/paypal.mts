@@ -1,0 +1,149 @@
+// Crea y captura cobros de PayPal (Orders API v2) en dólares. Los montos se fijan acá, nunca en la página.
+// Al capturar se controla que el monto y el plan coincidan con PLANS; si no, la compra queda "a revisar".
+// Cada venta se registra (planilla + mails + WhatsApp) vía el Apps Script.
+// Variables de entorno: PAYPAL_SECRET (prueba), PAYPAL_LIVE_SECRET (real), MAIL_CLAVE.
+import type { Config, Context } from "@netlify/functions";
+import { PLANS, SUP, SITE, esPlan, json, origenValido, registrarVenta, permitir, demasiados } from "../lib/comun.mts";
+
+// Client IDs (públicos). Si existe PAYPAL_LIVE_SECRET se cobra de verdad; si no, en modo prueba.
+const SANDBOX_CLIENT_ID = "BAAk-I71iPAhmf9pzDyJctorVUX4kFwh9zUrQQFHC6beXIShL6WyxqiXQwFVjZXtUHKAGQHvW1U7EgHpLQ";
+const LIVE_CLIENT_ID = "BAAUvaonxTFQO6SJpw5N7x_rqKRw8Tr8gmFvffjAsSWJ--1aWt6PuARSLo-zv2qmilzetO3UwVopfrrrYI";
+const live = () => !!Netlify.env.get("PAYPAL_LIVE_SECRET");
+const clientId = () => (live() ? LIVE_CLIENT_ID : SANDBOX_CLIENT_ID);
+const base = () => (live() ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com");
+
+async function token() {
+  const sec = live() ? Netlify.env.get("PAYPAL_LIVE_SECRET") : Netlify.env.get("PAYPAL_SECRET");
+  if (!sec) throw new Error("Falta configurar PayPal");
+  const r = await fetch(base() + "/v1/oauth2/token", {
+    method: "POST",
+    headers: { Authorization: "Basic " + btoa(clientId() + ":" + sec), "Content-Type": "application/x-www-form-urlencoded" },
+    body: "grant_type=client_credentials",
+  });
+  const d = await r.json();
+  if (!r.ok) throw new Error("PayPal auth " + r.status);
+  return d.access_token as string;
+}
+async function pp(path: string, body?: unknown) {
+  const r = await fetch(base() + path, {
+    method: body === undefined ? "GET" : "POST",
+    headers: {
+      Authorization: "Bearer " + (await token()),
+      "Content-Type": "application/json",
+      "PayPal-Request-Id": crypto.randomUUID(),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const d = await r.json();
+  if (!r.ok) throw new Error("PayPal " + r.status + ": " + (d.name || "error"));
+  return d;
+}
+
+// Plan de suscripción mensual del soporte: se busca por nombre y, si no existe, se crea una sola vez.
+let supPlan = "";
+async function supPlanId() {
+  if (supPlan) return supPlan;
+  const l = await pp("/v1/billing/plans?page_size=20");
+  const f = (l.plans || []).find((x: { name: string; status: string }) => x.name === SUP.name && x.status === "ACTIVE");
+  if (f) return (supPlan = f.id);
+  const prod = await pp("/v1/catalogs/products", { name: "Mantenimiento y soporte", type: "SERVICE", category: "SOFTWARE" });
+  const plan = await pp("/v1/billing/plans", {
+    product_id: prod.id,
+    name: SUP.name,
+    status: "ACTIVE",
+    billing_cycles: [{
+      frequency: { interval_unit: "MONTH", interval_count: 1 },
+      tenure_type: "REGULAR", sequence: 1, total_cycles: 0,
+      pricing_scheme: { fixed_price: { value: SUP.usd.toFixed(2), currency_code: "USD" } },
+    }],
+    payment_preferences: { auto_bill_outstanding: true, payment_failure_threshold: 2 },
+  });
+  return (supPlan = plan.id);
+}
+
+export default async (req: Request, context: Context) => {
+  if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
+  if (!origenValido(req)) return json({ error: "Origen no permitido" }, 403);
+  let b: Record<string, unknown> = {};
+  try { b = await req.json(); } catch { /* vacío */ }
+  try {
+    if (b.action === "config") return json({ clientId: clientId(), live: live() });
+    const limite = b.action === "capture" ? 20 : 10;
+    if (!(await permitir(context.ip, "pp", limite, 600))) return demasiados();
+
+    if (b.action === "create") {
+      const plan = String(b.plan || "");
+      if (!esPlan(plan)) return json({ error: "Plan inválido" }, 400);
+      const p = PLANS[plan], v = p.usd.toFixed(2);
+      const o = await pp("/v2/checkout/orders", {
+        intent: "CAPTURE",
+        purchase_units: [{
+          reference_id: plan,
+          description: p.name,
+          amount: { currency_code: "USD", value: v, breakdown: { item_total: { currency_code: "USD", value: v } } },
+          items: [{ name: p.name, quantity: "1", unit_amount: { currency_code: "USD", value: v }, category: "DIGITAL_GOODS" }],
+        }],
+        application_context: { brand_name: "Lukychill", shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" },
+      });
+      return json({ id: o.id });
+    }
+
+    if (b.action === "capture") {
+      const id = String(b.id || "");
+      if (!/^[A-Z0-9]{10,40}$/.test(id)) return json({ error: "Pedido inválido" }, 400);
+      const c = await pp("/v2/checkout/orders/" + id + "/capture", {});
+      if (c.status !== "COMPLETED") return json({ status: c.status });
+
+      const u = c.purchase_units?.[0] || {}, cap = u.payments?.captures?.[0] || {};
+      const plan = String(u.reference_id || ""), p = esPlan(plan) ? PLANS[plan] : undefined;
+      const monto = Number(cap.amount?.value), moneda = String(cap.amount?.currency_code || "");
+      const cliente = {
+        email: c.payer?.email_address,
+        nombre: [c.payer?.name?.given_name, c.payer?.name?.surname].filter(Boolean).join(" "),
+      };
+      const ventaId = "pp-" + (cap.id || id);
+
+      // Control: el cobro tiene que ser de un plan real, en USD y por el monto exacto que fija este servidor.
+      if (!p || moneda !== "USD" || cap.status !== "COMPLETED" || Math.abs(monto - p.usd) > 0.001) {
+        console.error("pago sospechoso", { id, plan, monto, moneda, capStatus: cap.status });
+        await registrarVenta({
+          ...cliente, id: ventaId, medio: "PayPal", plan: plan || "desconocido", moneda,
+          monto: isFinite(monto) ? monto : "", soporte: false, soportePedido: b.sup === true,
+          alerta: "REVISAR: el monto o el plan no coinciden con los precios. No entregar hasta revisar.",
+        });
+        return json({ status: "REVIEW" });
+      }
+
+      // El soporte no se da por pagado acá: se cobra aparte, con la suscripción.
+      const r = await registrarVenta({
+        ...cliente, id: ventaId, medio: "PayPal", plan, moneda: "USD", monto,
+        soporte: false, soportePedido: b.sup === true,
+      });
+      if (r === "error") console.error("PAGO COBRADO SIN REGISTRAR", ventaId, plan, monto, cliente.email);
+      return json({ status: "COMPLETED" });
+    }
+
+    if (b.action === "subscribe") {
+      const s = await pp("/v1/billing/subscriptions", {
+        plan_id: await supPlanId(),
+        application_context: {
+          brand_name: "Lukychill", locale: "es-AR", shipping_preference: "NO_SHIPPING", user_action: "SUBSCRIBE_NOW",
+          return_url: SITE + "/comprar.html?pago=soporte",
+          cancel_url: SITE + "/comprar.html?pago=cancelado",
+        },
+      });
+      const a = (s.links || []).find((x: { rel: string }) => x.rel === "approve");
+      if (!a) throw new Error("Sin link de suscripción");
+      return json({ url: a.href });
+    }
+    return json({ error: "Acción inválida" }, 400);
+  } catch (e) {
+    console.error(e);
+    return json({ error: "No se pudo procesar el pago" }, 502);
+  }
+};
+
+export const config: Config = {
+  path: "/api/paypal",
+  method: ["POST"],
+};

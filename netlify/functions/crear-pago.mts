@@ -1,0 +1,54 @@
+// Crea el cobro de Mercado Pago (Checkout Pro vía Orders API) con el precio en pesos del día (dólar tarjeta).
+// El precio lo fija este servidor: la página solo manda el nombre del plan.
+// Variable de entorno: MP_ACCESS_TOKEN.
+import type { Config, Context } from "@netlify/functions";
+import { PLANS, SUP, SITE, esPlan, json, origenValido, cotizacionTarjeta, arsDe, permitir, demasiados } from "../lib/comun.mts";
+import { mp, planSoporte } from "../lib/mp.mts";
+
+
+export default async (req: Request, context: Context) => {
+  if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
+  if (!origenValido(req)) return json({ error: "Origen no permitido" }, 403);
+  if (!(await permitir(context.ip, "mp", 10, 600))) return demasiados();
+  const token = Netlify.env.get("MP_ACCESS_TOKEN");
+  if (!token) return json({ error: "Falta configurar el cobro" }, 503);
+  let plan = "", sup = false;
+  try { const b = await req.json(); plan = String(b.plan || ""); sup = b.sup === true; } catch { /* vacío */ }
+  if (!esPlan(plan)) return json({ error: "Plan inválido" }, 400);
+  const p = PLANS[plan];
+  try {
+    const rate = await cotizacionTarjeta();
+    const ars = (usd: number) => arsDe(usd, rate);
+    const monto = ars(p.usd).toFixed(2);
+    const order = await mp("/v1/orders", {
+      type: "online",
+      processing_mode: "manual",
+      total_amount: monto,
+      external_reference: plan + (sup ? "-soporte" : ""),
+      items: [{ title: p.name, unit_price: monto, quantity: 1 }],
+      config: {
+        online: {
+          success_url: SITE + "/comprar.html?pago=ok",
+          pending_url: SITE + "/comprar.html?pago=pendiente",
+          failure_url: SITE + "/comprar.html?pago=error",
+          auto_return: "approved",
+        },
+      },
+    }, token);
+    const out: Record<string, unknown> = { pago: order.checkout_url, monto: ars(p.usd), cotizacion: rate };
+    if (sup) {
+      const sub = await planSoporte(token, ars(SUP.usd));
+      out.soporte = sub.init_point || "https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=" + sub.id;
+      out.montoSoporte = sub.auto_recurring?.transaction_amount || ars(SUP.usd);
+    }
+    return json(out);
+  } catch (e) {
+    console.error(e);
+    return json({ error: "No se pudo crear el pago" }, 502);
+  }
+};
+
+export const config: Config = {
+  path: "/api/crear-pago",
+  method: ["POST"],
+};
