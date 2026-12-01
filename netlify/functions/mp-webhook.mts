@@ -102,5 +102,4 @@ export default async (req: Request) => {
 export const config: Config = {
   path: "/api/mp-webhook",
   method: ["POST"],
-  rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };

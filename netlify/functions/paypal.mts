@@ -2,8 +2,8 @@
 // Al capturar se controla que el monto y el plan coincidan con PLANS; si no, la compra queda "a revisar".
 // Cada venta se registra (planilla + mails + WhatsApp) vía el Apps Script.
 // Variables de entorno: PAYPAL_SECRET (prueba), PAYPAL_LIVE_SECRET (real), MAIL_CLAVE.
-import type { Config } from "@netlify/functions";
-import { PLANS, SUP, SITE, esPlan, json, origenValido, registrarVenta, LIMITE } from "../lib/comun.mts";
+import type { Config, Context } from "@netlify/functions";
+import { PLANS, SUP, SITE, esPlan, json, origenValido, registrarVenta, permitir, demasiados } from "../lib/comun.mts";
 
 // Client IDs (públicos). Si existe PAYPAL_LIVE_SECRET se cobra de verdad; si no, en modo prueba.
 const SANDBOX_CLIENT_ID = "BAAk-I71iPAhmf9pzDyJctorVUX4kFwh9zUrQQFHC6beXIShL6WyxqiXQwFVjZXtUHKAGQHvW1U7EgHpLQ";
@@ -61,13 +61,15 @@ async function supPlanId() {
   return (supPlan = plan.id);
 }
 
-export default async (req: Request) => {
+export default async (req: Request, context: Context) => {
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
   if (!origenValido(req)) return json({ error: "Origen no permitido" }, 403);
   let b: Record<string, unknown> = {};
   try { b = await req.json(); } catch { /* vacío */ }
   try {
     if (b.action === "config") return json({ clientId: clientId(), live: live() });
+    const limite = b.action === "capture" ? 20 : 10;
+    if (!(await permitir(context.ip, "pp", limite, 600))) return demasiados();
 
     if (b.action === "create") {
       const plan = String(b.plan || "");
@@ -144,5 +146,4 @@ export default async (req: Request) => {
 export const config: Config = {
   path: "/api/paypal",
   method: ["POST"],
-  rateLimit: LIMITE,
 };

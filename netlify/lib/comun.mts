@@ -1,5 +1,6 @@
 // Código compartido por las funciones de cobro (fuera de netlify/functions, así no se publica como función).
 // Las claves viven en las variables de entorno de Netlify, nunca en el código.
+import { getStore } from "@netlify/blobs";
 
 export const SITE = "https://creadores.lukychill.com";
 
@@ -53,5 +54,24 @@ export async function registrarVenta(d: Record<string, unknown>): Promise<"nueva
   } catch (e) { console.error("registro", e); return "error"; }
 }
 
-// Límite de pedidos por IP que aplica Netlify antes de ejecutar la función.
-export const LIMITE = { windowLimit: 15, windowSize: 60, aggregateBy: ["ip", "domain"] as ("ip" | "domain")[] };
+// Límite de pedidos por IP. Cada pedido deja una marca en Netlify Blobs (una por pedido, sin contadores
+// compartidos) y se cuentan las marcas recientes de esa IP. Si el almacenamiento falla, deja pasar
+// (el cobro no se corta por esto) y queda en los registros.
+export async function permitir(ip: string, accion: string, max: number, segundos: number) {
+  try {
+    const store = getStore({ name: "limite-pedidos", consistency: "strong" });
+    const pref = accion + "/" + (ip || "sin-ip").replace(/[^0-9a-fA-F:.]/g, "_") + "/";
+    const ahora = Date.now();
+    const { blobs } = await store.list({ prefix: pref });
+    let recientes = 0;
+    for (const b of blobs) {
+      const t = Number(b.key.slice(pref.length).split("-")[0]);
+      if (ahora - t < segundos * 1000) recientes++;
+      else store.delete(b.key).catch(() => {});
+    }
+    if (recientes >= max) return false;
+    await store.set(pref + ahora + "-" + crypto.randomUUID().slice(0, 8), "1");
+    return true;
+  } catch (e) { console.error("limite", e); return true; }
+}
+export const demasiados = () => json({ error: "Demasiados intentos. Probá de nuevo en unos minutos." }, 429);

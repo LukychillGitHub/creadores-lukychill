@@ -1,14 +1,15 @@
 // Crea el cobro de Mercado Pago (Checkout Pro vía Orders API) con el precio en pesos del día (dólar tarjeta).
 // El precio lo fija este servidor: la página solo manda el nombre del plan.
 // Variable de entorno: MP_ACCESS_TOKEN.
-import type { Config } from "@netlify/functions";
-import { PLANS, SUP, SITE, esPlan, json, origenValido, cotizacionTarjeta, arsDe, LIMITE } from "../lib/comun.mts";
+import type { Config, Context } from "@netlify/functions";
+import { PLANS, SUP, SITE, esPlan, json, origenValido, cotizacionTarjeta, arsDe, permitir, demasiados } from "../lib/comun.mts";
 import { mp, planSoporte } from "../lib/mp.mts";
 
 
-export default async (req: Request) => {
+export default async (req: Request, context: Context) => {
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
   if (!origenValido(req)) return json({ error: "Origen no permitido" }, 403);
+  if (!(await permitir(context.ip, "mp", 10, 600))) return demasiados();
   const token = Netlify.env.get("MP_ACCESS_TOKEN");
   if (!token) return json({ error: "Falta configurar el cobro" }, 503);
   let plan = "", sup = false;
@@ -50,5 +51,4 @@ export default async (req: Request) => {
 export const config: Config = {
   path: "/api/crear-pago",
   method: ["POST"],
-  rateLimit: LIMITE,
 };
