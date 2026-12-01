@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprar · Lukychill</title>
 <meta name="robots" content="noindex">
@@ -705,7 +707,7 @@ footer .flinks{flex-wrap:wrap}
   var SUP = {name:'Mantenimiento y soporte',price:80};
   var CO=document.body.classList.contains('checkout');
   var KEY='lk-cart-v1', cart={plan:null,sup:false,cur:'usd'};
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&(saved.plan in PLANS||saved.plan===null)){cart.plan=saved.plan;cart.sup=!!saved.sup&&!!saved.plan;if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;cart.sup=!!saved.sup&&!!saved.plan;if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
 
   /* ===== Cotización del dólar (precio aproximado en pesos) ===== */
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
@@ -865,7 +867,7 @@ footer .flinks{flex-wrap:wrap}
   $('#addon-cb').addEventListener('change',function(e){if(!cart.plan){e.target.checked=false;return}cart.sup=e.target.checked;render();if(cart.sup){bump();toast('Soporte mensual agregado')}});
   $('#addon').addEventListener('click',function(){if(!cart.plan){toast('Primero elegí Starter o Pro');var pl=$('.shop .plans');pl&&pl.scrollIntoView({behavior:'smooth',block:'center'})}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;document.body.style.overflow=''}});
-  if(CO){try{var qp=new URLSearchParams(location.search).get('plan');if(qp in PLANS)cart.plan=qp}catch(e){}}
+  if(CO){try{var qp=new URLSearchParams(location.search).get('plan');if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp))cart.plan=qp}catch(e){}}
   render();
   /* Vuelta desde Mercado Pago o PayPal (?pago=ok|pendiente|error|soporte|cancelado) */
   try{var pg=new URLSearchParams(location.search).get('pago'),PG={
@@ -873,7 +875,7 @@ footer .flinks{flex-wrap:wrap}
     soporte:['¡Soporte mensual activado!','Listo, el soporte queda activo y se cobra solo cada mes. Si todavía no lo hiciste, completá el diagnóstico.',1],
     pendiente:['Tu pago está en proceso','Apenas se acredite te escribo. Mientras tanto podés completar el diagnóstico.',1],
     error:['El pago no se completó','No se cobró nada. Podés intentarlo de nuevo cuando quieras.',0],
-    cancelado:['No se activó el soporte','No se cobró nada. Podés activarlo más adelante o escribirme por el formulario.',0]}[pg];
+    cancelado:['No se activó el soporte','No se cobró nada. Podés activarlo más adelante o escribirme por el formulario.',0]};PG=pg&&Object.prototype.hasOwnProperty.call(PG,pg)?PG[pg]:null;
     if(PG){if(PG[2]){try{localStorage.removeItem(KEY)}catch(e){}cart.plan=null;cart.sup=false;render()}
       if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
       $('#modal-box').innerHTML=MODAL_X+(PG[2]?'<div class="modal-ic">'+ICK+'</div>':'')+'<h3 id="modal-t">'+PG[0]+'</h3><p>'+PG[1]+'</p>'+(PG[2]?'<a class="btn btn-main" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>':'');
