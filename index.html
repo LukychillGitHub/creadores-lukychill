@@ -43,7 +43,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;margin:0}
 h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1;font-weight:800}
 h2{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05;font-weight:800;margin-bottom:14px}
@@ -126,6 +126,27 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .real figcaption{position:absolute;left:0;top:330px;width:50%;font-size:.88rem;color:var(--muted)}
 .real figcaption b{color:var(--ink)}
 .did{display:none}
+.ejemplos{position:relative;min-width:0}
+@media (min-width:901px){.ejemplos{min-height:640px}}
+.ej-tabs{display:flex;gap:6px;justify-content:center;margin:0 auto 6px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);width:max-content;max-width:100%;position:relative;z-index:6}
+.ej-tabs button{border:0;background:transparent;color:var(--muted);font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ej-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.real[hidden]{display:none}
+.real.largo .rawcard{width:50%}
+.real.largo .wide{position:absolute;right:0;top:150px;width:74%;border-radius:16px;border:6px solid #26262e;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(1.5deg);z-index:2}
+.real.largo .wide video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;object-fit:cover}
+.real.largo .wide .label{top:-40px;left:50%}
+.real.largo .arrow{left:50%;top:110px}
+.real.largo figcaption{top:auto;bottom:0;width:100%}
+.real.largo{min-height:560px}
+@media (max-width:900px){
+  .real.largo{min-height:0}
+  .real.largo .rawcard{width:72%}
+  .real.largo .wide{position:relative;right:auto;top:auto;width:88%;margin:clamp(110px,30vw,150px) 0 0 auto;border-width:5px}
+  .real.largo .wide .label{top:10px;left:auto;right:12px;transform:none;z-index:5;font-size:.66rem;padding:4px 10px}
+  .real.largo .arrow{left:4%;top:auto;bottom:auto;margin-top:-8px}
+  .real.largo figcaption{position:static}
+}
 .phone.after .screen{background:#000}
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
 .marquee{display:flex;gap:44px;white-space:nowrap;animation:mq 30s linear infinite;width:max-content}
@@ -564,7 +585,12 @@ footer .flinks{flex-wrap:wrap}
       </div>
     </div>
 
-    <figure class="real" aria-label="Caso real: el mismo momento de un video, crudo y editado">
+    <div class="ejemplos">
+      <div class="ej-tabs" role="tablist" aria-label="Ejemplo">
+        <button type="button" role="tab" aria-selected="true" data-ej="short">Short vertical</button>
+        <button type="button" role="tab" aria-selected="false" data-ej="largo">Video largo horizontal</button>
+      </div>
+    <figure class="real short" aria-label="Caso real: el mismo momento de un video, crudo y editado">
       <div class="rawcard">
         <span class="label b">Crudo</span>
         <video src="media/wavedash-crudo.mp4" poster="media/wavedash-crudo.jpg" muted loop playsinline preload="none" data-lazy></video>
@@ -583,6 +609,23 @@ footer .flinks{flex-wrap:wrap}
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <figcaption><b>Caso real de mi canal.</b> El mismo momento del video, antes y después: el sistema armó solo el panel con los 3 pasos, los subtítulos y el encuadre vertical.</figcaption>
     </figure>
+    <figure class="real largo" aria-label="Caso real en video largo: la intro de un video de YouTube, cruda y editada" hidden>
+      <div class="rawcard">
+        <span class="label b">Crudo</span>
+        <video src="media/ia-minecraft-crudo.mp4" poster="media/ia-minecraft-crudo.jpg" muted loop playsinline preload="none" data-lazy></video>
+        <span class="rawmeta">Cámara de OBS, sin tocar</span>
+      </div>
+      <div class="wide after">
+        <span class="label a">Editado</span>
+        <video id="edv2" src="media/ia-minecraft-editado.mp4" poster="media/ia-minecraft-editado.jpg" muted loop playsinline preload="none" data-lazy></video>
+        <button class="snd" id="snd2" type="button" aria-label="Activar sonido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx2" d="M22 9l-6 6M16 9l6 6"/></svg>
+        </button>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <figcaption><b>Caso real, video largo de YouTube.</b> La intro de mi video "3 IAs crean Minecraft": de la toma a cámara, el sistema armó los subtítulos, los logos, la pantalla dividida con el prompt y las tarjetas de cada juego.</figcaption>
+    </figure>
+    </div>
   </div>
 </header>
 
@@ -999,6 +1042,9 @@ footer .flinks{flex-wrap:wrap}
   }
   var sb=document.getElementById('snd'),ev=document.getElementById('edv');
   if(sb&&ev){sb.addEventListener('click',function(){ev.muted=!ev.muted;if(!ev.muted){ev.currentTime=0;ev.play();}document.getElementById('sndx').style.display=ev.muted?'':'none';sb.setAttribute('aria-label',ev.muted?'Activar sonido':'Silenciar');});}
+  var sb2=document.getElementById('snd2'),ev2=document.getElementById('edv2');
+  if(sb2&&ev2){sb2.addEventListener('click',function(){ev2.muted=!ev2.muted;if(!ev2.muted){ev2.currentTime=0;ev2.play();}document.getElementById('sndx2').style.display=ev2.muted?'':'none';sb2.setAttribute('aria-label',ev2.muted?'Activar sonido':'Silenciar');});}
+  document.querySelectorAll('[data-ej]').forEach(function(bt){bt.addEventListener('click',function(){var k=bt.getAttribute('data-ej');document.querySelectorAll('[data-ej]').forEach(function(x){x.setAttribute('aria-selected',x===bt)});document.querySelectorAll('.ejemplos .real').forEach(function(f){var on=f.classList.contains(k);f.hidden=!on;f.querySelectorAll('video').forEach(function(v){if(on){v.play&&v.play().catch(function(){})}else{v.pause();v.muted=true}})});var x1=document.getElementById('sndx'),x2=document.getElementById('sndx2');if(x1)x1.style.display='';if(x2)x2.style.display='';});});
   /* ===== Carrito ===== */
   // ===== LINKS DE PAGO (ver guia-pagos.md) =====
   // ars = Mercado Pago (pesos): un link de pago por plan + un link de suscripción para el soporte mensual.
