@@ -1,8 +1,8 @@
 // Crea el cobro de Mercado Pago (Checkout Pro vía Orders API) con el precio en pesos del día (dólar tarjeta).
-// El precio lo fija este servidor: la página solo manda el nombre del plan.
+// El precio lo fija este servidor: la página solo manda el plan y el formato.
 // Variable de entorno: MP_ACCESS_TOKEN.
 import type { Config, Context } from "@netlify/functions";
-import { PLANS, SUP, SITE, esPlan, json, origenValido, cotizacionTarjeta, arsDe, permitir, demasiados } from "../lib/comun.mts";
+import { SUP, SITE, producto, conSoporte, json, origenValido, cotizacionTarjeta, arsDe, permitir, demasiados } from "../lib/comun.mts";
 import { mp, planSoporte } from "../lib/mp.mts";
 
 
@@ -12,10 +12,11 @@ export default async (req: Request, context: Context) => {
   if (!(await permitir(context.ip, "mp", 10, 600))) return demasiados();
   const token = Netlify.env.get("MP_ACCESS_TOKEN");
   if (!token) return json({ error: "Falta configurar el cobro" }, 503);
-  let plan = "", sup = false;
-  try { const b = await req.json(); plan = String(b.plan || ""); sup = b.sup === true; } catch { /* vacío */ }
-  if (!esPlan(plan)) return json({ error: "Plan inválido" }, 400);
-  const p = PLANS[plan];
+  let plan = "", fmt = "shorts", sup = false;
+  try { const b = await req.json(); plan = String(b.plan || ""); fmt = String(b.fmt || "shorts"); sup = b.sup === true; } catch { /* vacío */ }
+  const p = producto(plan, fmt);
+  if (!p) return json({ error: "Plan inválido" }, 400);
+  if (!conSoporte(plan)) sup = false; // el KIT no lleva soporte
   try {
     const rate = await cotizacionTarjeta();
     const ars = (usd: number) => arsDe(usd, rate);
@@ -24,7 +25,7 @@ export default async (req: Request, context: Context) => {
       type: "online",
       processing_mode: "manual",
       total_amount: monto,
-      external_reference: plan + (sup ? "-soporte" : ""),
+      external_reference: p.clave + (sup ? "-soporte" : ""),
       items: [{ title: p.name, unit_price: monto, quantity: 1 }],
       config: {
         online: {

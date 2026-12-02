@@ -1,6 +1,6 @@
 /* Lukychill · cosas compartidas por todas las páginas:
    1) Botón flotante "¿Tenés dudas?" con mini formulario de contacto (llega al Google Form "Consultas - Lukychill").
-   2) Medición de visitas (Google Analytics y píxel de Meta): se activan solas al completar los IDs. */
+   2) Medición de visitas (Google Analytics y píxel de Meta): solo se activan si la persona acepta las cookies. */
 (function(){
   'use strict';
   var GA_ID = 'G-0G12FMTX84';
@@ -16,14 +16,49 @@
     try{ if(window.fbq){ var map={compra:'Purchase',inicio_pago:'InitiateCheckout',diagnostico:'Lead',contacto:'Contact'}; window.fbq(map[ev]?'track':'trackCustom', map[ev]||ev, params||{}); } }catch(e){}
   }
   window.lkTrack = track;
-  if(GA_ID){
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(s);
-    window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',GA_ID,{anonymize_ip:true});
+  /* Analytics y el píxel solo cargan si la persona acepta las cookies (se guarda la elección). */
+  var CK='lk-cookies';
+  function leerCk(){try{return localStorage.getItem(CK)}catch(e){return null}}
+  function guardarCk(v){try{localStorage.setItem(CK,v)}catch(e){}}
+  var medicionCargada=false;
+  function cargarMedicion(){
+    if(medicionCargada) return; medicionCargada=true;
+    if(GA_ID){
+      var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',GA_ID,{anonymize_ip:true});
+    }
+    if(META_PIXEL){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init',META_PIXEL);window.fbq('track','PageView');
+    }
   }
-  if(META_PIXEL){
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init',META_PIXEL);window.fbq('track','PageView');
+  if(leerCk()==='si') cargarMedicion();
+
+  var cssCk=''+
+  '.lk-ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:65;max-width:520px;margin:0 auto;background:var(--surface,#1a1a20);color:var(--ink,#f4f2ec);border:1px solid var(--line,#2c2c35);border-radius:18px;padding:16px 18px;font:400 .92rem/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.35)}'+
+  '.lk-ck p{margin:0 0 12px}.lk-ck a{color:var(--accent,#ff6a2b)}'+
+  '.lk-ck .b{display:flex;gap:8px;flex-wrap:wrap}'+
+  '.lk-ck button{flex:1;min-width:120px;padding:11px 14px;border-radius:999px;font:700 .92rem Inter,sans-serif;cursor:pointer;border:1.5px solid var(--line,#2c2c35);background:transparent;color:var(--ink,#f4f2ec)}'+
+  '.lk-ck button.si{background:var(--accent,#ff6a2b);border-color:var(--accent,#ff6a2b);color:var(--accent-ink,#14100c)}';
+  function cartelCookies(){
+    if(document.querySelector('.lk-ck')) return;
+    var st=document.createElement('style');st.textContent=cssCk;document.head.appendChild(st);
+    var d=document.createElement('div');d.className='lk-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+    d.innerHTML='<p>Uso cookies de Google Analytics y del píxel de Meta para saber cómo se usa la página y medir mis anuncios. Solo se activan si aceptás. <a href="privacidad.html#cookies">Más info</a></p>'+
+      '<div class="b"><button type="button" class="no">Solo necesarias</button><button type="button" class="si">Aceptar</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      var si=b.classList.contains('si');guardarCk(si?'si':'no');d.remove();
+      if(si) cargarMedicion(); else if(medicionCargada) location.reload();
+    });
   }
+  window.lkCookies = cartelCookies;
+  function initCk(){
+    if(!leerCk()) cartelCookies();
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cookies]');if(a){e.preventDefault();cartelCookies()}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initCk);else initCk();
 
   /* ---------- Contacto ---------- */
   var css = ''+
