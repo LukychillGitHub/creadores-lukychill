@@ -431,6 +431,11 @@ body:has(#drawer:not([hidden])) .lk-fab{display:none!important}
 }
 @media (max-width:900px){.co-layout .plans{grid-template-columns:1fr}}
 .co-steps li[hidden]{display:none}
+#planes .sec-head{max-width:none;margin-bottom:30px}
+#planes .sec-head p{max-width:none}
+#planes .reqs{display:flex;width:100%;max-width:none;box-sizing:border-box;font-size:1rem;padding:14px 18px}
+@media (min-width:901px){#planes .reqs{align-items:center}}
+#planes .reqs svg{margin-top:0}
 @media (max-width:1000px){.shop{grid-template-columns:1fr}.summary{position:static}.trustrow{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.shop-plans .plans{grid-template-columns:1fr}body.has-cart footer{padding-bottom:96px}}
 @media (max-width:560px){.trustrow{grid-template-columns:1fr}.addon{padding:18px;gap:12px}}
