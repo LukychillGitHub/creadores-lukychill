@@ -554,6 +554,51 @@ body.checkout .sec-head{margin-bottom:26px}
 .tcard .who a{color:var(--muted);text-decoration:none}
 footer .flinks{flex-wrap:wrap}
 .fmt{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}.fmt button{flex:1;min-width:150px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;text-align:left;transition:border-color .2s,background .2s}.fmt button b{font-size:1rem}.fmt button small{color:var(--muted);font-size:.8rem}.fmt button[aria-checked="true"]{border-color:var(--accent);background:var(--glow)}.fmt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[data-fmt-solo][hidden]{display:none}
+/* ---- Celular: compra simple y fácil de comparar ---- */
+.co-mini,.plan-mas,.after-t{display:none}
+@media (max-width:760px){
+  #planes{padding-top:28px}
+  .sec-head h2{font-size:1.7rem}
+  .sec-head p:not(.reqs),#planes .sec-head .reqs{display:none}
+  .co-mini{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .co-mini span{font-size:.76rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .co-steps{margin:16px 0 14px}
+  .fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+  .fmt button{min-width:0;align-items:center;padding:10px 6px;border-radius:12px}
+  .fmt button small{display:none}
+  .shop-plans .plans{gap:12px}
+  .plans .plan.top{order:-1}
+  .plans .plan[data-plan="kit"]{order:1}
+  .plan{padding:18px 18px 16px;border-radius:18px}
+  .plan h3{font-size:1.15rem}
+  .plan h3+.for{font-size:0;min-height:0;margin-top:2px}
+  .plan h3+.for b{font-size:.88rem;color:var(--muted);font-weight:600}
+  .plan .amount{margin-top:8px}
+  .plan .per{font-size:.8rem}
+  .plan ul{margin:12px 0 4px}
+  .plan li{font-size:.88rem;margin-bottom:8px}
+  .plan li.extra{display:none}
+  .plan.abierto li.extra:not([hidden]){display:flex}
+  .plan-mas{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:0 0 12px;padding:4px 0;border:0;background:none;color:var(--accent);font:600 .86rem Inter,sans-serif;cursor:pointer}
+  .plan-mas svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .2s}
+  .plan.abierto .plan-mas svg{transform:rotate(180deg)}
+  .plan>p.for:not(:nth-of-type(1)){font-size:.78rem!important;margin:0 0 10px}
+  .plan .btn{padding:13px 18px}
+  .trustrow{grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+  .trustrow>div{padding:12px;gap:8px;font-size:0;align-items:center}
+  .trustrow>div a{font-size:.8rem}
+  .trustrow b{font-size:.8rem;margin:0;line-height:1.25}
+  .trustrow svg{width:18px;height:18px}
+  .after{margin-top:12px;padding:0;border-radius:16px}
+  .after h3{display:none}
+  .after-t{display:flex;width:100%;justify-content:space-between;align-items:center;padding:15px 16px;border:0;background:none;color:var(--ink);font:700 .95rem Inter,sans-serif;cursor:pointer}
+  .after-t svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2.5;transition:transform .2s}
+  .after.abierto .after-t svg{transform:rotate(180deg)}
+  .after ol{display:none;grid-template-columns:1fr;gap:12px;padding:0 16px 16px}
+  .after.abierto ol{display:grid}
+  .req{padding:12px 14px;font-size:.8rem;margin-top:12px}
+  #faq details:first-of-type{}
+}
 </style>
 </head>
 <body class="checkout">
@@ -575,6 +620,7 @@ footer .flinks{flex-wrap:wrap}
       <span class="eyebrow">Tu compra</span>
       <h2>Armá tu pedido.</h2>
       <p>Elegí tu plan y pagá en pesos o en dólares. El plan se paga <b>una sola vez</b> y el sistema queda tuyo. Si querés, sumá el soporte, que es lo único mensual.</p>
+      <div class="co-mini"><span>Pago único</span><span>Pesos o dólares</span><span>Cuotas con Mercado Pago</span><span>Reembolso hasta la entrega</span></div>
       <p class="reqs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Para usarlo necesitás una compu con Windows o Mac y tu suscripción a Claude (desde USD 20 por mes). En Starter y Pro lo instalo yo; el KIT lo instala Claude solo.</span></p>
     </div>
 
@@ -671,6 +717,7 @@ footer .flinks{flex-wrap:wrap}
 
 
     <div class="after reveal">
+      <button type="button" class="after-t" aria-expanded="false">Qué pasa después de pagar<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
       <h3>Qué pasa después de pagar</h3>
       <ol>
         <li><b>1</b><div><strong>Te llega la confirmación</strong><span>Un mail con tu compra y los próximos pasos. Te escribo para coordinar el arranque.</span></div></li>
@@ -975,5 +1022,29 @@ footer .flinks{flex-wrap:wrap}
 })();
 </script>
 <script src="sitio.js?v=5" defer></script>
+<script>
+/* Celular: cada plan muestra 3 puntos y "Ver todo"; "Qué pasa después de pagar" se despliega. */
+(function(){
+  var FL='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+  function recortar(){
+    document.querySelectorAll('.shop-plans .plan').forEach(function(pl){
+      var lis=[].slice.call(pl.querySelectorAll('ul li')).filter(function(li){return !li.hidden});
+      pl.querySelectorAll('ul li').forEach(function(li){li.classList.remove('extra')});
+      lis.forEach(function(li,i){if(i>=3)li.classList.add('extra')});
+      var b=pl.querySelector('.plan-mas'),n=Math.max(0,lis.length-3);
+      if(!b){b=document.createElement('button');b.type='button';b.className='plan-mas';pl.querySelector('ul').insertAdjacentElement('afterend',b)}
+      b.hidden=!n;b.innerHTML=(pl.classList.contains('abierto')?'Ver menos':'Ver todo lo que incluye (+'+n+')')+FL;
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plan-mas');
+    if(b){var pl=b.closest('.plan');pl.classList.toggle('abierto');recortar();return}
+    var t=e.target.closest('.after-t');
+    if(t){var a=t.closest('.after');a.classList.toggle('abierto');t.setAttribute('aria-expanded',a.classList.contains('abierto'));return}
+    if(e.target.closest('[data-fmt]'))setTimeout(recortar,0);
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',recortar);else recortar();
+})();
+</script>
 </body>
 </html>
