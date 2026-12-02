@@ -260,7 +260,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .step-t{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.15rem;margin:0 0 16px}
 .step-t b{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.9rem}
 .step-t .opt{font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
-.shop .plans{grid-template-columns:1fr 1fr;margin-bottom:34px}
+.shop-plans .plans{grid-template-columns:repeat(3,1fr);margin-bottom:34px}
 .plan svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .plan{transition:border-color .2s, box-shadow .2s, transform .2s}
 .plan.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),0 20px 50px var(--glow)}
@@ -402,7 +402,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop2 .2s ease;max-width:calc(100vw - 32px);text-align:center}
 @media (min-width:901px){.mbar{display:none!important}}
 @media (max-width:1000px){.shop{grid-template-columns:1fr}.summary{position:static}.trustrow{grid-template-columns:1fr 1fr}}
-@media (max-width:900px){.shop .plans{grid-template-columns:1fr}body.has-cart footer{padding-bottom:96px}}
+@media (max-width:900px){.shop-plans .plans{grid-template-columns:1fr}body.has-cart footer{padding-bottom:96px}}
 @media (max-width:560px){.trustrow{grid-template-columns:1fr}.addon{padding:18px;gap:12px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.caps span{opacity:1}}
 @media (max-width:900px){
@@ -493,7 +493,7 @@ html{scroll-padding-top:84px}
 }
 body:not(.checkout) .co-only{display:none!important}
 body:not(.checkout) .shop{grid-template-columns:1fr}
-body:not(.checkout) .shop .plans{margin-bottom:0}
+body:not(.checkout) .shop-plans .plans{margin-bottom:0}
 .co-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .co-nav-r{display:flex;align-items:center;gap:18px}
 .co-secure{display:flex;align-items:center;gap:6px;color:var(--good);font-size:.85rem;font-weight:600}
@@ -544,8 +544,7 @@ footer .flinks{flex-wrap:wrap}
     </div>
 
     <ol class="co-steps" aria-label="Pasos"><li class="on"><b>1</b>Plan</li><li><b>2</b>Soporte</li><li><b>3</b>Pago</li></ol>
-    <div class="shop">
-      <div class="shop-main">
+    <div class="shop-plans">
         <div class="step-t co-only"><b>1</b>Elegí tu plan</div>
         <div class="fmt" role="radiogroup" aria-label="Formato">
           <button type="button" data-fmt="shorts" role="radio" aria-checked="true"><b>Shorts</b><small>Reels, TikTok y Shorts</small></button>
@@ -606,7 +605,10 @@ footer .flinks{flex-wrap:wrap}
             <button class="btn btn-main pick" type="button" data-pick="pro" role="radio" aria-checked="false">Elegir Pro</button>
           </article>
         </div>
+    </div>
 
+    <div class="shop">
+      <div class="shop-main">
         <div class="co-only">
         <div class="step-t"><b>2</b>Sumá soporte mensual <span class="opt">Opcional</span></div>
         <label class="addon" id="addon">
@@ -904,7 +906,7 @@ footer .flinks{flex-wrap:wrap}
     else if(t.hasAttribute('data-close-modal')){$('#modal').hidden=true;document.body.style.overflow=''}
   });
   $('#addon-cb').addEventListener('change',function(e){if(!cart.plan||cart.plan==='kit'){e.target.checked=false;return}cart.sup=e.target.checked;render();if(cart.sup){bump();toast('Soporte mensual agregado')}});
-  $('#addon').addEventListener('click',function(){if(!cart.plan){toast('Primero elegí Starter o Pro');var pl=$('.shop .plans');pl&&pl.scrollIntoView({behavior:'smooth',block:'center'})}});
+  $('#addon').addEventListener('click',function(){if(!cart.plan){toast('Primero elegí Starter o Pro');var pl=$('.shop-plans .plans');pl&&pl.scrollIntoView({behavior:'smooth',block:'center'})}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;document.body.style.overflow=''}});
   if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}}catch(e){}}
   render();
