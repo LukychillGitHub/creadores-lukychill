@@ -31,13 +31,13 @@
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --bg:#fbf9f5; --bg2:#f3efe7; --surface:#ffffff; --surface2:#f6f2ea; --ink:#16151a; --muted:#5f5d66; --line:#e6e1d6;
-    --accent:#f05a1a; --accent2:#e0a500; --accent-ink:#ffffff; --good:#1f9d5c; --bad:#d64545;
+    --accent:#c4470e; --accent2:#e0a500; --accent-ink:#ffffff; --good:#1f9d5c; --bad:#d64545;
     --glow:rgba(240,90,26,.12);
   }
 }
 :root[data-theme="light"]{
   --bg:#fbf9f5; --bg2:#f3efe7; --surface:#ffffff; --surface2:#f6f2ea; --ink:#16151a; --muted:#5f5d66; --line:#e6e1d6;
-  --accent:#f05a1a; --accent2:#e0a500; --accent-ink:#ffffff; --good:#1f9d5c; --bad:#d64545;
+  --accent:#c4470e; --accent2:#e0a500; --accent-ink:#ffffff; --good:#1f9d5c; --bad:#d64545;
   --glow:rgba(240,90,26,.12);
 }
 *{box-sizing:border-box}
@@ -567,13 +567,13 @@ footer .flinks{flex-wrap:wrap}
     <figure class="real" aria-label="Caso real: el mismo momento de un video, crudo y editado">
       <div class="rawcard">
         <span class="label b">Crudo</span>
-        <video src="media/wavedash-crudo.mp4" poster="media/wavedash-crudo.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <video src="media/wavedash-crudo.mp4" poster="media/wavedash-crudo.jpg" muted loop playsinline preload="none" data-lazy></video>
         <span class="rawmeta">Grabación de OBS, sin tocar</span>
       </div>
       <div class="phone after">
         <span class="label a">Editado</span>
         <div class="screen">
-          <video id="edv" src="media/wavedash-editado.mp4" poster="media/wavedash-editado.jpg" autoplay muted loop playsinline preload="auto"></video>
+          <video id="edv" src="media/wavedash-editado.mp4" poster="media/wavedash-editado.jpg" muted loop playsinline preload="none" data-lazy></video>
         </div>
         <button class="snd" id="snd" type="button" aria-label="Activar sonido">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx" d="M22 9l-6 6M16 9l6 6"/></svg>
@@ -954,7 +954,7 @@ footer .flinks{flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>© 2026 Lukychill · Automatizaciones para creadores</span>
-    <span class="flinks"><a href="#planes">Planes</a><a href="#faq">Preguntas</a><a href="diagnostico.html">Diagnóstico gratis</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="reembolsos.html">Reembolsos</a><a href="arrepentimiento.html">Botón de arrepentimiento</a></span>
+    <span class="flinks"><a href="#planes">Planes</a><a href="#faq">Preguntas</a><a href="diagnostico.html">Diagnóstico gratis</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="reembolsos.html">Reembolsos</a><a href="arrepentimiento.html">Botón de arrepentimiento</a><a href="#" data-cookies>Cookies</a></span>
   </div>
 </footer>
 
@@ -1063,7 +1063,7 @@ footer .flinks{flex-wrap:wrap}
     h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?'≈ '+fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
     h+='<div class="ccrow"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i><i class="cc amex">AMEX</i><i class="cc mae">Débito</i></div>';
     h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Pago seguro y encriptado. Lo procesan PayPal o Mercado Pago: tus datos de tarjeta nunca pasan por mí. En pesos se cobra al tipo de cambio del día'+(rate?' ('+rateLabel()+'). El monto final lo confirma Mercado Pago.':'.')+'</span></div>';
-    h+='<div class="cv-note">'+ICK+'<span>'+(cart.plan==='kit'?'Pago único. Al pagar te llega un mail con el link de descarga y la guía para instalarlo.':'Pago único. Al pagar te llega un mail con los próximos pasos. Podés arrepentirte hasta la entrega, que nunca es antes del día 10.')+'</span></div>';
+    h+='<div class="cv-note">'+ICK+'<span>'+(cart.plan==='kit'?'Pago único. Al pagar te llega un mail con el link de descarga y la guía. Como es una descarga inmediata, una vez que la abrís no hay reembolso (<a href="terminos.html#kit" style="color:inherit">ver términos</a>).':'Pago único. Al pagar te llega un mail con los próximos pasos. Podés arrepentirte hasta la entrega, que nunca es antes del día 10.')+'</span></div>';
     return h;
   }
   function render(){
@@ -1216,6 +1216,10 @@ footer .flinks{flex-wrap:wrap}
   } else els.forEach(function(e){e.classList.add('in')});
 })();
 </script>
-<script src="sitio.js?v=3" defer></script>
+<script>
+(function(){var v=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){v.forEach(function(x){x.play&&x.play().catch(function(){})});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){x.play().catch(function(){})}else{x.pause()}})},{rootMargin:'200px'});v.forEach(function(x){o.observe(x)})})();
+</script>
+<script src="sitio.js?v=4" defer></script>
 </body>
 </html>
