@@ -100,6 +100,8 @@ main{position:relative;z-index:1;flex:1;padding:48px 0 72px}
 .acts{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
 .acts .btn-main{margin-left:auto}
 .acts[hidden],.priv[hidden]{display:none!important}
+.opt.nuevo{margin-top:4px;font-size:.93rem}
+.field:disabled{opacity:.55}
 .done{text-align:center;padding:12px 0}
 .done .ic{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:color-mix(in srgb,var(--good) 16%,transparent)}
 .done .ic svg{width:30px;height:30px;stroke:var(--good);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -199,6 +201,7 @@ footer a:hover{color:var(--ink)}
           <p class="hint">Así miro tus videos antes de armarte el diagnóstico.</p>
           <label class="lbl" for="perfil">Link a tu perfil principal</label>
           <input class="field" id="perfil" type="url" inputmode="url" autocomplete="url" placeholder="tiktok.com/@tucanal, instagram.com/… o youtube.com/@…" maxlength="300">
+          <label class="opt nuevo"><input type="checkbox" id="sincanal"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Todavía no tengo canal, estoy por empezar a hacer contenido</span></label>
         </div>
 
         <div class="step" data-step="8">
@@ -265,6 +268,7 @@ footer a:hover{color:var(--ink)}
     box.innerHTML=Q[n].opts.map(function(o){return '<label class="opt'+(t==='radio'?' radio':'')+'"><input type="'+t+'" name="'+n+'" value="'+esc(o)+'">'+CK+'<span>'+esc(o)+'</span></label>'}).join('');
   });
   var otro=$('tipo-otro');
+  $('sincanal').addEventListener('change',function(){var on=this.checked,pf=$('perfil');pf.disabled=on;if(on)pf.value='';pf.placeholder=on?'Sin problema: te recomiendo cómo arrancar':'tiktok.com/@tucanal, instagram.com/… o youtube.com/@…';$('err').textContent=''});
   f.addEventListener('change',function(e){
     if(e.target.name==='tipo'){var on=!!f.querySelector('input[name=tipo][value="Otro"]:checked');otro.classList.toggle('on',on);if(on&&e.target.value==='Otro'&&e.target.checked)otro.focus()}
     $('err').textContent='';
@@ -279,7 +283,7 @@ footer a:hover{color:var(--ink)}
     if(s===4&&!vals('pesa').length)m='Elegí al menos una opción.';
     if(s===5&&!vals('trabajo').length)m='Elegí una opción.';
     if(s===6&&!vals('presupuesto').length)m='Elegí una opción.';
-    if(s===7&&$('perfil').value.trim().length<4)m='Pegá el link a tu perfil.';
+    if(s===7&&!$('sincanal').checked&&$('perfil').value.trim().length<4)m='Pegá el link a tu perfil o marcá que estás por empezar.';
     if(s===8){if(!$('nombre').value.trim())m='Decime tu nombre.';else if($('contacto').value.trim().length<6)m='Dejame un WhatsApp o email para responderte.'}
     $('err').textContent=m;return !m;
   }
@@ -311,12 +315,15 @@ footer a:hover{color:var(--ink)}
     var ideas=pesa.indexOf('Ideas de videos basadas en lo que me funcionó')>-1,carr=pesa.indexOf('Hacer carruseles o miniaturas')>-1||tipo.indexOf('Carruseles o miniaturas')>-1;
     var mucho=sem==='6 o más',lento=ed==='Entre 1 y 2 horas'||ed==='Más de 2 horas';
     var solo=tr===Q.trabajo.opts[0],acomp=tr===Q.trabajo.opts[1],mant=tr===Q.trabajo.opts[2];
+    var nuevo=$('sincanal').checked;
     var plan;
     if(pr===Q.presupuesto.opts[0])plan='kit';else if(pr===Q.presupuesto.opts[1])plan='starter';else if(pr===Q.presupuesto.opts[2])plan='pro';
     else{ if(ideas||carr||mant||(mucho&&fmt==='combo'))plan='pro'; else if(acomp||lento||mucho)plan='starter'; else plan='kit'; }
     if(plan==='pro'){if(ideas)por.push('Querés ideas de videos basadas en lo que te funcionó: eso es parte del Pro.');if(carr)por.push('Querés carruseles o miniaturas: el Pro los incluye.');if(mant)por.push('Buscás que alguien lo mantenga: el Pro trae seguimiento y podés sumar el soporte mensual.');if(mucho)por.push('Publicás 6 o más videos por semana: te conviene automatizar varios tipos de video.')}
     if(plan==='starter'){if(acomp)por.push('Querés que te acompañe hasta que lo domines: en Starter lo armo a tu medida y te lo instalo.');if(lento)por.push('Hoy tardás más de una hora por video: con el sistema armado a tu estilo es donde más tiempo recuperás.')}
     if(plan==='kit'){if(solo)por.push('Preferís usarlo por tu cuenta: el KIT se instala solo con Claude siguiendo la guía.');por.push('Es la forma más económica de empezar, y si después lo querés a tu medida pasás a Starter pagando solo la diferencia.')}
+    if(nuevo&&plan==='pro'&&!(pr===Q.presupuesto.opts[2])){plan='starter';por=por.slice(0,1);por.push('Como estás por empezar, todavía no hay números de tu canal para analizar: arrancá con Starter y pasá a Pro cuando tengas tus primeros videos.')}
+    else if(nuevo)por.push('Como estás por empezar, vas a arrancar con la edición resuelta desde tu primer video.');
     if(pr&&pr!==Q.presupuesto.opts[3])por.push('Es el tipo de plan que elegiste.');
     var alt='';
     if(plan==='kit'&&(acomp||mant||lento))alt='starter';
@@ -341,7 +348,7 @@ footer a:hover{color:var(--ink)}
     var p=new URLSearchParams();
     vals('tipo').forEach(function(v){if(v==='Otro'){p.append('entry.'+Q.tipo.id,'__other_option__');p.append('entry.'+Q.tipo.id+'.other_option_response',otro.value.trim())}else p.append('entry.'+Q.tipo.id,v)});
     ['semana','edicion','pesa','trabajo','presupuesto'].forEach(function(n){vals(n).forEach(function(v){p.append('entry.'+Q[n].id,v)})});
-    p.append('entry.'+Q.perfil.id,$('perfil').value.trim());
+    p.append('entry.'+Q.perfil.id,$('sincanal').checked?'Todavía no tengo canal (estoy por empezar)'+($('perfil').value.trim()?' · '+$('perfil').value.trim():''):$('perfil').value.trim());
     var R=recomendar();
     p.append('entry.'+Q.contacto.id,$('nombre').value.trim()+' · '+$('contacto').value.trim()+' · Recomendado: '+NOM[R.plan]+' '+FMT[R.fmt]);
     var b=$('next');b.disabled=true;b.textContent='Enviando…';
