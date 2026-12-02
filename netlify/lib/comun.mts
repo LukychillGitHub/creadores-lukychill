@@ -8,7 +8,7 @@ export const SITE = "https://creadores.lukychill.com";
 // Si cambian, se cambian acá y en PRECIOS de index.html y comprar.html (la página solo muestra; el precio lo fija el servidor).
 export const PRECIOS: Record<string, Record<string, number>> = {
   kit: { shorts: 70, horizontal: 150, combo: 200 },
-  starter: { shorts: 200, horizontal: 350, combo: 500 },
+  starter: { shorts: 200, horizontal: 350, combo: 450 },
   pro: { shorts: 500, horizontal: 700, combo: 1000 },
 };
 const NOMBRE: Record<string, string> = { kit: "KIT", starter: "Starter", pro: "Pro" };
@@ -26,7 +26,7 @@ export function producto(plan: string, fmt: string) {
   if (!esPlan(plan) || !esFormato(fmt)) return null;
   return {
     clave: plan + "-" + fmt,
-    name: `Plan ${NOMBRE[plan]} ${FORMATO[fmt]} – ${plan === "kit" ? "Editor Automático (descarga)" : "Automatización de edición"}`,
+    name: `${plan === "kit" ? "KIT" : "Plan " + NOMBRE[plan]} · ${FORMATO[fmt]} – ${plan === "kit" ? "Editor Automático (descarga)" : "Automatización de edición"}`,
     usd: PRECIOS[plan][fmt],
   };
 }

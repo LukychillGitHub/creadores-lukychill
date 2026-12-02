@@ -767,11 +767,11 @@ footer .flinks{flex-wrap:wrap}
     usd: {'starter':'', 'pro':'', 'starter+soporte':'', 'pro+soporte':''}
   };
   // Precios en USD por plan y formato. Si cambian, se cambian acá y en netlify/lib/comun.mts (el servidor manda).
-  var PRECIOS = {kit:{shorts:70,horizontal:150,combo:200},starter:{shorts:200,horizontal:350,combo:500},pro:{shorts:500,horizontal:700,combo:1000}};
+  var PRECIOS = {kit:{shorts:70,horizontal:150,combo:200},starter:{shorts:200,horizontal:350,combo:450},pro:{shorts:500,horizontal:700,combo:1000}};
   var FMTS = {shorts:'Shorts',horizontal:'Horizontal',combo:'Combo'};
   var PLANS = {kit:{name:'KIT',desc:'Lo instalás vos con la guía · descarga inmediata'},starter:{name:'Starter',desc:'Tu receta armada a tu medida'},pro:{name:'Pro',desc:'Todo tu canal + ideas con datos + seguimiento'}};
   function precio(k){return PRECIOS[k][cart.fmt]}
-  function nombre(k){return PLANS[k].name+' '+FMTS[cart.fmt]}
+  function nombre(k){return (k==='kit'?'KIT':'Plan '+PLANS[k].name)+' · '+FMTS[cart.fmt]}
   var SUP = {name:'Mantenimiento y soporte',price:80};
   var CO=document.body.classList.contains('checkout');
   var KEY='lk-cart-v2', cart={plan:null,fmt:'shorts',sup:false,cur:'usd'};
@@ -803,7 +803,7 @@ footer .flinks{flex-wrap:wrap}
         '<button class="btn btn-main cv-go" type="button" disabled>Elegí un plan para continuar</button>';
     }
     var p=PLANS[cart.plan], h='<div class="cv-h"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Tu pedido</div>';
-    h+='<div class="cv-item"><div><b>Plan '+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
+    h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
     h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(precio(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
     if(rate) h+='<div class="cv-row ars-row"><span>En pesos, aprox.</span><span>'+fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
@@ -838,8 +838,8 @@ footer .flinks{flex-wrap:wrap}
     save();
   }
   function bump(){var f=$('#cartfab');if(f){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}var c=$('#cartbtn');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
-  function setPlan(k){var prev=cart.plan;cart.plan=k;if(k==='kit')cart.sup=false;render();bump();toast(prev&&prev!==k?'Cambiaste a Plan '+nombre(k):'Plan '+nombre(k)+' agregado al pedido')}
-  function setFmt(f){if(!FMTS[f]||f===cart.fmt)return;cart.fmt=f;render();if(cart.plan)toast('Formato '+FMTS[f]+': Plan '+nombre(cart.plan)+', '+usd(precio(cart.plan)))}
+  function setPlan(k){var prev=cart.plan;cart.plan=k;if(k==='kit')cart.sup=false;render();bump();toast(prev&&prev!==k?'Cambiaste a '+nombre(k):nombre(k)+' agregado al pedido')}
+  function setFmt(f){if(!FMTS[f]||f===cart.fmt)return;cart.fmt=f;render();if(cart.plan)toast('Formato '+FMTS[f]+': '+nombre(cart.plan)+', '+usd(precio(cart.plan)))}
   function openCart(){$('#drawer').hidden=false;$('#drawer-bg').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var x=$('#drawer .x');x&&x.focus()},50)}
   function closeCart(){$('#drawer').hidden=true;$('#drawer-bg').hidden=true;document.body.style.overflow=''}
   var MODAL_DEFAULT=null,MODAL_X='<button type="button" class="x" data-close-modal aria-label="Cerrar">×</button>';
@@ -856,11 +856,11 @@ footer .flinks{flex-wrap:wrap}
         if(!d.pago)throw 0;
         if(!sup||!d.soporte){window.location.href=d.pago;return}
         m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">Tu pago en 2 pasos</h3><p>Mercado Pago cobra el armado y el soporte mensual por separado. Hacé los dos pagos en este orden:</p>'+
-          '<div class="modal-sum"><div><span>Plan '+nombre(cart.plan)+'</span><b>'+pesos(d.monto)+'</b></div><div><span>'+SUP.name+'</span><b>'+pesos(d.montoSoporte)+'/mes</b></div></div>'+
+          '<div class="modal-sum"><div><span>'+nombre(cart.plan)+'</span><b>'+pesos(d.monto)+'</b></div><div><span>'+SUP.name+'</span><b>'+pesos(d.montoSoporte)+'/mes</b></div></div>'+
           '<a class="btn btn-main" href="'+d.pago+'" target="_blank" rel="noopener">1. Pagar el armado ('+pesos(d.monto)+')</a>'+
           '<a class="btn btn-ghost" style="margin-top:10px" href="'+d.soporte+'" target="_blank" rel="noopener">2. Activar el soporte mensual ('+pesos(d.montoSoporte)+'/mes)</a>';
       })
-      .catch(function(){m.innerHTML=MODAL_DEFAULT;var s='<div><span>Plan '+nombre(cart.plan)+'</span><b>'+usd(precio(cart.plan))+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':'');$('#modal-sum')&&($('#modal-sum').innerHTML=s)});
+      .catch(function(){m.innerHTML=MODAL_DEFAULT;var s='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(precio(cart.plan))+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':'');$('#modal-sum')&&($('#modal-sum').innerHTML=s)});
   }
   // Cobro en dólares con PayPal (botones oficiales: cuenta PayPal o tarjeta sin cuenta). Servidor: función paypal en Supabase.
   var PP_API='/api/paypal';
@@ -875,7 +875,7 @@ footer .flinks{flex-wrap:wrap}
   function ppCall(body){return fetch(PP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.ok?r.json():Promise.reject(r.status)})}
   function checkoutPP(){
     var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup,plan=cart.plan,fmt=cart.fmt,total=precio(cart.plan);
-    var rows='<div><span>Plan '+nombre(cart.plan)+'</span><b>'+usd(total)+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':''),sum='<div class="modal-sum">'+rows+'</div>';
+    var rows='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(total)+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':''),sum='<div class="modal-sum">'+rows+'</div>';
     m.innerHTML=MODAL_X+'<h3 id="modal-t">Pagá con PayPal o tarjeta</h3><p>Pago seguro procesado por PayPal. No hace falta tener cuenta: también podés pagar con tarjeta de débito o crédito.</p>'+sum+
       (sup?'<p style="font-size:.85em;opacity:.8">Son 2 pasos: primero pagás el armado acá y después activás el soporte mensual, que PayPal cobra solo todos los meses.</p>':'')+'<div id="pp-btns" style="margin-top:14px;min-height:50px">Cargando…</div>';
     closeCart();$('#modal').hidden=false;document.body.style.overflow='hidden';
@@ -912,7 +912,7 @@ footer .flinks{flex-wrap:wrap}
     if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
     if(cur==='ars'&&MP_API){checkoutMP();return}
     if(cur==='usd'&&PP_API){checkoutPP();return}
-    var L=PAYMENT_LINKS[cur]||{},p=PLANS[cart.plan],s='<div><span>Plan '+nombre(cart.plan)+'</span><b>'+usd(precio(cart.plan))+'</b></div>';
+    var L=PAYMENT_LINKS[cur]||{},p=PLANS[cart.plan],s='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(precio(cart.plan))+'</b></div>';
     if(cart.sup)s+='<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>';
     var url=cur==='ars'?L[cart.plan]:L[cart.plan+(cart.sup?'+soporte':'')];
     if(url&&!(cur==='ars'&&cart.sup)){window.location.href=url;return}
