@@ -462,6 +462,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .navdx{white-space:nowrap}
 .reqs{display:inline-flex;align-items:flex-start;gap:10px;margin:18px auto 0;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:.9rem;color:var(--muted);text-align:left;max-width:640px}
 .reqs svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ---- Celular: pensado para vender ---- */
+.mplanes,.mplanes-n{display:none}
+.globo{position:fixed;left:14px;bottom:14px;z-index:31;display:inline-flex;align-items:center;gap:10px;padding:13px 20px 13px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.98rem;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px var(--glow),0 4px 14px rgba(0,0,0,.25);animation:globoIn .35s ease}
+.globo[hidden]{display:none}
+.globo .gi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(20,16,12,.14)}
+.globo svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.globo small{font-weight:600;opacity:.78;font-size:.82rem}
+.globo::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--accent);opacity:0;animation:globoPulso 2.6s ease-out 1s infinite;pointer-events:none}
+@keyframes globoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes globoPulso{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.18)}}
+@media (min-width:901px){.globo{display:none!important}}
+@media (max-width:340px){.globo small{display:none}}
+@media (max-width:900px){
+  .hero .cta-row{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero .cta-row a[href="#planes"]{order:-1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 10px 30px var(--glow);font-size:1.05rem}
+  .hero .cta-row a[href="#planes"] .from{opacity:.75}
+  .hero .cta-row a[href="diagnostico.html"]{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+  .hero .dxnote{order:3}
+  .mplanes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}
+  .mplanes a{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 10px 11px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;line-height:1.2}
+  .mplanes a b{font-family:"Bricolage Grotesque",sans-serif;font-size:.98rem}
+  .mplanes a span{font-size:.72rem;color:var(--muted)}
+  .mplanes a em{font-style:normal;font-weight:800;font-size:1.05rem;margin-top:4px}
+  .mplanes a em small{font-size:.66rem;font-weight:600;color:var(--muted);margin-right:2px}
+  .mplanes a.rec{border-color:var(--accent);box-shadow:0 8px 24px var(--glow)}
+  .mplanes a.rec::before{content:"Recomendado";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .mplanes-n{display:block;font-size:.8rem;color:var(--muted);margin:6px 0 0}
+  #planes .plans .plan.top{order:-1}
+  .plan.flash{animation:planFlash 1.4s ease}
+  @keyframes planFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--accent),0 16px 40px var(--glow)}}
+  body.has-globo footer{padding-bottom:84px}
+  body:not(.has-cart) .lk-fab{bottom:16px}
+  body.en-hero:not(.has-cart) .lk-fab{display:none}
+}
 @media (max-width:480px){.navdx{padding:9px 14px;font-size:.85rem}.nd-g{display:none}}
 @media (max-width:360px){.navdx{display:none!important}}
 @media (max-width:420px){
@@ -578,6 +612,12 @@ footer .flinks{flex-wrap:wrap}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#planes">Ver planes <span class="from">desde USD 70</span></a>
       </div>
+      <nav class="mplanes" aria-label="Planes">
+        <a href="#planes" data-ir="kit"><b>KIT</b><span>Hacelo vos</span><em><small>USD</small>70</em></a>
+        <a href="#planes" data-ir="starter"><b>Starter</b><span>A tu medida</span><em><small>USD</small>200</em></a>
+        <a href="#planes" data-ir="pro" class="rec"><b>Pro</b><span>Todo tu canal</span><em><small>USD</small>500</em></a>
+      </nav>
+      <p class="mplanes-n">Pago único · cuotas con Mercado Pago</p>
       <div class="trust">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Pago único, el sistema queda tuyo</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Reembolso total hasta la entrega</span>
@@ -1002,10 +1042,7 @@ footer .flinks{flex-wrap:wrap}
   </div>
 </footer>
 
-<div class="mbar mcta" id="mcta" hidden>
-  <div class="mbar-txt"><span>Planes desde</span><b>USD 70</b></div>
-  <a class="btn btn-main" href="#planes">Ver planes</a>
-</div>
+<a class="globo" id="mcta" href="#planes" hidden aria-label="Ver planes y precios, desde USD 70"><span class="gi"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Ver planes <small>desde USD 70</small></a>
 <div class="mbar" id="mbar" hidden>
   <div class="mbar-txt"><span id="mbar-name"></span><b id="mbar-total"></b></div>
   <button class="btn btn-main" type="button" data-open-cart>Ver pedido</button>
@@ -1252,10 +1289,16 @@ footer .flinks{flex-wrap:wrap}
   /* Barra fija en celular cuando todavía no hay plan elegido */
   var mcta=$('#mcta'),heroEl=$('.hero'),planesEl=$('#planes'),planesIn=false;
   if(mcta){
-  function updMcta(){var past=heroEl?window.scrollY>heroEl.offsetHeight-80:true;mcta.hidden=!!cart.plan||!past||planesIn}
+  function updMcta(){var past=heroEl?window.scrollY>heroEl.offsetHeight*0.55:true;mcta.hidden=!!cart.plan||!past||planesIn||!!document.querySelector('.lk-ck');document.body.classList.toggle('has-globo',!mcta.hidden);document.body.classList.toggle('en-hero',!past)}
   if('IntersectionObserver' in window&&planesEl){new IntersectionObserver(function(es){planesIn=es[0].isIntersecting;updMcta()},{threshold:0}).observe(planesEl)}
   window.addEventListener('scroll',updMcta,{passive:true});document.addEventListener('click',function(){setTimeout(updMcta,0)});updMcta();
   }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-ir]');if(!a)return;
+    var c=document.querySelector('#planes .plan[data-plan="'+a.getAttribute('data-ir')+'"]');if(!c)return;
+    e.preventDefault();c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
+    if(window.lkTrack)window.lkTrack('ver_plan',{plan:a.getAttribute('data-ir'),desde:'hero_celular'});
+  });
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
@@ -1267,6 +1310,6 @@ footer .flinks{flex-wrap:wrap}
 (function(){var v=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){v.forEach(function(x){x.play&&x.play().catch(function(){})});return}
 var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){x.play().catch(function(){})}else{x.pause()}})},{rootMargin:'200px'});v.forEach(function(x){o.observe(x)})})();
 </script>
-<script src="sitio.js?v=4" defer></script>
+<script src="sitio.js?v=5" defer></script>
 </body>
 </html>
