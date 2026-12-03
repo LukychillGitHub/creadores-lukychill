@@ -140,6 +140,23 @@ try{var last=+localStorage.getItem('lk-contacto-t')||0;if(Date.now()-last<60000)
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
+  /* Planes: iguala el alto de la descripción de cada tarjeta para que los precios (Mercado Pago y PayPal)
+     queden a la misma altura en todas las tarjetas de una misma fila. En celular (una columna) no hace nada. */
+  function alinearPlanes(){
+    document.querySelectorAll('.plans').forEach(function(g){
+      var ds=[].slice.call(g.querySelectorAll('.plan > h3 + .for'));
+      ds.forEach(function(d){d.style.minHeight=''});
+      var filas={};
+      ds.forEach(function(d){var c=d.closest('.plan');if(!c||!c.offsetParent)return;var t=Math.round(c.getBoundingClientRect().top);(filas[t]=filas[t]||[]).push(d)});
+      Object.keys(filas).forEach(function(t){var f=filas[t];if(f.length<2)return;var m=0;f.forEach(function(d){m=Math.max(m,d.getBoundingClientRect().height)});f.forEach(function(d){d.style.minHeight=m+'px'})});
+    });
+  }
+  var tAl;function alinearLuego(){clearTimeout(tAl);tAl=setTimeout(alinearPlanes,60)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',alinearPlanes);else alinearPlanes();
+  window.addEventListener('resize',alinearLuego);
+  window.addEventListener('load',alinearPlanes);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alinearPlanes);
+
   /* Código de trámite para los botones de arrepentimiento y de baja (arrepentimiento.html y baja.html). */
   window.lkCodigoArrepentimiento = function(){return code('ARR')};
   window.lkCodigoTramite = code;

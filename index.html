@@ -253,6 +253,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .precios{margin:18px 0 10px;container-type:inline-size;display:grid;gap:8px}
 .pz{--c:#009ee3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 12px 10px 14px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,transparent));border:1px solid color-mix(in srgb,var(--c) 32%,transparent);box-shadow:inset 3px 0 0 var(--c)}
 .pz+.pz{--c:#ffc439}
+@container (max-width:300px){.pz{flex-direction:column;align-items:flex-start;gap:6px}.pz-l{order:0}.amount,.pz .ars{font-size:clamp(1.3rem,calc((100cqi - 30px) / 6.6),2.1rem)}}
 .pz-l{order:2;display:flex;align-items:center;flex:none}
 .pz-l .logo-mp,.pz-l .logo-pp{font-size:.72rem;padding:3px 8px 3px 4px;border:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pz-l .logo-mp i{width:15px;height:11px}.pz-l .logo-mp i::after{left:3px;top:3px;width:9px;height:3px}
@@ -1110,7 +1111,7 @@ footer .flinks{flex-wrap:wrap}
   var SUP = {name:'Mantenimiento y soporte',price:80};
   var CO=document.body.classList.contains('checkout');
   var KEY='lk-cart-v2', cart={plan:null,fmt:'shorts',sup:false,cur:'usd'};
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');/* Un pedido guardado vence a las 24 h sin tocarlo: así nadie ve un carrito con cosas que eligió hace días. */if(saved&&!(saved.t&&Date.now()-saved.t<864e5)){saved=null;localStorage.removeItem(KEY)}if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
 
   /* ===== Cotización del dólar (precio en pesos del día, mismo cálculo que el servidor) ===== */
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
@@ -1126,7 +1127,7 @@ footer .flinks{flex-wrap:wrap}
   try{var rc=JSON.parse(localStorage.getItem('lk-rate-'+DOLAR_TIPO)||'null');if(rc&&Date.now()-rc.t<6*36e5){rate=rc.v;rateDate=rc.d}}catch(e){}
   if(rate)setTimeout(applyRate,0);
   if(window.fetch){fetch('https://dolarapi.com/v1/dolares/'+DOLAR_TIPO).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.venta>0){rate=j.venta;rateDate=j.fechaActualizacion||null;try{localStorage.setItem('lk-rate-'+DOLAR_TIPO,JSON.stringify({v:rate,d:rateDate,t:Date.now()}))}catch(e){}applyRate()}}).catch(function(){})}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+  function save(){try{if(!cart.plan){localStorage.removeItem(KEY);return}var v=JSON.stringify(cart),o=JSON.parse(localStorage.getItem(KEY)||'null'),t=Date.now();if(o&&o.t){var ot=o.t;delete o.t;if(JSON.stringify(o)===v)t=ot}var c=JSON.parse(v);c.t=t;localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
   var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
   function usd(n){return 'USD '+n}
   var toastT;
@@ -1318,6 +1319,6 @@ footer .flinks{flex-wrap:wrap}
 (function(){var v=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){v.forEach(function(x){x.play&&x.play().catch(function(){})});return}
 var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){x.play().catch(function(){})}else{x.pause()}})},{rootMargin:'200px'});v.forEach(function(x){o.observe(x)})})();
 </script>
-<script src="sitio.js?v=5" defer></script>
+<script src="sitio.js?v=6" defer></script>
 </body>
 </html>
