@@ -1111,7 +1111,7 @@ footer .flinks{flex-wrap:wrap}
   var SUP = {name:'Mantenimiento y soporte',price:80};
   var CO=document.body.classList.contains('checkout');
   var KEY='lk-cart-v2', cart={plan:null,fmt:'shorts',sup:false,cur:'usd'};
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');/* Un pedido guardado vence a las 24 h sin tocarlo: así nadie ve un carrito con cosas que eligió hace días. */if(saved&&!(saved.t&&Date.now()-saved.t<864e5)){saved=null;localStorage.removeItem(KEY)}if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
 
   /* ===== Cotización del dólar (precio en pesos del día, mismo cálculo que el servidor) ===== */
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
@@ -1127,7 +1127,7 @@ footer .flinks{flex-wrap:wrap}
   try{var rc=JSON.parse(localStorage.getItem('lk-rate-'+DOLAR_TIPO)||'null');if(rc&&Date.now()-rc.t<6*36e5){rate=rc.v;rateDate=rc.d}}catch(e){}
   if(rate)setTimeout(applyRate,0);
   if(window.fetch){fetch('https://dolarapi.com/v1/dolares/'+DOLAR_TIPO).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.venta>0){rate=j.venta;rateDate=j.fechaActualizacion||null;try{localStorage.setItem('lk-rate-'+DOLAR_TIPO,JSON.stringify({v:rate,d:rateDate,t:Date.now()}))}catch(e){}applyRate()}}).catch(function(){})}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+  function save(){try{if(!cart.plan){localStorage.removeItem(KEY);return}var v=JSON.stringify(cart),o=JSON.parse(localStorage.getItem(KEY)||'null'),t=Date.now();if(o&&o.t){var ot=o.t;delete o.t;if(JSON.stringify(o)===v)t=ot}var c=JSON.parse(v);c.t=t;localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
   var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
   function usd(n){return 'USD '+n}
   var toastT;
