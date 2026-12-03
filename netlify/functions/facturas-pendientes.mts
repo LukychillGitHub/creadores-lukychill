@@ -2,12 +2,15 @@
 // y los avisos a la planilla que fallaron. Las funciones programadas no tienen URL pública.
 import type { Config } from "@netlify/functions";
 import { facturasStore, procesarFactura, reintentable, type RegFactura } from "../lib/facturas.mts";
-import { arcaConfigurado, ultimoNumero } from "../lib/arca.mts";
+import { arcaConfigurado, expoConfigurada, ultimoNumero, ultimoNumeroE } from "../lib/arca.mts";
 
 export default async () => {
   // Control de la conexión con ARCA (solo lectura: pide el último número de Factura C, no factura nada).
   if (arcaConfigurado()) {
     try { console.log("arca ok, última Factura C:", await ultimoNumero()); } catch (e) { console.error("arca: no conecta", e); }
+  }
+  if (expoConfigurada()) {
+    try { console.log("arca expo ok, última Factura E:", await ultimoNumeroE()); } catch (e) { console.error("arca expo: no conecta", e); }
   }
   const st = facturasStore();
   const { blobs } = await st.list();
