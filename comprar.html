@@ -230,13 +230,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .plan.top{border:2px solid var(--accent);box-shadow:0 20px 50px var(--glow)}
 .badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:var(--accent-ink);font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 .plan .for{color:var(--muted);font-size:.93rem;margin-top:6px;min-height:46px}
-.precios{margin:18px 0 8px;container-type:inline-size}
-.pz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:6px 0}
-.pz+.pz{border-top:1px dashed var(--line)}
+.precios{margin:18px 0 10px;container-type:inline-size;display:grid;gap:8px}
+.pz{--c:#009ee3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 12px 10px 14px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,transparent));border:1px solid color-mix(in srgb,var(--c) 32%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.pz+.pz{--c:#ffc439}
 .pz-l{order:2;display:flex;align-items:center;flex:none}
-.pz-l .logo-mp,.pz-l .logo-pp{font-size:.72rem;padding:2px 7px 2px 4px;border:1px solid var(--line)}
+.pz-l .logo-mp,.pz-l .logo-pp{font-size:.72rem;padding:3px 8px 3px 4px;border:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pz-l .logo-mp i{width:15px;height:11px}.pz-l .logo-mp i::after{left:3px;top:3px;width:9px;height:3px}
-.amount,.pz .ars{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.5rem,calc((100cqi - 125px) / 6.3),2.4rem);line-height:1.05;margin:0;color:var(--ink);white-space:nowrap}
+.amount,.pz .ars{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.4rem,calc((100cqi - 150px) / 6.3),2.3rem);line-height:1.05;margin:0;color:var(--ink);white-space:nowrap}
 .pz .ars:empty::before{content:"al dólar del día";font-family:Inter,sans-serif;font-size:.8rem;font-weight:500;color:var(--muted)}
 .amount sup{font-size:.62em;vertical-align:.32em;margin-right:3px}
 .per{color:var(--muted);font-size:.88rem}
