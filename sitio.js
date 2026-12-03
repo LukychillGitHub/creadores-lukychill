@@ -87,7 +87,7 @@
   '.lk-code{display:inline-block;font:700 1.05rem ui-monospace,monospace;letter-spacing:.04em;background:var(--bg2,#141418);border:1px dashed var(--line,#2c2c35);border-radius:10px;padding:8px 14px;margin:0 0 14px}';
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function code(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};return 'ARR-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+  function code(pre){var d=new Date(),p=function(n){return(n<10?'0':'')+n};return (typeof pre==='string'?pre:'ARR')+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 
   function send(motivo,nombre,mail,mensaje){
     var b=new URLSearchParams();
@@ -140,6 +140,7 @@ try{var last=+localStorage.getItem('lk-contacto-t')||0;if(Date.now()-last<60000)
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
-  /* Código de trámite para el botón de arrepentimiento (lo usa arrepentimiento.html). */
-  window.lkCodigoArrepentimiento = code;
+  /* Código de trámite para los botones de arrepentimiento y de baja (arrepentimiento.html y baja.html). */
+  window.lkCodigoArrepentimiento = function(){return code('ARR')};
+  window.lkCodigoTramite = code;
 })();
