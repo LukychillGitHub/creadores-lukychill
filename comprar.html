@@ -233,6 +233,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .precios{margin:18px 0 10px;container-type:inline-size;display:grid;gap:8px}
 .pz{--c:#009ee3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 12px 10px 14px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,transparent));border:1px solid color-mix(in srgb,var(--c) 32%,transparent);box-shadow:inset 3px 0 0 var(--c)}
 .pz+.pz{--c:#ffc439}
+@container (max-width:300px){.pz{flex-direction:column;align-items:flex-start;gap:6px}.pz-l{order:0}.amount,.pz .ars{font-size:clamp(1.3rem,calc((100cqi - 30px) / 6.6),2.1rem)}}
 .pz-l{order:2;display:flex;align-items:center;flex:none}
 .pz-l .logo-mp,.pz-l .logo-pp{font-size:.72rem;padding:3px 8px 3px 4px;border:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pz-l .logo-mp i{width:15px;height:11px}.pz-l .logo-mp i::after{left:3px;top:3px;width:9px;height:3px}
@@ -1029,7 +1030,7 @@ footer .flinks{flex-wrap:wrap}
   } else els.forEach(function(e){e.classList.add('in')});
 })();
 </script>
-<script src="sitio.js?v=5" defer></script>
+<script src="sitio.js?v=6" defer></script>
 <script>
 /* Celular: cada plan muestra 3 puntos y "Ver todo"; "Qué pasa después de pagar" se despliega. */
 (function(){
