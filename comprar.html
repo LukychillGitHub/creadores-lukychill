@@ -230,8 +230,15 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .plan.top{border:2px solid var(--accent);box-shadow:0 20px 50px var(--glow)}
 .badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:var(--accent-ink);font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 .plan .for{color:var(--muted);font-size:.93rem;margin-top:6px;min-height:46px}
-.amount{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1;margin:20px 0 4px}
-.amount sup{font-size:1.1rem;vertical-align:super;margin-right:4px}
+.precios{margin:18px 0 8px;container-type:inline-size}
+.pz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:6px 0}
+.pz+.pz{border-top:1px dashed var(--line)}
+.pz-l{order:2;display:flex;align-items:center;flex:none}
+.pz-l .logo-mp,.pz-l .logo-pp{font-size:.72rem;padding:2px 7px 2px 4px;border:1px solid var(--line)}
+.pz-l .logo-mp i{width:15px;height:11px}.pz-l .logo-mp i::after{left:3px;top:3px;width:9px;height:3px}
+.amount,.pz .ars{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.5rem,calc((100cqi - 125px) / 6.3),2.4rem);line-height:1.05;margin:0;color:var(--ink);white-space:nowrap}
+.pz .ars:empty::before{content:"al dólar del día";font-family:Inter,sans-serif;font-size:.8rem;font-weight:500;color:var(--muted)}
+.amount sup{font-size:.62em;vertical-align:.32em;margin-right:3px}
 .per{color:var(--muted);font-size:.88rem}
 .plan ul{list-style:none;padding:0;margin:24px 0;flex:1}
 .plan li{display:flex;gap:10px;margin-bottom:12px;font-size:.95rem}
@@ -300,8 +307,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .cv-row.big strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;color:var(--ink)}
 .cv-row.sub{color:var(--muted);font-size:.88rem}
 .cv-go{width:100%;margin-top:14px}
-.ars{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.05;color:var(--ink);margin:2px 0 4px;font-weight:800}
-.ars small{display:block;font-family:Inter,sans-serif;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:4px}
+.ars small{display:none}
 .ars-in{display:block;text-align:right;margin-top:2px;font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit}
 .cv-row.ars-row{color:var(--muted);font-size:.9rem}
 .cv-row.ars-row span:last-child{color:var(--ink);font-weight:600}
@@ -639,9 +645,8 @@ footer .flinks{flex-wrap:wrap}
           <article class="plan" data-plan="kit">
             <h3>KIT</h3>
             <p class="for"><b>Hacelo vos.</b> El editor listo para instalar: lo configurás solo con la guía.</p>
-            <div class="amount"><sup>USD</sup><span data-precio="kit">70</span></div>
+            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="70" data-ars-plan="kit"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="kit">70</span></div></div></div>
             <div class="per"><b>Pago único</b> · descarga inmediata</div>
-            <div class="ars" data-ars="70" data-ars-plan="kit" hidden></div>
             <ul>
               <li data-fmt-solo="shorts combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>4 recetas verticales: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay</li>
               <li data-fmt-solo="shorts combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Cortes, subtítulos, zooms, música y gancho inicial</li>
@@ -657,9 +662,8 @@ footer .flinks{flex-wrap:wrap}
           <article class="plan" data-plan="starter">
             <h3>Starter</h3>
             <p class="for"><b>Te lo armamos a tu medida.</b> Para creadores con un formato principal que quieren dejar de editarlo a mano.</p>
-            <div class="amount"><sup>USD</sup><span data-precio="starter">200</span></div>
+            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="200" data-ars-plan="starter"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="starter">200</span></div></div></div>
             <div class="per"><b>Pago único</b>, no es mensual · entrega entre el día 10 y el 14</div>
-            <div class="ars" data-ars="200" data-ars-plan="starter" hidden></div>
             <ul>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Diagnóstico de tu canal para elegir la receta justa</li>
               <li data-fmt-solo="shorts"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>1 receta vertical armada con tu marca: fuentes, colores y logo</li>
@@ -675,9 +679,8 @@ footer .flinks{flex-wrap:wrap}
             <span class="badge">Recomendado</span>
             <h3>Pro</h3>
             <p class="for"><b>Todo tu canal, con ideas y seguimiento.</b> Para canales con varios formatos que quieren un sistema completo y acompañamiento.</p>
-            <div class="amount"><sup>USD</sup><span data-precio="pro">500</span></div>
+            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="500" data-ars-plan="pro"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="pro">500</span></div></div></div>
             <div class="per"><b>Pago único</b>, no es mensual · entrega entre el día 14 y el 21</div>
-            <div class="ars" data-ars="500" data-ars-plan="pro" hidden></div>
             <ul>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Todo lo del Starter</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hasta 4 tipos de video del formato que elegiste</li>
@@ -833,7 +836,7 @@ footer .flinks{flex-wrap:wrap}
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
   var DOLAR_TIPO='tarjeta', DOLAR_NOMBRE={oficial:'oficial',blue:'blue',bolsa:'MEP',tarjeta:'tarjeta'}, rate=null, rateDate=null;
   function fmtArs(n){var v=Math.ceil(n*rate/100)*100;return '$ '+v.toLocaleString('es-AR')}
-  function pintarArs(el){var t=fmtArs(+el.dataset.ars)+(el.dataset.suffix||'');if(el.classList.contains('ars-in')){el.textContent=t}else{el.innerHTML='';el.appendChild(document.createTextNode(t));var sm=document.createElement('small');sm.textContent='en pesos, al dólar tarjeta de hoy';el.appendChild(sm)}el.hidden=false}
+  function pintarArs(el){var t=fmtArs(+el.dataset.ars)+(el.dataset.suffix||'');if(el.classList.contains('ars-in')){el.textContent=t}else{el.innerHTML='';el.appendChild(document.createTextNode(t));}el.hidden=false}
   function applyRate(){
     if(!rate)return;
     $$('[data-ars]').forEach(function(el){pintarArs(el)});
