@@ -4,9 +4,12 @@
   "type": "module",
   "devDependencies": {
     "@netlify/functions": "^6.1.2",
+    "@types/node-forge": "^1.3.11",
     "typescript": "^5.6.0"
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.12"
+    "@netlify/blobs": "^11.1.12",
+    "node-forge": "1.4.4",
+    "qrcode-generator": "1.4.4"
   }
 }

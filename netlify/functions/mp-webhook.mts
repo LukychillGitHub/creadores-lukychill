@@ -4,6 +4,7 @@
 // Variables de entorno: MP_ACCESS_TOKEN, MAIL_CLAVE, META_CAPI_TOKEN (opcional).
 import type { Config } from "@netlify/functions";
 import { cotizacionTarjeta, registrarVenta, guardarVentaSoporte, leerClave, producto } from "../lib/comun.mts";
+import { facturarVenta } from "../lib/facturas.mts";
 
 // Referencia: "plan-formato" (+ "-soporte"), por ejemplo "kit-shorts" o "pro-combo-soporte".
 // Se aceptan también las viejas "starter" y "pro" (formato Shorts).
@@ -53,6 +54,11 @@ async function procesar(d: Venta) {
   });
   if (r === "error") return false;
   // Si pidió soporte, se guarda para revisar cada día si activó y paga la suscripción.
+  // Factura C automática (ARCA) de lo cobrado en pesos. Si falla, queda pendiente y se reintenta cada hora.
+  if (d.moneda === "ARS" && d.monto > 0) {
+    const k = leerClave(d.plan), p = k ? producto(k.plan, k.fmt) : null;
+    await facturarVenta(d.id, { total: d.monto, email: d.email, nombre: d.nombre, detalle: p?.name || d.plan });
+  }
   if (d.soporte) await guardarVentaSoporte(d.id, { medio: "mp", email: d.email, payerId: d.payerId ? String(d.payerId) : undefined });
   if (r === "nueva" && !raro) await avisarMeta(d);
   return true;
