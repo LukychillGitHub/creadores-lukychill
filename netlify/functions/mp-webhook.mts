@@ -3,7 +3,7 @@
 // vía el Apps Script. Si el registro falla, se responde error para que Mercado Pago reintente.
 // Variables de entorno: MP_ACCESS_TOKEN, MAIL_CLAVE, META_CAPI_TOKEN (opcional).
 import type { Config } from "@netlify/functions";
-import { cotizacionTarjeta, registrarVenta, leerClave, producto } from "../lib/comun.mts";
+import { cotizacionTarjeta, registrarVenta, guardarVentaSoporte, leerClave, producto } from "../lib/comun.mts";
 
 // Referencia: "plan-formato" (+ "-soporte"), por ejemplo "kit-shorts" o "pro-combo-soporte".
 // Se aceptan también las viejas "starter" y "pro" (formato Shorts).
@@ -43,7 +43,7 @@ async function montoRaro(plan: string, moneda: string, monto: number) {
   try { return monto < usd * (await cotizacionTarjeta()) * 0.8; } catch { return true; }
 }
 
-type Venta = { id: string; email?: string; nombre: string; plan: string; moneda: string; monto: number; soporte: boolean };
+type Venta = { id: string; email?: string; payerId?: string; nombre: string; plan: string; moneda: string; monto: number; soporte: boolean };
 async function procesar(d: Venta) {
   const raro = await montoRaro(d.plan, d.moneda, d.monto);
   const alerta = raro ? "REVISAR: el monto es menor al esperado para este plan (o no se pudo verificar). No entregar hasta revisar." : "";
@@ -52,6 +52,8 @@ async function procesar(d: Venta) {
     soporte: false, soportePedido: d.soporte, medio: "Mercado Pago", ...(alerta ? { alerta } : {}),
   });
   if (r === "error") return false;
+  // Si pidió soporte, se guarda para revisar cada día si activó y paga la suscripción.
+  if (d.soporte) await guardarVentaSoporte(d.id, { medio: "mp", email: d.email, payerId: d.payerId ? String(d.payerId) : undefined });
   if (r === "nueva" && !raro) await avisarMeta(d);
   return true;
 }
@@ -81,7 +83,7 @@ export default async (req: Request) => {
       const nombre = [p.payer?.first_name, p.payer?.last_name].filter(Boolean).join(" ") ||
         [p.additional_info?.payer?.first_name, p.additional_info?.payer?.last_name].filter(Boolean).join(" ");
       const listo = await procesar({
-        id: "mp-" + (p.order?.id || p.id), email: p.payer?.email, nombre, plan: clavePlan(ref),
+        id: "mp-" + (p.order?.id || p.id), email: p.payer?.email, payerId: p.payer?.id, nombre, plan: clavePlan(ref),
         moneda: p.currency_id || "ARS", monto: Number(p.transaction_amount), soporte: ref.endsWith("-soporte"),
       });
       return listo ? ok() : reintentar();

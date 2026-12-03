@@ -1226,7 +1226,7 @@ footer .flinks{flex-wrap:wrap}
           try{localStorage.removeItem(KEY)}catch(e){}
           if(sup){
             m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">¡Armado pagado! Falta 1 paso</h3><p>Ahora activá el soporte mensual. PayPal lo cobra solo cada mes y lo podés cancelar cuando quieras desde tu cuenta.</p>'+sum+'<button class="btn btn-main" type="button" id="pp-sub">2. Activar el soporte ('+usd(SUP.price)+'/mes)</button><a class="btn btn-ghost" style="margin-top:10px" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>';
-            $('#pp-sub').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Abriendo PayPal…';ppCall({action:'subscribe'}).then(function(d){if(!d.url)throw 0;window.location.href=d.url}).catch(function(){b.disabled=false;b.textContent='No se pudo abrir. Probá de nuevo'})});
+            $('#pp-sub').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Abriendo PayPal…';ppCall({action:'subscribe',orden:data.orderID}).then(function(d){if(!d.url)throw 0;window.location.href=d.url}).catch(function(){b.disabled=false;b.textContent='No se pudo abrir. Probá de nuevo'})});
             return;
           }
           if(plan==='kit'){m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">¡Pago recibido!</h3><p>Gracias. En unos minutos te llega un mail con el link de descarga de tu KIT y la guía para instalarlo. Revisá también la carpeta de spam.</p>'+sum;return}
