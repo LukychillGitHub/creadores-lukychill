@@ -264,6 +264,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .plan ul{list-style:none;padding:0;margin:24px 0;flex:1}
 .plan li{display:flex;gap:10px;margin-bottom:12px;font-size:.95rem}
 .plan li svg{flex:none;width:18px;height:18px;color:var(--good);margin-top:3px}
+.plan li.inc-kit{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);line-height:1.4}
+.plan li.inc-kit svg{color:var(--accent)}.plan li.inc-kit small{display:block;color:var(--muted);font-size:.82em;margin-top:2px}
 .plan .btn{width:100%}
 .req{margin-top:22px;display:flex;gap:12px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:.92rem}
 .req svg{flex:none;width:20px;height:20px;color:var(--accent)}
@@ -923,7 +925,7 @@ footer .flinks{flex-wrap:wrap}
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Claude lo instala solo en tu compu y te deja OBS listo para grabar</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Guía en PDF con el glosario de los 86 comandos</li>
             </ul>
-            <p class="for" style="font-size:.82rem;margin-top:10px">No incluye armado ni soporte personal. ¿Te trabaste? Pasate a Starter pagando solo la diferencia.</p>
+            <p class="for" style="font-size:.82rem;margin-top:10px">No incluye armado ni soporte personal. Starter y Pro traen todo el KIT armado a tu medida: si te trabás, te pasás pagando solo la diferencia.</p>
             <button class="btn btn-ghost pick" type="button" data-pick="kit" role="radio" aria-checked="false">Elegir KIT</button>
           </article>
           <article class="plan" data-plan="starter">
@@ -932,8 +934,9 @@ footer .flinks{flex-wrap:wrap}
             <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="200" data-ars-plan="starter"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="starter">200</span></div></div></div>
             <div class="per"><b>Pago único</b>, no es mensual · entrega entre el día 10 y el 14</div>
             <ul>
+              <li class="inc-kit"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span><b>Todo el KIT incluido</b><small>Valor USD <span data-precio="kit">70</span>. Te lo dejamos configurado con tu estilo, sin que toques nada.</small></span></li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Diagnóstico de tu canal para elegir la receta justa</li>
-              <li data-fmt-solo="shorts"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>1 receta vertical armada con tu marca: fuentes, colores y logo</li>
+              <li data-fmt-solo="shorts"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu receta vertical principal, a medida con tu marca: fuentes, colores y logo</li>
               <li data-fmt-solo="horizontal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu receta de video largo armada con tu marca: fuentes, colores y logo</li>
               <li data-fmt-solo="combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Una receta vertical y la de video largo, armadas con tu marca</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Subtítulos, cortes, zooms y sonido con tu estilo</li>
@@ -949,7 +952,7 @@ footer .flinks{flex-wrap:wrap}
             <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="500" data-ars-plan="pro"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="pro">500</span></div></div></div>
             <div class="per"><b>Pago único</b>, no es mensual · entrega entre el día 14 y el 21</div>
             <ul>
-              <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Todo lo del Starter</li>
+              <li class="inc-kit"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span><b>Todo lo del Starter, con el KIT incluido</b><small>El KIT (valor USD <span data-precio="kit">70</span>) y el armado a medida, en todos tus tipos de video.</small></span></li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hasta 4 tipos de video del formato que elegiste</li>
               <li data-fmt-solo="combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Clips verticales sacados de tus videos largos</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Análisis de tus estadísticas y banco de ideas basado en lo que te funcionó</li>
@@ -1017,7 +1020,7 @@ footer .flinks{flex-wrap:wrap}
     <details><summary>¿Cómo se cobra el soporte mensual?</summary><p>Es opcional y lo sumás a tu plan desde el carrito. El primer mes se paga junto con el armado y después se cobra automáticamente cada mes. Lo cancelás cuando quieras y tu sistema sigue funcionando igual.</p></details>
     <details><summary>¿Cómo pago?</summary><p>Desde el carrito de esta página. En pesos con Mercado Pago (tarjeta, débito o dinero en cuenta, al dólar tarjeta del día), con las cuotas que te ofrezca Mercado Pago según tu tarjeta, o en dólares con PayPal en un solo pago. Tus datos de tarjeta los maneja la plataforma de pago, nunca pasan por mí.</p></details>
     <details><summary>¿Tengo que pagar algo más?</summary><p>Solo tu propia suscripción a Claude, la inteligencia artificial que corre el sistema (desde USD 20 por mes, se la pagás directo a Anthropic). El armado y la instalación ya están incluidos en el precio del plan.</p></details>
-    <details><summary>¿KIT, Starter o Pro?</summary><p>KIT si te animás a configurarlo solo con la guía y no necesitás ayuda personal. Starter si subís un solo tipo de video y querés dejar de editarlo a mano. Pro si tenés varios formatos o querés que el sistema también te diga qué grabar según tus números. Si dudás, el diagnóstico gratis te lo dice.</p></details>
+    <details><summary>¿KIT, Starter o Pro?</summary><p>KIT si te animás a configurarlo solo con la guía y no necesitás ayuda personal. Starter si subís un solo tipo de video y querés dejar de editarlo a mano. Pro si tenés varios formatos o querés que el sistema también te diga qué grabar según tus números. Starter y Pro incluyen todo el KIT, pero configurado a tu medida con tu estilo. Si dudás, el diagnóstico gratis te lo dice.</p></details>
     <details><summary>¿Shorts, Horizontal o Combo?</summary><p><b>Shorts</b> es para videos verticales cortos (Reels, TikTok y Shorts). <b>Horizontal</b> es para videos largos de YouTube: cortes, subtítulos, capítulos y miniatura. <b>Combo</b> trae los dos y sale más barato que comprarlos por separado. Si después querés sumar el otro formato, pasás a Combo pagando solo la diferencia.</p></details>
     <details><summary>¿El sistema es mío?</summary><p>Sí. Queda instalado en tu compu y lo usás todas las veces que quieras, sin pagar por video.</p></details>
     <details><summary>¿Tengo que darte mis contraseñas o claves?</summary><p>No. No necesitás darme contraseñas, claves ni acceso a tus cuentas. El editor trabaja con los videos que dejás en tu compu, y en el Pro el análisis lee lo público de tu canal con el link; lo de adentro (retención, CTR) sale de un archivo que descargás vos de tu panel cuando quieras. Todo queda en tu compu.</p></details>
