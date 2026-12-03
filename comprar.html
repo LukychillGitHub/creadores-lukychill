@@ -230,7 +230,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .plan.top{border:2px solid var(--accent);box-shadow:0 20px 50px var(--glow)}
 .badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:var(--accent-ink);font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 .plan .for{color:var(--muted);font-size:.93rem;margin-top:6px;min-height:46px}
-.amount{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:3rem;line-height:1;margin:20px 0 4px}
+.amount{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1;margin:20px 0 4px}
 .amount sup{font-size:1.1rem;vertical-align:super;margin-right:4px}
 .per{color:var(--muted);font-size:.88rem}
 .plan ul{list-style:none;padding:0;margin:24px 0;flex:1}
@@ -300,8 +300,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .cv-row.big strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;color:var(--ink)}
 .cv-row.sub{color:var(--muted);font-size:.88rem}
 .cv-go{width:100%;margin-top:14px}
-.ars{font-size:.84rem;color:var(--muted);margin-top:4px;font-weight:500}
-.ars-in{display:block;text-align:right;margin-top:2px;font-family:Inter,sans-serif;font-size:.78rem}
+.ars{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.05;color:var(--ink);margin:2px 0 4px;font-weight:800}
+.ars small{display:block;font-family:Inter,sans-serif;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:4px}
+.ars-in{display:block;text-align:right;margin-top:2px;font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit}
 .cv-row.ars-row{color:var(--muted);font-size:.9rem}
 .cv-row.ars-row span:last-child{color:var(--ink);font-weight:600}
 .wbtn{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;border:0;border-radius:10px;min-height:56px;padding:7px 12px;margin-bottom:9px;cursor:pointer;font:inherit;transition:filter .15s,transform .15s}
@@ -761,7 +762,10 @@ footer .flinks{flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>© 2026 Lukychill · Automatizaciones para creadores</span>
-    <span class="flinks"><a href="#planes">Planes</a><a href="#faq">Preguntas</a><a href="diagnostico.html">Diagnóstico gratis</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="reembolsos.html">Reembolsos</a><a href="arrepentimiento.html">Botón de arrepentimiento</a><a href="#" data-cookies>Cookies</a></span>
+    <span class="flinks"><a href="#planes">Planes</a><a href="#faq">Preguntas</a><a href="diagnostico.html">Diagnóstico gratis</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="reembolsos.html">Reembolsos</a><a href="arrepentimiento.html">Botón de arrepentimiento</a><a href="baja.html">Botón de baja de servicio</a><a href="#" data-cookies>Cookies</a></span>
+    <!-- DATA FISCAL (ARCA, Formulario 960/D): cuando tengas el monotributo, generá el formulario en ARCA
+         ("Data Fiscal" > sitio web), pegá adentro de este div el código que te da y sacale el atributo hidden. -->
+    <div class="datafiscal" hidden></div>
   </div>
 </footer>
 
@@ -825,13 +829,14 @@ footer .flinks{flex-wrap:wrap}
   var KEY='lk-cart-v2', cart={plan:null,fmt:'shorts',sup:false,cur:'usd'};
   try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
 
-  /* ===== Cotización del dólar (precio aproximado en pesos) ===== */
+  /* ===== Cotización del dólar (precio en pesos del día, mismo cálculo que el servidor) ===== */
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
   var DOLAR_TIPO='tarjeta', DOLAR_NOMBRE={oficial:'oficial',blue:'blue',bolsa:'MEP',tarjeta:'tarjeta'}, rate=null, rateDate=null;
   function fmtArs(n){var v=Math.ceil(n*rate/100)*100;return '$ '+v.toLocaleString('es-AR')}
+  function pintarArs(el){var t=fmtArs(+el.dataset.ars)+(el.dataset.suffix||'');if(el.classList.contains('ars-in')){el.textContent=t}else{el.innerHTML='';el.appendChild(document.createTextNode(t));var sm=document.createElement('small');sm.textContent='en pesos, al dólar tarjeta de hoy';el.appendChild(sm)}el.hidden=false}
   function applyRate(){
     if(!rate)return;
-    $$('[data-ars]').forEach(function(el){el.textContent='≈ '+fmtArs(+el.dataset.ars)+' ARS'+(el.dataset.suffix||'');el.hidden=false});
+    $$('[data-ars]').forEach(function(el){pintarArs(el)});
     render();
   }
   function rateLabel(){var d=rateDate?new Date(rateDate):null;return 'dólar '+DOLAR_NOMBRE[DOLAR_TIPO]+' venta $'+Math.round(rate).toLocaleString('es-AR')+(d&&!isNaN(d)?', '+d.toLocaleDateString('es-AR',{day:'numeric',month:'short'}):'')}
@@ -854,8 +859,8 @@ footer .flinks{flex-wrap:wrap}
     h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
     h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(precio(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
-    if(rate) h+='<div class="cv-row ars-row"><span>En pesos, aprox.</span><span>'+fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
-    if(cart.sup) h+='<div class="cv-row sub"><span>'+usd(precio(cart.plan))+' del armado (una sola vez) + primer mes de soporte</span></div><div class="cv-row sub"><span>Después</span><span>'+usd(SUP.price)+' por mes'+(rate?' (≈ '+fmtArs(SUP.price)+')':'')+'</span></div>';
+    if(rate) h+='<div class="cv-row ars-row"><span>En pesos (dólar tarjeta de hoy)</span><span>'+fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
+    if(cart.sup) h+='<div class="cv-row sub"><span>'+usd(precio(cart.plan))+' del armado (una sola vez) + primer mes de soporte</span></div><div class="cv-row sub"><span>Después</span><span>'+usd(SUP.price)+' por mes'+(rate?' ('+fmtArs(SUP.price)+')':'')+'</span></div>';
     else h+='<div class="cv-row sub"><span>Pago único, sin cargos mensuales</span></div>';
     h+='</div>';
     if(!cart.sup&&cart.plan!=='kit') h+='<div class="cv-up"><span>¿Sumás soporte mensual por '+usd(SUP.price)+'/mes?</span><button type="button" data-addsup>Sumar</button></div>';
@@ -864,7 +869,7 @@ footer .flinks{flex-wrap:wrap}
     var tot=usd(precio(cart.plan)+(cart.sup?SUP.price:0));
     h+='<div class="paywith">Pagá con</div>';
     h+='<button class="wbtn pp" type="button" data-checkout="usd" aria-label="Pagar '+tot+' con PayPal"><span class="logo-pp"><b>Pay</b><b>Pal</b></span><span class="wcur">'+tot+'</span></button>';
-    h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?'≈ '+fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
+    h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
     h+='<div class="ccrow"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i><i class="cc amex">AMEX</i><i class="cc mae">Débito</i></div>';
     h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Pago seguro y encriptado. Lo procesan PayPal o Mercado Pago: tus datos de tarjeta nunca pasan por mí. En pesos se cobra al tipo de cambio del día'+(rate?' ('+rateLabel()+'). El monto final lo confirma Mercado Pago.':'.')+'</span></div>';
     h+='<div class="cv-note">'+ICK+'<span>'+(cart.plan==='kit'?'Pago único. Al pagar te llega un mail con el link de descarga y la guía. Como es una descarga inmediata, una vez que la abrís no hay reembolso (<a href="terminos.html#kit" style="color:inherit">ver términos</a>).':'Pago único. Al pagar te llega un mail con los próximos pasos. Podés arrepentirte hasta la entrega, que nunca es antes del día 10.')+'</span></div>';
@@ -877,7 +882,7 @@ footer .flinks{flex-wrap:wrap}
     var noSup=!cart.plan||cart.plan==='kit',ad=$('#addon'),cb=$('#addon-cb');cb.disabled=noSup;cb.checked=cart.sup;ad.classList.toggle('dis',noSup);var hint=$('#addon-hint');if(hint)hint.textContent=cart.plan==='kit'?'El soporte se suma a Starter o Pro. El KIT no incluye soporte personal.':'Primero elegí Starter o Pro: el soporte se suma a un plan.';
     $$('[data-fmt]').forEach(function(b){b.setAttribute('aria-checked',b.dataset.fmt===cart.fmt)});
     $$('[data-precio]').forEach(function(el){el.textContent=PRECIOS[el.dataset.precio][cart.fmt]});
-    $$('[data-ars-plan]').forEach(function(el){el.dataset.ars=PRECIOS[el.dataset.arsPlan][cart.fmt];if(rate)el.textContent='≈ '+fmtArs(+el.dataset.ars)+' ARS'});
+    $$('[data-ars-plan]').forEach(function(el){el.dataset.ars=PRECIOS[el.dataset.arsPlan][cart.fmt];if(rate)pintarArs(el)});
     $$('[data-fmt-solo]').forEach(function(el){el.hidden=el.dataset.fmtSolo.split(' ').indexOf(cart.fmt)<0});ad.classList.toggle('on',cart.sup);
     var n=(cart.plan?1:0)+(cart.sup?1:0),badge=$('#cart-n');if(badge){badge.textContent=n;badge.hidden=!n}
     var esKit=cart.plan==='kit';if(CO){var ps=$('#paso-soporte');if(ps)ps.hidden=esKit;var ss=$('#st-sop');if(ss)ss.hidden=esKit;var pn=$('#st-pago-n');if(pn)pn.textContent=esKit?'2':'3'}
