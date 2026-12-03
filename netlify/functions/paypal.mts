@@ -3,6 +3,7 @@
 // Cada venta se registra (planilla + mails + WhatsApp) vía el Apps Script.
 // Variables de entorno: PAYPAL_SECRET (prueba), PAYPAL_LIVE_SECRET (real), MAIL_CLAVE.
 import type { Config, Context } from "@netlify/functions";
+import { facturarVenta } from "../lib/facturas.mts";
 import { SUP, SITE, producto, leerClave, conSoporte, json, origenValido, registrarVenta, guardarVentaSoporte, ventasSoporte, permitir, demasiados } from "../lib/comun.mts";
 
 // Client IDs (públicos). Si existe PAYPAL_LIVE_SECRET se cobra de verdad; si no, en modo prueba.
@@ -121,6 +122,10 @@ export default async (req: Request, context: Context) => {
         soporte: false, soportePedido,
       });
       if (r === "error") console.error("PAGO COBRADO SIN REGISTRAR", ventaId, plan, monto, cliente.email);
+      // Factura: C en dólares si el comprador es de Argentina, E (exportación) si es del exterior.
+      const pais = String(c.payer?.address?.country_code || "");
+      // En segundo plano, para no demorar la respuesta al comprador (si falla, la reintenta facturas-pendientes).
+      context.waitUntil(facturarVenta(ventaId, { total: monto, email: cliente.email, nombre: cliente.nombre, detalle: p.name, moneda: "DOL", pais }));
       if (soportePedido) {
         // Se anota la venta y el pedido de PayPal, para unir después la suscripción con esta venta.
         await guardarVentaSoporte(ventaId, { medio: "pp", email: cliente.email });
