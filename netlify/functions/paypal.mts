@@ -3,7 +3,7 @@
 // Cada venta se registra (planilla + mails + WhatsApp) vía el Apps Script.
 // Variables de entorno: PAYPAL_SECRET (prueba), PAYPAL_LIVE_SECRET (real), MAIL_CLAVE.
 import type { Config, Context } from "@netlify/functions";
-import { SUP, SITE, producto, leerClave, conSoporte, json, origenValido, registrarVenta, permitir, demasiados } from "../lib/comun.mts";
+import { SUP, SITE, producto, leerClave, conSoporte, json, origenValido, registrarVenta, guardarVentaSoporte, ventasSoporte, permitir, demasiados } from "../lib/comun.mts";
 
 // Client IDs (públicos). Si existe PAYPAL_LIVE_SECRET se cobra de verdad; si no, en modo prueba.
 const SANDBOX_CLIENT_ID = "BAAk-I71iPAhmf9pzDyJctorVUX4kFwh9zUrQQFHC6beXIShL6WyxqiXQwFVjZXtUHKAGQHvW1U7EgHpLQ";
@@ -115,17 +115,30 @@ export default async (req: Request, context: Context) => {
       }
 
       // El soporte no se da por pagado acá: se cobra aparte, con la suscripción.
+      const soportePedido = b.sup === true && !!k && conSoporte(k.plan);
       const r = await registrarVenta({
         ...cliente, id: ventaId, medio: "PayPal", plan, moneda: "USD", monto,
-        soporte: false, soportePedido: b.sup === true && !!k && conSoporte(k.plan),
+        soporte: false, soportePedido,
       });
       if (r === "error") console.error("PAGO COBRADO SIN REGISTRAR", ventaId, plan, monto, cliente.email);
+      if (soportePedido) {
+        // Se anota la venta y el pedido de PayPal, para unir después la suscripción con esta venta.
+        await guardarVentaSoporte(ventaId, { medio: "pp", email: cliente.email });
+        try { await ventasSoporte().set("pp-orden/" + id, ventaId); } catch (e) { console.error("soporte-ventas", e); }
+      }
       return json({ status: "COMPLETED" });
     }
 
     if (b.action === "subscribe") {
+      // Venta a la que pertenece esta suscripción (la página manda el id del pedido de PayPal recién pagado).
+      const orden = String(b.orden || "");
+      let ventaId = "";
+      if (/^[A-Z0-9]{10,40}$/.test(orden)) {
+        try { ventaId = String((await ventasSoporte().get("pp-orden/" + orden)) || ""); } catch (e) { console.error("soporte-ventas", e); }
+      }
       const s = await pp("/v1/billing/subscriptions", {
         plan_id: await supPlanId(),
+        ...(ventaId ? { custom_id: ventaId } : {}),
         application_context: {
           brand_name: "Lukychill", locale: "es-AR", shipping_preference: "NO_SHIPPING", user_action: "SUBSCRIBE_NOW",
           return_url: SITE + "/comprar.html?pago=soporte",
@@ -134,6 +147,7 @@ export default async (req: Request, context: Context) => {
       });
       const a = (s.links || []).find((x: { rel: string }) => x.rel === "approve");
       if (!a) throw new Error("Sin link de suscripción");
+      if (ventaId) await guardarVentaSoporte(ventaId, { medio: "pp", subs: [s.id] });
       return json({ url: a.href });
     }
     return json({ error: "Acción inválida" }, 400);

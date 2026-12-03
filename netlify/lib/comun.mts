@@ -62,9 +62,10 @@ export const arsDe = (usd: number, rate: number) => Math.ceil((usd * rate) / 100
 // que guarda cada venta una sola vez en la planilla "Ventas - creadores.lukychill.com".
 // Devuelve "nueva", "repetida" o "error".
 const MAIL_URL = "https://script.google.com/macros/s/AKfycbwi0KeyvEO8aPJEDkcDYssDVJqX2vb9WzHhS2R5ru2ABQ5UfT-Gj3Ym9qqw0XALJuH7/exec";
-export async function registrarVenta(d: Record<string, unknown>): Promise<"nueva" | "repetida" | "error"> {
+// Manda un pedido al Apps Script (con la clave) y devuelve su respuesta, o null si falló.
+export async function planilla(d: Record<string, unknown>): Promise<Record<string, any> | null> {
   const clave = Netlify.env.get("MAIL_CLAVE");
-  if (!clave) { console.error("registro: falta la variable MAIL_CLAVE"); return "error"; }
+  if (!clave) { console.error("planilla: falta la variable MAIL_CLAVE"); return null; }
   try {
     const r = await fetch(Netlify.env.get("MAIL_URL") || MAIL_URL, {
       method: "POST",
@@ -72,11 +73,33 @@ export async function registrarVenta(d: Record<string, unknown>): Promise<"nueva
       body: JSON.stringify({ ...d, clave }),
     });
     const t = await r.text();
-    let res: { ok?: boolean; repetido?: boolean; error?: string } = {};
+    let res: Record<string, any> = {};
     try { res = JSON.parse(t); } catch { /* respuesta no JSON */ }
-    if (!r.ok || !res.ok) { console.error("registro", r.status, t.slice(0, 160)); return "error"; }
-    return res.repetido ? "repetida" : "nueva";
-  } catch (e) { console.error("registro", e); return "error"; }
+    if (!r.ok || !res.ok) { console.error("planilla", r.status, t.slice(0, 160)); return null; }
+    return res;
+  } catch (e) { console.error("planilla", e); return null; }
+}
+export async function registrarVenta(d: Record<string, unknown>): Promise<"nueva" | "repetida" | "error"> {
+  const res = await planilla(d);
+  if (!res) return "error";
+  return res.repetido ? "repetida" : "nueva";
+}
+
+// Ventas que pidieron soporte: se guardan para que la tarea diaria "soporte-estado" pueda buscar
+// la suscripción de cada una y marcar en la planilla si está Activo, Sin pagar, Cancelado o Sin activar.
+// Clave = id de la venta (el mismo de la columna ID de la planilla).
+export type VentaSoporte = { medio: "mp" | "pp"; email?: string; payerId?: string; subs?: string[]; creado: string };
+export const ventasSoporte = () => getStore({ name: "soporte-ventas", consistency: "strong" });
+export async function guardarVentaSoporte(id: string, d: Partial<VentaSoporte> & { medio: "mp" | "pp" }) {
+  try {
+    const store = ventasSoporte();
+    const prev = (await store.get(id, { type: "json" })) as VentaSoporte | null;
+    const subs = [...new Set([...(prev?.subs || []), ...(d.subs || [])])];
+    await store.setJSON(id, {
+      ...prev, ...Object.fromEntries(Object.entries(d).filter(([, v]) => v !== undefined && v !== "")),
+      subs, creado: prev?.creado || new Date().toISOString(),
+    });
+  } catch (e) { console.error("soporte-ventas", id, e); }
 }
 
 // Límite de pedidos por IP. Cada pedido deja una marca en Netlify Blobs (una por pedido, sin contadores
