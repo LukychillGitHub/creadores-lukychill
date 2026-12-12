@@ -22,8 +22,19 @@ export const expoConfigurada = () => arcaConfigurado() && Number(Netlify.env.get
 const pvExpo = () => Number(Netlify.env.get("ARCA_PV_EXPO"));
 const cuit = () => String(Netlify.env.get("ARCA_CUIT") || "").replace(/\D/g, "");
 const pv = () => Number(Netlify.env.get("ARCA_PV"));
-// En las variables de Netlify los saltos de línea a veces quedan como "\n" literal.
-const pem = (k: string) => String(Netlify.env.get(k) || "").replace(/\\n/g, "\n").trim();
+// Normaliza un PEM pegado en Netlify: acepta saltos de línea reales, "\\n" literales, espacios en lugar de saltos,
+// comillas alrededor o solo el bloque base64 sin encabezado. Siempre devuelve el formato estándar (líneas de 64).
+const pem = (k: string) => {
+  let v = String(Netlify.env.get(k) || "").replace(/\\r/g, "").replace(/\\n/g, "\n").trim().replace(/^["']|["']$/g, "");
+  const m = v.match(/-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/);
+  let tipo: string, cuerpo: string;
+  if (m) { tipo = m[1]; cuerpo = m[2]; }
+  else { tipo = k === "ARCA_CERT" ? "CERTIFICATE" : "PRIVATE KEY"; cuerpo = v; }
+  cuerpo = cuerpo.replace(/[^A-Za-z0-9+/=]/g, "");
+  if (k === "ARCA_KEY" && !/PRIVATE KEY/.test(tipo)) throw new Error(`ARCA_KEY no es una clave privada (es "${tipo}")`);
+  if (!m && k === "ARCA_KEY" && !cuerpo.slice(0, 48).includes("BgkqhkiG9w0BAQEFAAS")) tipo = "RSA PRIVATE KEY"; // PKCS#1 sin encabezado
+  return `-----BEGIN ${tipo}-----\n${cuerpo.match(/.{1,64}/g)?.join("\n") || ""}\n-----END ${tipo}-----`;
+};
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const desesc = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
