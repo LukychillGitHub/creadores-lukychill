@@ -4,6 +4,7 @@
 import type { Config, Context } from "@netlify/functions";
 import { SUP, SITE, producto, conSoporte, json, origenValido, cotizacionTarjeta, arsDe, permitir, demasiados } from "../lib/comun.mts";
 import { mp, planSoporte } from "../lib/mp.mts";
+import { reservarCupon } from "../lib/cupones.mts";
 
 
 export default async (req: Request, context: Context) => {
@@ -12,20 +13,32 @@ export default async (req: Request, context: Context) => {
   if (!(await permitir(context.ip, "mp", 10, 600))) return demasiados();
   const token = Netlify.env.get("MP_ACCESS_TOKEN");
   if (!token) return json({ error: "Falta configurar el cobro" }, 503);
-  let plan = "", fmt = "shorts", sup = false;
-  try { const b = await req.json(); plan = String(b.plan || ""); fmt = String(b.fmt || "shorts"); sup = b.sup === true; } catch { /* vacío */ }
+  let plan = "", fmt = "shorts", sup = false, cupon = "", email = "";
+  try {
+    const b = await req.json(); plan = String(b.plan || ""); fmt = String(b.fmt || "shorts"); sup = b.sup === true;
+    cupon = String(b.cupon || ""); email = String(b.email || "");
+  } catch { /* vacío */ }
   const p = producto(plan, fmt);
   if (!p) return json({ error: "Plan inválido" }, 400);
   if (!conSoporte(plan)) sup = false; // el KIT no lleva soporte
+  // Cupón: se reserva un cupo y el precio con descuento lo calcula el servidor (el soporte mensual no lleva descuento).
+  let usd = p.usd, ref = p.clave;
+  if (cupon) {
+    try {
+      const c = await reservarCupon(cupon, email, plan, fmt, p.usd);
+      if (!c.ok) return json({ error: c.error, cupon: true }, c.status || 409);
+      usd = c.usd; ref = p.clave + "-c-" + c.res;
+    } catch (e) { console.error("cupon", e); return json({ error: "No se pudo aplicar el cupón. Probá de nuevo.", cupon: true }, 502); }
+  }
   try {
     const rate = await cotizacionTarjeta();
     const ars = (usd: number) => arsDe(usd, rate);
-    const monto = ars(p.usd).toFixed(2);
+    const monto = ars(usd).toFixed(2);
     const order = await mp("/v1/orders", {
       type: "online",
       processing_mode: "manual",
       total_amount: monto,
-      external_reference: p.clave + (sup ? "-soporte" : ""),
+      external_reference: ref + (sup ? "-soporte" : ""),
       items: [{ title: p.name, unit_price: monto, quantity: 1 }],
       config: {
         online: {
@@ -36,7 +49,7 @@ export default async (req: Request, context: Context) => {
         },
       },
     }, token);
-    const out: Record<string, unknown> = { pago: order.checkout_url, monto: ars(p.usd), cotizacion: rate };
+    const out: Record<string, unknown> = { pago: order.checkout_url, monto: ars(usd), cotizacion: rate };
     if (sup) {
       const sub = await planSoporte(token, ars(SUP.usd));
       out.soporte = sub.init_point || "https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=" + sub.id;
