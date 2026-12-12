@@ -370,6 +370,19 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .cv-go[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .cv-note{font-size:.78rem;color:var(--muted);margin-top:12px;display:flex;gap:7px;align-items:flex-start}
 .cv-note svg{flex:none;width:14px;height:14px;margin-top:2px;fill:none;stroke:var(--good);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cv-cup{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.9rem}
+.cv-cup>button.cup-t{background:none;border:0;padding:4px 0;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cup-f{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+.cup-f input{min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);font:inherit;font-size:.95rem}
+.cup-f input:focus{outline:none;border-color:var(--accent)}
+.cup-f button{padding:11px 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cup-f button:disabled{opacity:.5;cursor:wait}
+.cup-msg{margin:8px 0 0;font-size:.85rem;color:var(--bad)}
+.cup-msg:empty{display:none}
+.cup-ayuda{display:block;margin-top:6px;color:var(--muted);font-size:.8rem}
+.cv-row.cup-ok{color:var(--good);font-weight:600}
+.cv-row.cup-ok button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.82rem;margin-left:8px}
+@media (max-width:480px){.cup-f{grid-template-columns:1fr}}
 .cv-up{margin-top:12px;background:var(--glow);border-radius:12px;padding:10px 12px;font-size:.84rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cv-up button{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:5px 11px;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap}
 .trustrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
@@ -830,11 +843,15 @@ footer .flinks{flex-wrap:wrap}
   var FMTS = {shorts:'Shorts',horizontal:'Horizontal',combo:'Combo'};
   var PLANS = {kit:{name:'KIT',desc:'Lo instalás vos con la guía · descarga inmediata'},starter:{name:'Starter',desc:'Tu receta armada a tu medida'},pro:{name:'Pro',desc:'Todo tu canal + ideas con datos + seguimiento'}};
   function precio(k){return PRECIOS[k][cart.fmt]}
+  /* Cupón: el precio con descuento se calcula igual en el servidor, que es el que cobra. Acá solo se muestra. */
+  function final(k){var b=precio(k);return cart.cupon?Math.round(b*(100-cart.cupon.pct))/100:b}
+  var cupUI={open:false,c:'',e:'',msg:'',busy:false};
+  function escH(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function nombre(k){return (k==='kit'?'KIT':'Plan '+PLANS[k].name)+' · '+FMTS[cart.fmt]}
   var SUP = {name:'Mantenimiento y soporte',price:80};
   var CO=document.body.classList.contains('checkout');
   var KEY='lk-cart-v2', cart={plan:null,fmt:'shorts',sup:false,cur:'usd'};
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');/* Un pedido guardado vence a las 24 h sin tocarlo: así nadie ve un carrito con cosas que eligió hace días. */if(saved&&!(saved.t&&Date.now()-saved.t<864e5)){saved=null;localStorage.removeItem(KEY)}if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;}}catch(e){}
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');/* Un pedido guardado vence a las 24 h sin tocarlo: así nadie ve un carrito con cosas que eligió hace días. */if(saved&&!(saved.t&&Date.now()-saved.t<864e5)){saved=null;localStorage.removeItem(KEY)}if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;if(saved.cupon&&/^[A-Z0-9]{3,24}$/.test(saved.cupon.codigo)&&saved.cupon.pct>0&&saved.cupon.pct<=50)cart.cupon=saved.cupon;}}catch(e){}
 
   /* ===== Cotización del dólar (precio en pesos del día, mismo cálculo que el servidor) ===== */
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
@@ -865,18 +882,20 @@ footer .flinks{flex-wrap:wrap}
     var p=PLANS[cart.plan], h='<div class="cv-h"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Tu pedido</div>';
     h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
-    h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(precio(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
-    if(rate) h+='<div class="cv-row ars-row"><span>En pesos (dólar tarjeta de hoy)</span><span>'+fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
-    if(cart.sup) h+='<div class="cv-row sub"><span>'+usd(precio(cart.plan))+' del armado (una sola vez) + primer mes de soporte</span></div><div class="cv-row sub"><span>Después</span><span>'+usd(SUP.price)+' por mes'+(rate?' ('+fmtArs(SUP.price)+')':'')+'</span></div>';
+    if(cart.cupon){h+='<div class="cv-cup"><div class="cv-row cup-ok"><span>Cupón '+escH(cart.cupon.codigo)+' (−'+cart.cupon.pct+'\u00a0%)<button type="button" data-rm="cupon">Quitar</button></span><span>−'+usd(Math.round((precio(cart.plan)-final(cart.plan))*100)/100)+'</span></div></div>'}
+    else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="c" placeholder="Código" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código del cupón" value="'+escH(cupUI.c)+'"><input data-cup="e" type="email" placeholder="Tu mail" maxlength="120" autocomplete="email" aria-label="Tu mail" value="'+escH(cupUI.e)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p><small class="cup-ayuda">Un uso por persona. Queda asociado a tu mail y a la cuenta con la que pagues.</small>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un cupón de descuento?</button>')+'</div>'}
+    h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(final(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
+    if(rate) h+='<div class="cv-row ars-row"><span>En pesos (dólar tarjeta de hoy)</span><span>'+fmtArs(final(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
+    if(cart.sup) h+='<div class="cv-row sub"><span>'+usd(final(cart.plan))+' del armado (una sola vez) + primer mes de soporte</span></div><div class="cv-row sub"><span>Después</span><span>'+usd(SUP.price)+' por mes'+(rate?' ('+fmtArs(SUP.price)+')':'')+'</span></div>';
     else h+='<div class="cv-row sub"><span>Pago único, sin cargos mensuales</span></div>';
     h+='</div>';
     if(!cart.sup&&cart.plan!=='kit') h+='<div class="cv-up"><span>¿Sumás soporte mensual por '+usd(SUP.price)+'/mes?</span><button type="button" data-addsup>Sumar</button></div>';
     if(cart.plan==='kit') h+='<div class="cv-up"><span>¿Preferís que te lo dejemos armado a tu medida?</span><button type="button" data-pick="starter">Ver Starter</button></div>';
     if(cart.plan==='starter') h+='<div class="cv-up"><span>Con Pro sumás varios formatos e ideas con datos.</span><button type="button" data-topro>Pasar a Pro</button></div>';
-    var tot=usd(precio(cart.plan)+(cart.sup?SUP.price:0));
+    var tot=usd(final(cart.plan)+(cart.sup?SUP.price:0));
     h+='<div class="paywith">Pagá con</div>';
     h+='<button class="wbtn pp" type="button" data-checkout="usd" aria-label="Pagar '+tot+' con PayPal"><span class="logo-pp"><b>Pay</b><b>Pal</b></span><span class="wcur">'+tot+'</span></button>';
-    h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?fmtArs(precio(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
+    h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?fmtArs(final(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
     h+='<div class="ccrow"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i><i class="cc amex">AMEX</i><i class="cc mae">Débito</i></div>';
     h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Pago seguro y encriptado. Lo procesan PayPal o Mercado Pago: tus datos de tarjeta nunca pasan por mí. En pesos se cobra al tipo de cambio del día'+(rate?' ('+rateLabel()+'). El monto final lo confirma Mercado Pago.':'.')+'</span></div>';
     h+='<div class="cv-note">'+ICK+'<span>'+(cart.plan==='kit'?'Pago único. Al pagar te llega un mail con el link de descarga y la guía. Como es una descarga inmediata, una vez que la abrís no hay reembolso (<a href="terminos.html#kit" style="color:inherit">ver términos</a>).':'Pago único. Al pagar te llega un mail con los próximos pasos. Podés arrepentirte hasta la entrega, que nunca es antes del día 10.')+'</span></div>';
@@ -894,7 +913,7 @@ footer .flinks{flex-wrap:wrap}
     var n=(cart.plan?1:0)+(cart.sup?1:0),badge=$('#cart-n');if(badge){badge.textContent=n;badge.hidden=!n}
     var esKit=cart.plan==='kit';if(CO){var ps=$('#paso-soporte');if(ps)ps.hidden=esKit;var ss=$('#st-sop');if(ss)ss.hidden=esKit;var pn=$('#st-pago-n');if(pn)pn.textContent=esKit?'2':'3'}
     document.body.classList.toggle('has-cart',!!cart.plan);
-    var cfn=$('#cf-n');if(cfn){cfn.hidden=!cart.plan;cfn.textContent=(cart.plan?1:0)+(cart.sup?1:0);$('#cf-name').textContent=cart.plan?nombre(cart.plan)+(cart.sup?' + soporte':''):'Tu pedido';$('#cf-total').textContent=cart.plan?usd(precio(cart.plan)+(cart.sup?SUP.price:0))+' · Pagar':'Elegí un plan'}
+    var cfn=$('#cf-n');if(cfn){cfn.hidden=!cart.plan;cfn.textContent=(cart.plan?1:0)+(cart.sup?1:0);$('#cf-name').textContent=cart.plan?nombre(cart.plan)+(cart.sup?' + soporte':''):'Tu pedido';$('#cf-total').textContent=cart.plan?usd(final(cart.plan)+(cart.sup?SUP.price:0))+' · Pagar':'Elegí un plan'}
     save();
   }
   function bump(){var f=$('#cartfab');if(f){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}var c=$('#cartbtn');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
@@ -910,8 +929,8 @@ footer .flinks{flex-wrap:wrap}
     var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup;
     m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">Preparando tu pago…</h3><p>Te llevamos a Mercado Pago en un instante.</p>';
     closeCart();$('#modal').hidden=false;document.body.style.overflow='hidden';
-    fetch(MP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:cart.plan,fmt:cart.fmt,sup:sup})})
-      .then(function(r){return r.ok?r.json():Promise.reject(r.status)})
+    fetch(MP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(conCupon({plan:cart.plan,fmt:cart.fmt,sup:sup}))})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:Promise.reject(j)})})
       .then(function(d){
         if(!d.pago)throw 0;
         if(!sup||!d.soporte){window.location.href=d.pago;return}
@@ -920,7 +939,7 @@ footer .flinks{flex-wrap:wrap}
           '<a class="btn btn-main" href="'+d.pago+'" target="_blank" rel="noopener">1. Pagar el armado ('+pesos(d.monto)+')</a>'+
           '<a class="btn btn-ghost" style="margin-top:10px" href="'+d.soporte+'" target="_blank" rel="noopener">2. Activar el soporte mensual ('+pesos(d.montoSoporte)+'/mes)</a>';
       })
-      .catch(function(){m.innerHTML=MODAL_DEFAULT;var s='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(precio(cart.plan))+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':'');$('#modal-sum')&&($('#modal-sum').innerHTML=s)});
+      .catch(function(err){if(err&&err.cupon){errorCupon(m,err.error);return}m.innerHTML=MODAL_DEFAULT;var s='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(final(cart.plan))+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':'');$('#modal-sum')&&($('#modal-sum').innerHTML=s)});
   }
   // Cobro en dólares con PayPal (botones oficiales: cuenta PayPal o tarjeta sin cuenta). Servidor: función paypal en Supabase.
   var PP_API='/api/paypal';
@@ -932,9 +951,11 @@ footer .flinks{flex-wrap:wrap}
     ppLoad=ppCall({action:'config'}).then(function(c){return c.clientId||PP_CLIENT},function(){return PP_CLIENT}).then(function(id){return new Promise(function(ok,ko){var sc=document.createElement('script');sc.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(id)+'&currency=USD&intent=capture&components=buttons&enable-funding=card&locale=es_AR';sc.onload=ok;sc.onerror=function(){ppLoad=null;ko()};document.head.appendChild(sc)})});
     return ppLoad;
   }
-  function ppCall(body){return fetch(PP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.ok?r.json():Promise.reject(r.status)})}
+  function ppCall(body){return fetch(PP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:Promise.reject(j)})})}
+  function conCupon(b){if(cart.cupon){b.cupon=cart.cupon.codigo;b.email=cart.cupon.email}return b}
+  function errorCupon(m,msg){m.innerHTML=MODAL_X+'<h3 id="modal-t">No se pudo aplicar el cupón</h3><p>'+escH(msg||'Probá de nuevo en unos minutos.')+' No se te cobró nada.</p><button class="btn btn-main" type="button" data-sin-cupon>Seguir sin cupón</button>'}
   function checkoutPP(){
-    var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup,plan=cart.plan,fmt=cart.fmt,total=precio(cart.plan);
+    var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup,plan=cart.plan,fmt=cart.fmt,total=final(cart.plan),ppErr='';
     var rows='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(total)+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':''),sum='<div class="modal-sum">'+rows+'</div>';
     m.innerHTML=MODAL_X+'<h3 id="modal-t">Pagá con PayPal o tarjeta</h3><p>Pago seguro procesado por PayPal. No hace falta tener cuenta: también podés pagar con tarjeta de débito o crédito.</p>'+sum+
       (sup?'<p style="font-size:.85em;opacity:.8">Son 2 pasos: primero pagás el armado acá y después activás el soporte mensual, que PayPal cobra solo todos los meses.</p>':'')+'<div id="pp-btns" style="margin-top:14px;min-height:50px">Cargando…</div>';
@@ -943,8 +964,10 @@ footer .flinks{flex-wrap:wrap}
       $('#pp-btns').innerHTML='';
       window.paypal.Buttons({
         style:{layout:'vertical',shape:'pill',label:'pay'},
-        createOrder:function(){return ppCall({action:'create',plan:plan,fmt:fmt}).then(function(d){return d.id})},
+        createOrder:function(){return ppCall(conCupon({action:'create',plan:plan,fmt:fmt})).then(function(d){return d.id},function(err){ppErr=(err&&err.error)||'';throw err})},
         onApprove:function(data){return ppCall({action:'capture',id:data.orderID,sup:!!sup}).then(function(d){
+          if(d.status==='CUPON_USADO'){errorCupon(m,d.error);return}
+          if(d.status==='REVIEW'){m.innerHTML=MODAL_X+'<h3 id="modal-t">Recibí tu pago</h3><p>Lo reviso a mano y te escribo por mail en el día con los próximos pasos.</p>';try{localStorage.removeItem(KEY)}catch(e){}return}
           if(d.status!=='COMPLETED')throw 0;
           if(window.lkTrack)window.lkTrack('compra',{value:total,currency:'USD',plan:plan+'-'+fmt});
           try{localStorage.removeItem(KEY)}catch(e){}
@@ -956,7 +979,7 @@ footer .flinks{flex-wrap:wrap}
           if(plan==='kit'){m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">¡Pago recibido!</h3><p>Gracias. En unos minutos te llega un mail con el link de descarga de tu KIT y la guía para instalarlo. Revisá también la carpeta de spam.</p>'+sum;return}
           m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">¡Pago recibido!</h3><p>Gracias. Para arrancar, completá el diagnóstico así conozco tu canal y armamos todo a tu medida.</p>'+sum+'<a class="btn btn-main" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>';
         })},
-        onError:function(){$('#pp-btns').innerHTML='<p>No se pudo completar el pago. Probá de nuevo o escribime por el formulario.</p>'}
+        onError:function(){$('#pp-btns').innerHTML=ppErr?'<p>'+escH(ppErr)+' No se te cobró nada.</p>':'<p>No se pudo completar el pago. Probá de nuevo o escribime por el formulario.</p>'}
       }).render('#pp-btns');
     }).catch(function(){m.innerHTML=MODAL_DEFAULT;$('#modal-sum')&&($('#modal-sum').innerHTML=rows)});
   }
@@ -967,7 +990,9 @@ footer .flinks{flex-wrap:wrap}
     function e(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
     g.innerHTML=TESTIMONIOS.map(function(t){return '<figure class="tcard reveal in">'+(t.resultado?'<div class="res hl">'+e(t.resultado)+'</div>':'')+'<q>'+e(t.texto)+'</q><figcaption class="who">'+(t.foto?'<img src="'+e(t.foto)+'" alt="" loading="lazy" width="40" height="40">':'')+'<span><b>'+e(t.nombre)+'</b>'+(t.link?'<a href="'+e(t.link)+'" target="_blank" rel="noopener">'+e(t.canal)+'</a>':e(t.canal))+'</span></figcaption></figure>'}).join('');
     sec.hidden=false;})();
+  var LAST_CUR='usd';
   function checkout(cur){
+    LAST_CUR=cur;
     if(window.lkTrack)window.lkTrack('inicio_pago',{plan:cart.plan+'-'+cart.fmt,moneda:cur,soporte:cart.sup});
     if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
     if(cur==='ars'&&MP_API){checkoutMP();return}
@@ -984,9 +1009,26 @@ footer .flinks{flex-wrap:wrap}
     } else m.innerHTML=MODAL_DEFAULT;
     $('#modal-sum')&&($('#modal-sum').innerHTML=s);closeCart();$('#modal').hidden=false;document.body.style.overflow='hidden';
   }
+  document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-cup');if(k)cupUI[k]=e.target.value});
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.getAttribute&&e.target.getAttribute('data-cup')){e.preventDefault();aplicarCupon()}});
+  function aplicarCupon(){
+    if(cupUI.busy||!cart.plan)return;
+    var c=String(cupUI.c||'').trim().toUpperCase().replace(/\s+/g,''),em=String(cupUI.e||'').trim();
+    if(!c){cupUI.msg='Escribí el código del cupón.';render();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){cupUI.msg='Escribí tu mail: el cupón queda asociado a él.';render();return}
+    cupUI.busy=true;cupUI.msg='';render();
+    fetch('/api/cupon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:c,email:em,plan:cart.plan,fmt:cart.fmt})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:Promise.reject(j)})})
+      .then(function(d){cupUI.busy=false;cupUI.open=false;cart.cupon={codigo:d.codigo,email:em,pct:d.pct};render();toast('Cupón aplicado: −'+d.pct+'\u00a0%')})
+      .catch(function(err){cupUI.busy=false;cupUI.msg=(err&&err.error)||'No se pudo revisar el cupón. Probá de nuevo.';render()});
+  }
   document.addEventListener('click',function(e){
-    var t=e.target.closest('[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],#drawer-bg,#cartbtn');
+    var t=e.target.closest('[data-cupon],[data-cupon-abrir],[data-sin-cupon],[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],#drawer-bg,#cartbtn');
     if(!t){if(e.target.id==='modal'){$('#modal').hidden=true;document.body.style.overflow=''}return}
+    if(t.hasAttribute('data-cupon-abrir')){cupUI.open=true;render();var ci=$$('[data-cup="c"]').filter(function(x){return x.offsetParent})[0];ci&&ci.focus();return}
+    if(t.hasAttribute('data-sin-cupon')){cart.cupon=null;render();checkout(LAST_CUR);return}
+    if(t.hasAttribute('data-cupon')){aplicarCupon();return}
+    if(t.dataset.rm==='cupon'){cart.cupon=null;cupUI.msg='';render();toast('Quitaste el cupón');return}
     if(t.dataset.fmt){setFmt(t.dataset.fmt);return}
     if(t.dataset.cur&&!t.hasAttribute('data-checkout')){cart.cur=t.dataset.cur;render();return}
     if(!CO&&(t.dataset.pick||t.id==='cartbtn'||t.hasAttribute('data-open-cart'))){if(t.dataset.pick){cart.plan=t.dataset.pick;save()}location.href='comprar.html'+(cart.plan?'?plan='+cart.plan+'&fmt='+cart.fmt:'');return}
