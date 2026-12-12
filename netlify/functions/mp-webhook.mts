@@ -6,11 +6,14 @@ import type { Config } from "@netlify/functions";
 import { cotizacionTarjeta, registrarVenta, guardarVentaSoporte, leerClave, producto } from "../lib/comun.mts";
 import { facturarVenta, registrarDevolucion } from "../lib/facturas.mts";
 import { leerReserva, confirmarCupon } from "../lib/cupones.mts";
+import { leerPedido } from "../lib/pedidos.mts";
 
 // Referencia: "plan-formato" (+ "-c-<reserva del cupón>") (+ "-soporte"), por ejemplo "kit-shorts",
 // "pro-combo-soporte" o "starter-shorts-c-1a2b3c4d5e6f7a8b". Se aceptan también las viejas "starter" y "pro" (formato Shorts).
-const REF = /^(kit|starter|pro)(-(shorts|horizontal|combo))?(-c-[a-f0-9]{16})?(-soporte)?$/;
-const clavePlan = (ref: string) => ref.replace(/-soporte$/, "").replace(/-c-[a-f0-9]{16}$/, "");
+// "-p-<pedido>" lleva el mail donde el comprador quiere recibir la compra.
+const REF = /^(kit|starter|pro)(-(shorts|horizontal|combo))?(-c-[a-f0-9]{16})?(-p-[a-f0-9]{12})?(-soporte)?$/;
+const clavePlan = (ref: string) => ref.replace(/-soporte$/, "").replace(/-p-[a-f0-9]{12}$/, "").replace(/-c-[a-f0-9]{16}$/, "");
+const pedidoDe = (ref: string) => (ref.match(/-p-([a-f0-9]{12})/) || [])[1] || "";
 const reservaDe = (ref: string) => (ref.match(/-c-([a-f0-9]{16})/) || [])[1] || "";
 
 // Compra en pesos para Meta (API de Conversiones). Así las ventas de Mercado Pago cuentan en los anuncios.
@@ -46,8 +49,11 @@ async function montoRaro(plan: string, moneda: string, monto: number, usdCupon?:
   try { return monto < usd * (await cotizacionTarjeta()) * 0.8; } catch { return true; }
 }
 
-type Venta = { id: string; email?: string; payerId?: string; nombre: string; plan: string; moneda: string; monto: number; soporte: boolean; reserva?: string };
+type Venta = { id: string; email?: string; payerId?: string; nombre: string; plan: string; moneda: string; monto: number; soporte: boolean; reserva?: string; pedido?: string };
 async function procesar(d: Venta) {
+  // Si eligió otro mail en el carrito, la compra y la factura van a ese mail (el de Mercado Pago queda anotado aparte).
+  const emailPago = d.email;
+  if (d.pedido) { const ped = await leerPedido(d.pedido); if (ped?.email) d.email = ped.email; }
   // Cupón: el monto esperado es el de la reserva (calculado por el servidor), y la reserva tiene que ser de este mismo plan.
   let usdCupon: number | undefined, cupon = "", problemaCupon = "";
   if (d.reserva) {
@@ -67,6 +73,7 @@ async function procesar(d: Venta) {
   const r = await registrarVenta({
     id: d.id, email: d.email, nombre: d.nombre, plan: d.plan, moneda: d.moneda, monto: d.monto,
     soporte: false, soportePedido: d.soporte, medio: "Mercado Pago", ...(cupon ? { cupon } : {}), ...(alerta ? { alerta } : {}),
+    ...(emailPago && emailPago !== d.email ? { emailPago } : {}),
   });
   if (r === "error") return false;
   // Si pidió soporte, se guarda para revisar cada día si activó y paga la suscripción.
@@ -75,7 +82,7 @@ async function procesar(d: Venta) {
     const k = leerClave(d.plan), p = k ? producto(k.plan, k.fmt) : null;
     await facturarVenta(d.id, { total: d.monto, email: d.email, nombre: d.nombre, detalle: p?.name || d.plan });
   }
-  if (d.soporte) await guardarVentaSoporte(d.id, { medio: "mp", email: d.email, payerId: d.payerId ? String(d.payerId) : undefined });
+  if (d.soporte) await guardarVentaSoporte(d.id, { medio: "mp", email: emailPago || d.email, payerId: d.payerId ? String(d.payerId) : undefined });
   if (r === "nueva" && !alerta) await avisarMeta(d);
   return true;
 }
@@ -117,7 +124,7 @@ export default async (req: Request) => {
         [p.additional_info?.payer?.first_name, p.additional_info?.payer?.last_name].filter(Boolean).join(" ");
       const listo = await procesar({
         id: "mp-" + (p.order?.id || p.id), email: p.payer?.email, payerId: p.payer?.id, nombre, plan: clavePlan(ref),
-        moneda: p.currency_id || "ARS", monto: Number(p.transaction_amount), soporte: ref.endsWith("-soporte"), reserva: reservaDe(ref),
+        moneda: p.currency_id || "ARS", monto: Number(p.transaction_amount), soporte: ref.endsWith("-soporte"), reserva: reservaDe(ref), pedido: pedidoDe(ref),
       });
       return listo ? ok() : reintentar();
     } else if (tipo === "order") {
@@ -131,7 +138,7 @@ export default async (req: Request) => {
       const listo = await procesar({
         id: "mp-" + o.id, email: o.payer?.email, nombre: [o.payer?.first_name, o.payer?.last_name].filter(Boolean).join(" "),
         plan: clavePlan(ref), moneda: o.currency || "ARS",
-        monto: Number(pay.paid_amount || o.total_paid_amount || o.total_amount), soporte: ref.endsWith("-soporte"), reserva: reservaDe(ref),
+        monto: Number(pay.paid_amount || o.total_paid_amount || o.total_amount), soporte: ref.endsWith("-soporte"), reserva: reservaDe(ref), pedido: pedidoDe(ref),
       });
       return listo ? ok() : reintentar();
     }
