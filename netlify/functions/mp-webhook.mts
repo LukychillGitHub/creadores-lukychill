@@ -4,7 +4,7 @@
 // Variables de entorno: MP_ACCESS_TOKEN, MAIL_CLAVE, META_CAPI_TOKEN (opcional).
 import type { Config } from "@netlify/functions";
 import { cotizacionTarjeta, registrarVenta, guardarVentaSoporte, leerClave, producto } from "../lib/comun.mts";
-import { facturarVenta } from "../lib/facturas.mts";
+import { facturarVenta, registrarDevolucion } from "../lib/facturas.mts";
 import { leerReserva, confirmarCupon } from "../lib/cupones.mts";
 
 // Referencia: "plan-formato" (+ "-c-<reserva del cupón>") (+ "-soporte"), por ejemplo "kit-shorts",
@@ -101,7 +101,18 @@ export default async (req: Request) => {
     if (tipo === "payment" && /^\d+$/.test(id)) {
       const p = await get("/v1/payments/" + id);
       const ref = String(p?.external_reference || "");
-      if (!p || p.status !== "approved" || !REF.test(ref)) return ok();
+      if (!p || !REF.test(ref)) return ok();
+      // Devolución (total o contracargo) o devolución parcial de una venta aprobada: va la nota de crédito.
+      const ventaId = "mp-" + (p.order?.id || p.id);
+      if (p.status === "refunded" || p.status === "charged_back") {
+        await registrarDevolucion(ventaId, { parcial: false, origen: "Mercado Pago: " + p.status });
+        return ok();
+      }
+      if (p.status === "approved" && Number(p.transaction_amount_refunded) > 0) {
+        await registrarDevolucion(ventaId, { parcial: true, origen: "Mercado Pago: devolución parcial" });
+        return ok();
+      }
+      if (p.status !== "approved") return ok();
       const nombre = [p.payer?.first_name, p.payer?.last_name].filter(Boolean).join(" ") ||
         [p.additional_info?.payer?.first_name, p.additional_info?.payer?.last_name].filter(Boolean).join(" ");
       const listo = await procesar({
@@ -112,7 +123,10 @@ export default async (req: Request) => {
     } else if (tipo === "order") {
       const o = await get("/v1/orders/" + id);
       const ref = String(o?.external_reference || "");
-      if (!o || o.status !== "processed" || !REF.test(ref)) return ok();
+      if (!o || !REF.test(ref)) return ok();
+      if (o.status === "refunded") { await registrarDevolucion("mp-" + o.id, { parcial: false, origen: "Mercado Pago: orden devuelta" }); return ok(); }
+      if (/partially_refunded/.test(String(o.status_detail || ""))) { await registrarDevolucion("mp-" + o.id, { parcial: true, origen: "Mercado Pago: devolución parcial" }); return ok(); }
+      if (o.status !== "processed") return ok();
       const pay = o.transactions?.payments?.[0] || {};
       const listo = await procesar({
         id: "mp-" + o.id, email: o.payer?.email, nombre: [o.payer?.first_name, o.payer?.last_name].filter(Boolean).join(" "),
