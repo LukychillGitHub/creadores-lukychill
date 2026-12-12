@@ -372,7 +372,8 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .cv-note svg{flex:none;width:14px;height:14px;margin-top:2px;fill:none;stroke:var(--good);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .cv-cup{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.9rem}
 .cv-cup>button.cup-t{background:none;border:0;padding:4px 0;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.cup-f{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+.cup-f{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.cup-f input[data-cup="e"]{grid-column:1/-1}
 .cup-f input{min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);font:inherit;font-size:.95rem}
 .cup-f input:focus{outline:none;border-color:var(--accent)}
 .cup-f button{padding:11px 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
@@ -382,7 +383,6 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .cup-ayuda{display:block;margin-top:6px;color:var(--muted);font-size:.8rem}
 .cv-row.cup-ok{color:var(--good);font-weight:600}
 .cv-row.cup-ok button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.82rem;margin-left:8px}
-@media (max-width:480px){.cup-f{grid-template-columns:1fr}}
 .cv-up{margin-top:12px;background:var(--glow);border-radius:12px;padding:10px 12px;font-size:.84rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cv-up button{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:5px 11px;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap}
 .trustrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
@@ -883,7 +883,7 @@ footer .flinks{flex-wrap:wrap}
     h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
     if(cart.cupon){h+='<div class="cv-cup"><div class="cv-row cup-ok"><span>Cupón '+escH(cart.cupon.codigo)+' (−'+cart.cupon.pct+'\u00a0%)<button type="button" data-rm="cupon">Quitar</button></span><span>−'+usd(Math.round((precio(cart.plan)-final(cart.plan))*100)/100)+'</span></div></div>'}
-    else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="c" placeholder="Código" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código del cupón" value="'+escH(cupUI.c)+'"><input data-cup="e" type="email" placeholder="Tu mail" maxlength="120" autocomplete="email" aria-label="Tu mail" value="'+escH(cupUI.e)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p><small class="cup-ayuda">Un uso por persona. Queda asociado a tu mail y a la cuenta con la que pagues.</small>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un cupón de descuento?</button>')+'</div>'}
+    else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="e" type="email" placeholder="Tu mail" maxlength="120" autocomplete="email" aria-label="Tu mail" value="'+escH(cupUI.e)+'"><input data-cup="c" placeholder="Código del cupón" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código del cupón" value="'+escH(cupUI.c)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p><small class="cup-ayuda">Un uso por persona. Queda asociado a tu mail y a la cuenta con la que pagues.</small>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un cupón de descuento?</button>')+'</div>'}
     h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(final(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
     if(rate) h+='<div class="cv-row ars-row"><span>En pesos (dólar tarjeta de hoy)</span><span>'+fmtArs(final(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
     if(cart.sup) h+='<div class="cv-row sub"><span>'+usd(final(cart.plan))+' del armado (una sola vez) + primer mes de soporte</span></div><div class="cv-row sub"><span>Después</span><span>'+usd(SUP.price)+' por mes'+(rate?' ('+fmtArs(SUP.price)+')':'')+'</span></div>';
@@ -1025,7 +1025,7 @@ footer .flinks{flex-wrap:wrap}
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-cupon],[data-cupon-abrir],[data-sin-cupon],[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],#drawer-bg,#cartbtn');
     if(!t){if(e.target.id==='modal'){$('#modal').hidden=true;document.body.style.overflow=''}return}
-    if(t.hasAttribute('data-cupon-abrir')){cupUI.open=true;render();var ci=$$('[data-cup="c"]').filter(function(x){return x.offsetParent})[0];ci&&ci.focus();return}
+    if(t.hasAttribute('data-cupon-abrir')){cupUI.open=true;render();var ci=$$('[data-cup="e"]').filter(function(x){return x.offsetParent})[0];ci&&ci.focus();return}
     if(t.hasAttribute('data-sin-cupon')){cart.cupon=null;render();checkout(LAST_CUR);return}
     if(t.hasAttribute('data-cupon')){aplicarCupon();return}
     if(t.dataset.rm==='cupon'){cart.cupon=null;cupUI.msg='';render();toast('Quitaste el cupón');return}
