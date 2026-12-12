@@ -5,6 +5,7 @@ import type { Config, Context } from "@netlify/functions";
 import { SUP, SITE, producto, conSoporte, json, origenValido, cotizacionTarjeta, arsDe, permitir, demasiados } from "../lib/comun.mts";
 import { mp, planSoporte } from "../lib/mp.mts";
 import { reservarCupon } from "../lib/cupones.mts";
+import { mailValido, guardarPedido } from "../lib/pedidos.mts";
 
 
 export default async (req: Request, context: Context) => {
@@ -29,6 +30,11 @@ export default async (req: Request, context: Context) => {
       if (!c.ok) return json({ error: c.error, cupon: true }, c.status || 409);
       usd = c.usd; ref = p.clave + "-c-" + c.res;
     } catch (e) { console.error("cupon", e); return json({ error: "No se pudo aplicar el cupón. Probá de nuevo.", cupon: true }, 502); }
+  }
+  // Mail donde el comprador quiere recibir la compra (puede ser distinto al de su cuenta de Mercado Pago).
+  const mail = mailValido(email);
+  if (mail) {
+    try { ref += "-p-" + (await guardarPedido({ email: mail })); } catch (e) { console.error("pedido", e); }
   }
   try {
     const rate = await cotizacionTarjeta();

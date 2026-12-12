@@ -5,6 +5,10 @@
 import type { Config, Context } from "@netlify/functions";
 import { facturarVenta } from "../lib/facturas.mts";
 import { reservarCupon, leerReserva, confirmarCupon, pagadorYaUso } from "../lib/cupones.mts";
+import { mailValido, guardarPedido, leerPedido } from "../lib/pedidos.mts";
+// custom_id del pedido de PayPal: "c-<reserva del cupón>" y/o "p-<pedido>", separados por "|".
+const reservaDe = (c: string) => (c.match(/(?:^|\|)c-([a-f0-9]{16})/) || [])[1] || "";
+const pedidoDe = (c: string) => (c.match(/(?:^|\|)p-([a-f0-9]{12})/) || [])[1] || "";
 import { SUP, SITE, producto, leerClave, conSoporte, json, origenValido, registrarVenta, guardarVentaSoporte, ventasSoporte, permitir, demasiados } from "../lib/comun.mts";
 
 import { live, clientId, pp } from "../lib/paypal-api.mts";
@@ -52,12 +56,17 @@ export default async (req: Request, context: Context) => {
         if (!c.ok) return json({ error: c.error, cupon: true }, c.status || 409);
         usd = c.usd; res = c.res;
       }
+      // Mail donde el comprador quiere recibir la compra (puede ser distinto al de su cuenta de PayPal).
+      const mail = mailValido(b.email);
+      let pedido = "";
+      if (mail) { try { pedido = await guardarPedido({ email: mail }); } catch (e) { console.error("pedido", e); } }
+      const custom = [res ? "c-" + res : "", pedido ? "p-" + pedido : ""].filter(Boolean).join("|");
       const v = usd.toFixed(2);
       const o = await pp("/v2/checkout/orders", {
         intent: "CAPTURE",
         purchase_units: [{
           reference_id: p.clave,
-          ...(res ? { custom_id: "c-" + res } : {}),
+          ...(custom ? { custom_id: custom } : {}),
           description: p.name,
           amount: { currency_code: "USD", value: v, breakdown: { item_total: { currency_code: "USD", value: v } } },
           items: [{ name: p.name, quantity: "1", unit_amount: { currency_code: "USD", value: v }, category: "DIGITAL_GOODS" }],
@@ -72,7 +81,7 @@ export default async (req: Request, context: Context) => {
       if (!/^[A-Z0-9]{10,40}$/.test(id)) return json({ error: "Pedido inválido" }, 400);
       // Antes de cobrar: si el pedido tiene cupón y esta cuenta de PayPal ya lo usó, no se cobra.
       const previo = await pp("/v2/checkout/orders/" + id);
-      const resPrevio = String(previo.purchase_units?.[0]?.custom_id || "").replace(/^c-/, "");
+      const resPrevio = reservaDe(String(previo.purchase_units?.[0]?.custom_id || ""));
       const pagadorPrevio = String(previo.payer?.payer_id || "");
       if (resPrevio) {
         const r = await leerReserva(resPrevio);
@@ -86,14 +95,17 @@ export default async (req: Request, context: Context) => {
       const u = c.purchase_units?.[0] || {}, cap = u.payments?.captures?.[0] || {};
       const plan = String(u.reference_id || ""), k = leerClave(plan), p = k ? producto(k.plan, k.fmt) : null;
       const monto = Number(cap.amount?.value), moneda = String(cap.amount?.currency_code || "");
+      // Si eligió otro mail en el carrito, la compra y la factura van a ese mail.
+      const ped = await leerPedido(pedidoDe(String(u.custom_id || "")));
       const cliente = {
-        email: c.payer?.email_address,
+        email: ped?.email || c.payer?.email_address,
+        ...(ped?.email && ped.email !== c.payer?.email_address ? { emailPago: c.payer?.email_address } : {}),
         nombre: [c.payer?.name?.given_name, c.payer?.name?.surname].filter(Boolean).join(" "),
       };
       const ventaId = "pp-" + (cap.id || id);
 
       // Cupón: el monto esperado sale de la reserva (calculada acá), que tiene que ser de este mismo plan.
-      const res = String(u.custom_id || "").replace(/^c-/, "");
+      const res = reservaDe(String(u.custom_id || ""));
       let esperado = p?.usd, cupon = "", problemaCupon = "";
       if (res) {
         const r = await leerReserva(res);
@@ -129,7 +141,7 @@ export default async (req: Request, context: Context) => {
       context.waitUntil(facturarVenta(ventaId, { total: monto, email: cliente.email, nombre: cliente.nombre, detalle: p.name, moneda: "DOL", pais }));
       if (soportePedido) {
         // Se anota la venta y el pedido de PayPal, para unir después la suscripción con esta venta.
-        await guardarVentaSoporte(ventaId, { medio: "pp", email: cliente.email });
+        await guardarVentaSoporte(ventaId, { medio: "pp", email: c.payer?.email_address || cliente.email });
         try { await ventasSoporte().set("pp-orden/" + id, ventaId); } catch (e) { console.error("soporte-ventas", e); }
       }
       return json({ status: "COMPLETED" });
