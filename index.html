@@ -31,13 +31,13 @@
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --bg:#fbf9f5; --bg2:#f3efe7; --surface:#ffffff; --surface2:#f6f2ea; --ink:#16151a; --muted:#5f5d66; --line:#e6e1d6;
-    --accent:#c4470e; --accent2:#e0a500; --accent-ink:#ffffff; --good:#1f9d5c; --bad:#d64545;
+    --accent:#c4470e; --accent2:#e0a500; --accent-ink:#ffffff; --good:#17834c; --bad:#d64545;
     --glow:rgba(240,90,26,.12);
   }
 }
 :root[data-theme="light"]{
   --bg:#fbf9f5; --bg2:#f3efe7; --surface:#ffffff; --surface2:#f6f2ea; --ink:#16151a; --muted:#5f5d66; --line:#e6e1d6;
-  --accent:#c4470e; --accent2:#e0a500; --accent-ink:#ffffff; --good:#1f9d5c; --bad:#d64545;
+  --accent:#c4470e; --accent2:#e0a500; --accent-ink:#ffffff; --good:#17834c; --bad:#d64545;
   --glow:rgba(240,90,26,.12);
 }
 *{box-sizing:border-box}
@@ -50,7 +50,7 @@ h2{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05;font-weight:800;margin-bo
 h3{font-size:1.2rem;font-weight:600}
 p{margin:0}
 .muted{color:var(--muted)}
-.hl{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{color:var(--accent)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:16px}
 .eyebrow::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:2px}
 section{padding:96px 0}
@@ -58,13 +58,13 @@ section{padding:96px 0}
 .sec-head p{font-size:1.1rem;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .15s ease, box-shadow .15s ease;border:1.5px solid transparent;cursor:pointer}
 .btn:hover{transform:translateY(-2px)}
-.btn-main{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 30px var(--glow)}
+.btn-main{background:var(--accent);color:var(--accent-ink);box-shadow:0 5px 15px rgba(0,0,0,.25)}
 .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
 .btn svg{width:18px;height:18px}
 nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
-.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-style:normal;color:#14100c;font-size:.9rem}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-style:normal;color:var(--accent-ink);font-size:.9rem}
 .navlinks{display:flex;gap:26px;align-items:center}
 .navlinks a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
 .navlinks a:hover{color:var(--ink)}
@@ -111,7 +111,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @keyframes prog{from{width:0}to{width:100%}}
 .side{position:absolute;right:8px;bottom:120px;display:flex;flex-direction:column;gap:12px}
 .side i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.85)}
-.arrow{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 24px var(--glow)}
+.arrow{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .arrow svg{width:20px;height:20px}
 .real{margin:0;position:relative;padding-top:40px;min-height:520px}
 .rawcard{position:relative;width:57%;margin-top:40px;border-radius:16px;border:6px solid #26262e;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(-2deg)}
@@ -238,20 +238,20 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .yes{color:var(--good);font-weight:600}.no{color:var(--muted)}
 .calc{display:grid;grid-template-columns:1.1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
 .calc-in{padding:36px}
-.calc-out{padding:36px;background:linear-gradient(150deg,#ff6a2b,#ff3d6e);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.calc-out{padding:36px;background:var(--accent);color:var(--accent-ink);display:flex;flex-direction:column;justify-content:center}
 .field{margin-bottom:26px}
 .field label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
 .field label output{color:var(--accent);font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem}
 input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(3rem,8vw,4.6rem);line-height:1;margin:6px 0 10px}
-.calc-out small{opacity:.8;font-size:.78rem;margin-top:18px;display:block}
+.calc-out small{font-size:.78rem;margin-top:18px;display:block}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;position:relative}
-.plan.top{border:2px solid var(--accent);box-shadow:0 20px 50px var(--glow)}
+.plan.top{border:2px solid var(--accent);box-shadow:0 10px 25px rgba(0,0,0,.25)}
 .badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:var(--accent-ink);font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 .plan .for{color:var(--muted);font-size:.93rem;margin-top:6px;min-height:46px}
 .precios{margin:18px 0 10px;container-type:inline-size;display:grid;gap:8px}
-.pz{--c:#009ee3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 12px 10px 14px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,transparent));border:1px solid color-mix(in srgb,var(--c) 32%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.pz{--c:#009ee3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 12px 10px 14px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 5%,transparent));border:1px solid color-mix(in srgb,var(--c) 32%,transparent)}
 .pz+.pz{--c:#ffc439}
 @container (max-width:300px){.pz{flex-direction:column;align-items:flex-start;gap:6px}.pz-l{order:0}.amount,.pz .ars{font-size:clamp(1.3rem,calc((100cqi - 30px) / 6.6),2.1rem)}}
 .pz-l{order:2;display:flex;align-items:center;flex:none}
@@ -295,7 +295,7 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 @media (max-width:1250px){body.checkout .shop .plans{grid-template-columns:1fr 1fr}}
 .plan svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .plan{transition:border-color .2s, box-shadow .2s, transform .2s}
-.plan.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),0 20px 50px var(--glow)}
+.plan.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),0 10px 25px rgba(0,0,0,.25)}
 .plan.top:not(.sel){box-shadow:none}
 .pick[aria-checked="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .addon{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:22px;cursor:pointer;transition:border-color .2s,opacity .2s}
@@ -312,7 +312,7 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .addon-p{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--accent)}
 .addon-p small{font-weight:600;color:var(--muted);font-size:.85rem}
 .addon-d{color:var(--muted);font-size:.93rem}
-.addon-hint{font-size:.82rem;color:var(--accent2);font-weight:600}
+.addon-hint{font-size:.82rem;color:var(--accent);font-weight:600}
 .addon:not(.dis) .addon-hint{display:none}
 .summary{position:sticky;top:84px}
 .sum-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
@@ -475,7 +475,7 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .reqs svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ---- Celular: pensado para vender ---- */
 .mplanes,.mplanes-n{display:none}
-.globo{position:fixed;left:14px;bottom:14px;z-index:31;display:inline-flex;align-items:center;gap:10px;padding:13px 20px 13px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.98rem;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px var(--glow),0 4px 14px rgba(0,0,0,.25);animation:globoIn .35s ease}
+.globo{position:fixed;left:14px;bottom:14px;z-index:31;display:inline-flex;align-items:center;gap:10px;padding:13px 20px 13px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.98rem;text-decoration:none;white-space:nowrap;box-shadow:0 7px 17px rgba(0,0,0,.25),0 4px 14px rgba(0,0,0,.25);animation:globoIn .35s ease}
 .globo[hidden]{display:none}
 .globo .gi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(20,16,12,.14)}
 .globo svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -487,7 +487,7 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 @media (max-width:340px){.globo small{display:none}}
 @media (max-width:900px){
   .hero .cta-row{display:grid;grid-template-columns:1fr;gap:10px}
-  .hero .cta-row a[href="#planes"]{order:-1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 10px 30px var(--glow);font-size:1.05rem}
+  .hero .cta-row a[href="#planes"]{order:-1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 5px 15px rgba(0,0,0,.25);font-size:1.05rem}
   .hero .cta-row a[href="#planes"] .from{opacity:.75}
   .hero .cta-row a[href="diagnostico.html"]{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
   .hero .dxnote{order:3}
@@ -497,12 +497,12 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
   .mplanes a span{font-size:.72rem;color:var(--muted)}
   .mplanes a em{font-style:normal;font-weight:800;font-size:1.05rem;margin-top:4px}
   .mplanes a em small{font-size:.66rem;font-weight:600;color:var(--muted);margin-right:2px}
-  .mplanes a.rec{border-color:var(--accent);box-shadow:0 8px 24px var(--glow)}
+  .mplanes a.rec{border-color:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.25)}
   .mplanes a.rec::before{content:"Recomendado";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
   .mplanes-n{display:block;font-size:.8rem;color:var(--muted);margin:6px 0 0}
   #planes .plans .plan.top{order:-1}
   .plan.flash{animation:planFlash 1.4s ease}
-  @keyframes planFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--accent),0 16px 40px var(--glow)}}
+  @keyframes planFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--accent),0 8px 20px rgba(0,0,0,.25)}}
   body.has-globo footer{padding-bottom:84px}
   body:not(.has-cart) .lk-fab{bottom:16px}
   body.en-hero:not(.has-cart) .lk-fab{display:none}
@@ -528,7 +528,7 @@ html{scroll-padding-top:84px}
 .lnk{color:var(--muted);font-size:.88rem}
 .lnk:hover{color:var(--ink)}
 .about{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:920px}
-.about-av{width:172px;height:172px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 20px 50px var(--glow)}
+.about-av{width:172px;height:172px;border-radius:50%;padding:4px;background:var(--accent);box-shadow:0 10px 25px rgba(0,0,0,.25)}
 .about-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--bg)}
 .about-av i{font-style:normal;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:4.4rem;color:#14100c}
 .about p{color:var(--muted);font-size:1.05rem;margin-top:14px}
@@ -585,6 +585,25 @@ body.checkout .sec-head{margin-bottom:26px}
 .tcard .who a{color:var(--muted);text-decoration:none}
 footer .flinks{flex-wrap:wrap}
 .fmt{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}.fmt button{flex:1;min-width:150px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;text-align:left;transition:border-color .2s,background .2s}.fmt button b{font-size:1rem}.fmt button small{color:var(--muted);font-size:.8rem}.fmt button[aria-checked="true"]{border-color:var(--accent);background:var(--glow)}.fmt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[data-fmt-solo][hidden]{display:none}
+
+/* Pulido (dic 2026) */
+.navlinks a.btn-main:hover{color:var(--accent-ink)}
+.rawmeta{font-size:.75rem}
+/* Ecualizador con alturas fijas: se ve aunque la animación esté apagada (movimiento reducido). */
+.eq i{height:30px}.eq i:nth-child(2){height:48px}.eq i:nth-child(3){height:22px}.eq i:nth-child(4){height:56px}.eq i:nth-child(5){height:36px}.eq i:nth-child(6){height:44px}.eq i:nth-child(7){height:18px}
+/* Cómo funciona: una línea de pasos en vez de tarjetas con ícono. */
+.steps{gap:0 32px;border-top:1px solid var(--line)}
+.step{background:none;border:0;border-radius:0;padding:28px 0 0;overflow:visible}
+.step::before{counter-increment:s;content:counter(s);display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.6rem;line-height:1;color:var(--accent);margin-bottom:16px}
+.step::after{content:"";counter-increment:none;position:absolute;left:0;top:-1px;right:auto;width:48px;height:2px;background:var(--accent)}
+.step p{max-width:36ch}
+@media (max-width:900px){
+  .rawmeta{font-size:.72rem;max-width:55%;white-space:normal;line-height:1.3}
+  #planes .plans .plan[data-plan="kit"]{order:1}
+  .steps{border-top:0;gap:0}
+  .step{border-top:1px solid var(--line);padding:24px 0 28px}
+  .step::before{font-size:2.2rem;margin-bottom:10px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -614,7 +633,6 @@ footer .flinks{flex-wrap:wrap}
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Edición e ideas automáticas para creadores</span>
       <h1>Vos grabá tus ideas.<br><span class="hl">La edición sale sola.</span></h1>
       <p class="lead">Te armo un sistema a tu medida que edita tus videos con tu estilo y te dice qué grabar después, según lo que mejor le funcionó a tu canal. Vos solo te ocupás de grabar.</p>
       <p class="dxnote">El diagnóstico es gratis, toma 2 minutos y no te compromete a nada.</p>
@@ -690,7 +708,6 @@ footer .flinks{flex-wrap:wrap}
 <section>
   <div class="wrap pain">
     <div class="reveal">
-      <span class="eyebrow">El problema</span>
       <h2>Grabar te lleva minutos. Editar te come la semana.</h2>
       <p class="muted" style="font-size:1.1rem">La mayoría de los creadores pasa más tiempo frente a la línea de tiempo que frente a la cámara. Y eso se nota en cuánto publicás.</p>
       <ul>
@@ -717,23 +734,19 @@ footer .flinks{flex-wrap:wrap}
 <section id="como" style="background:var(--bg2)">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Cómo funciona</span>
       <h2>Tres pasos. Cero línea de tiempo.</h2>
       <p>Una vez armado tu sistema, tu trabajo es grabar. Lo demás corre solo.</p>
     </div>
     <div class="steps">
       <div class="step reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
         <h3>Grabás como siempre</h3>
         <p>Con el celu o la cámara. Si te equivocás, repetís la frase y seguís: el sistema se queda con la mejor toma.</p>
       </div>
       <div class="step reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M12 11v5M9.5 13.5L12 11l2.5 2.5"/></svg></div>
         <h3>Lo dejás en tu carpeta</h3>
         <p>Tu sistema reconoce qué tipo de video es y lo edita con las reglas de ese formato y con tu estilo.</p>
       </div>
       <div class="step reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div>
         <h3>Revisás y publicás</h3>
         <p>Si querés un cambio, lo pedís con tus palabras ("más corto", "otro gancho") y se rehace.</p>
       </div>
@@ -744,7 +757,6 @@ footer .flinks{flex-wrap:wrap}
 <section id="ideas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Ideas con datos</span>
       <h2>Además de editar, te dice <span class="hl">qué grabar después.</span></h2>
       <p>Tu sistema lee las estadísticas de tus redes, encuentra qué tienen en común tus videos que mejor funcionaron y te arma un banco de ideas nuevas a partir de eso. Nada de adivinar.</p>
     </div>
@@ -786,7 +798,6 @@ footer .flinks{flex-wrap:wrap}
 <section id="que">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Qué incluye</span>
       <h2>Todo lo repetitivo de tu canal, resuelto.</h2>
       <p>Elegimos juntos qué partes automatizar según tu contenido. Estas son las más pedidas.</p>
     </div>
@@ -829,7 +840,6 @@ footer .flinks{flex-wrap:wrap}
   <div class="wrap about reveal">
     <div class="about-av"><img src="media/lukychill.jpg" alt="Lukychill, creador de contenido" width="150" height="150" loading="lazy" decoding="async"></div>
     <div>
-      <span class="eyebrow">Quién lo arma</span>
       <h2>Lo armé primero para mi propio canal.</h2>
       <p>Soy Lukychill y hago contenido de Rocket League. Me cansé de pasar más tiempo editando que grabando, así que construí mi propio sistema: edita mis tutoriales con mi estilo y me dice qué grabar según lo que mejor me funcionó. Lo que viste arriba no es una demo armada para vender: son mis videos y mis números reales.</p>
       <p>Ahora armo lo mismo, a medida, para otros creadores. Trabajo con vos uno a uno, así que el sistema sale con tu estilo y no con una plantilla.</p>
@@ -840,7 +850,6 @@ footer .flinks{flex-wrap:wrap}
 <section id="testimonios" hidden>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Creadores que ya lo usan</span>
       <h2>Lo que cambió en sus canales.</h2>
     </div>
     <div class="tgrid" id="tgrid"></div>
@@ -850,7 +859,6 @@ footer .flinks{flex-wrap:wrap}
 <section style="background:var(--bg2)">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Por qué así</span>
       <h2>Ni plantillas genéricas, ni depender de un editor.</h2>
     </div>
     <div class="compare reveal">
@@ -867,7 +875,6 @@ footer .flinks{flex-wrap:wrap}
 <section>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Calculá tu ahorro</span>
       <h2>¿Cuántas horas te devolvés por semana?</h2>
     </div>
     <div class="calc reveal">
@@ -896,7 +903,6 @@ footer .flinks{flex-wrap:wrap}
 <section id="planes" style="background:var(--bg2)">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Planes</span>
       <h2 data-co-h>Elegí tu plan.</h2>
       <p data-co-p>Los tres planes se pagan <b>una sola vez</b>, no son mensuales, y el sistema queda tuyo. Lo único mensual es el soporte, y es opcional.</p>
       <p class="reqs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Para usarlo necesitás una compu con Windows o Mac y tu suscripción a Claude (desde USD 20 por mes). En Starter y Pro lo instalo yo; el KIT lo instala Claude solo.</span></p>
@@ -1009,7 +1015,6 @@ footer .flinks{flex-wrap:wrap}
 <section>
   <div class="wrap faq" id="faq">
     <div class="sec-head reveal">
-      <span class="eyebrow">Preguntas frecuentes</span>
       <h2>Antes de arrancar</h2>
     </div>
     <details open><summary>¿Tengo que saber editar?</summary><p>No. El sistema edita por vos. Vos revisás el resultado y, si querés un cambio, lo pedís con tus palabras.</p></details>
@@ -1033,7 +1038,6 @@ footer .flinks{flex-wrap:wrap}
 <section class="final" style="padding-top:20px">
   <div class="wrap">
     <div class="final-box reveal">
-      <span class="eyebrow">Tu próximo paso</span>
       <h2>Dejá de editar.<br><span class="hl">Volvé a crear.</span></h2>
       <p>Elegí tu plan ahora, o hacé el diagnóstico gratis y en dos minutos sabés cuánto tiempo te podés ahorrar.</p>
       <div class="cta-row" style="justify-content:center">
