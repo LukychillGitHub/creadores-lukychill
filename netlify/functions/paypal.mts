@@ -7,39 +7,7 @@ import { facturarVenta } from "../lib/facturas.mts";
 import { reservarCupon, leerReserva, confirmarCupon, pagadorYaUso } from "../lib/cupones.mts";
 import { SUP, SITE, producto, leerClave, conSoporte, json, origenValido, registrarVenta, guardarVentaSoporte, ventasSoporte, permitir, demasiados } from "../lib/comun.mts";
 
-// Client IDs (públicos). Si existe PAYPAL_LIVE_SECRET se cobra de verdad; si no, en modo prueba.
-const SANDBOX_CLIENT_ID = "BAAk-I71iPAhmf9pzDyJctorVUX4kFwh9zUrQQFHC6beXIShL6WyxqiXQwFVjZXtUHKAGQHvW1U7EgHpLQ";
-const LIVE_CLIENT_ID = "BAAUvaonxTFQO6SJpw5N7x_rqKRw8Tr8gmFvffjAsSWJ--1aWt6PuARSLo-zv2qmilzetO3UwVopfrrrYI";
-const live = () => !!Netlify.env.get("PAYPAL_LIVE_SECRET");
-const clientId = () => (live() ? LIVE_CLIENT_ID : SANDBOX_CLIENT_ID);
-const base = () => (live() ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com");
-
-async function token() {
-  const sec = live() ? Netlify.env.get("PAYPAL_LIVE_SECRET") : Netlify.env.get("PAYPAL_SECRET");
-  if (!sec) throw new Error("Falta configurar PayPal");
-  const r = await fetch(base() + "/v1/oauth2/token", {
-    method: "POST",
-    headers: { Authorization: "Basic " + btoa(clientId() + ":" + sec), "Content-Type": "application/x-www-form-urlencoded" },
-    body: "grant_type=client_credentials",
-  });
-  const d = await r.json();
-  if (!r.ok) throw new Error("PayPal auth " + r.status);
-  return d.access_token as string;
-}
-async function pp(path: string, body?: unknown) {
-  const r = await fetch(base() + path, {
-    method: body === undefined ? "GET" : "POST",
-    headers: {
-      Authorization: "Bearer " + (await token()),
-      "Content-Type": "application/json",
-      "PayPal-Request-Id": crypto.randomUUID(),
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const d = await r.json();
-  if (!r.ok) throw new Error("PayPal " + r.status + ": " + (d.name || "error"));
-  return d;
-}
+import { live, clientId, pp } from "../lib/paypal-api.mts";
 
 // Plan de suscripción mensual del soporte: se busca por nombre y, si no existe, se crea una sola vez.
 let supPlan = "";
