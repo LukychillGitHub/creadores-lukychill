@@ -28,6 +28,11 @@
   status = 404
   force = true
 [[redirects]]
+  from = "/apps-script/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
   from = "/node_modules/*"
   to = "/404"
   status = 404
