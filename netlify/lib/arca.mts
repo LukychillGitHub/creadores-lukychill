@@ -11,6 +11,7 @@
 import forge from "node-forge";
 import qrcode from "qrcode-generator";
 import { getStore } from "@netlify/blobs";
+import https from "node:https";
 
 export const arcaConfigurado = () =>
   !!(Netlify.env.get("ARCA_CUIT") && Netlify.env.get("ARCA_PV") && Netlify.env.get("ARCA_CERT") && Netlify.env.get("ARCA_KEY"));
@@ -46,14 +47,29 @@ const tags = (xml: string, t: string) => [...xml.matchAll(new RegExp(`<(?:\\w+:)
 const arg = (d = new Date()) => new Date(d.getTime() - 3 * 3600e3);
 export const ymd = (d = new Date()) => arg(d).toISOString().slice(0, 10).replace(/-/g, "");
 
-async function soap(url: string, action: string, body: string) {
-  const r = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "text/xml; charset=utf-8", SOAPAction: action },
-    body: `<?xml version="1.0" encoding="UTF-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>${body}</soap:Body></soap:Envelope>`,
+// Los servidores de ARCA negocian una clave Diffie-Hellman de 1024 bits. Node 24 (OpenSSL 3.5) la rechaza por
+// defecto ("dh key too small"), así que solo para ARCA se baja el nivel de seguridad de OpenSSL a 1 (el que usaba
+// Node 22). El certificado del servidor se sigue verificando igual.
+const arcaAgent = new https.Agent({ keepAlive: true, ciphers: "DEFAULT@SECLEVEL=1" });
+function post(url: string, headers: Record<string, string>, body: string): Promise<{ status: number; text: string }> {
+  return new Promise((resolve, reject) => {
+    const q = https.request(url, { method: "POST", agent: arcaAgent, headers: { ...headers, "Content-Length": String(Buffer.byteLength(body)) }, timeout: 25000 }, (res) => {
+      const partes: Buffer[] = [];
+      res.on("data", (c: Buffer) => partes.push(c));
+      res.on("end", () => resolve({ status: res.statusCode || 0, text: Buffer.concat(partes).toString("utf8") }));
+      res.on("error", reject);
+    });
+    q.on("timeout", () => q.destroy(new Error("ARCA: tiempo de espera agotado")));
+    q.on("error", reject);
+    q.end(body);
   });
-  const t = await r.text();
-  if (!r.ok) throw new Error(`ARCA ${r.status}: ${desesc(tag(t, "faultstring")).slice(0, 200) || t.slice(0, 200)}`);
+}
+
+async function soap(url: string, action: string, body: string) {
+  const r = await post(url, { "Content-Type": "text/xml; charset=utf-8", SOAPAction: action },
+    `<?xml version="1.0" encoding="UTF-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>${body}</soap:Body></soap:Envelope>`);
+  const t = r.text;
+  if (r.status < 200 || r.status >= 300) throw new Error(`ARCA ${r.status}: ${desesc(tag(t, "faultstring")).slice(0, 200) || t.slice(0, 200)}`);
   return t;
 }
 
