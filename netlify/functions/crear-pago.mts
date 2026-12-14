@@ -14,10 +14,10 @@ export default async (req: Request, context: Context) => {
   if (!(await permitir(context.ip, "mp", 10, 600))) return demasiados();
   const token = Netlify.env.get("MP_ACCESS_TOKEN");
   if (!token) return json({ error: "Falta configurar el cobro" }, 503);
-  let plan = "", fmt = "shorts", sup = false, cupon = "", email = "";
+  let plan = "", fmt = "shorts", sup = false, cupon = "", email = "", medir = false;
   try {
     const b = await req.json(); plan = String(b.plan || ""); fmt = String(b.fmt || "shorts"); sup = b.sup === true;
-    cupon = String(b.cupon || ""); email = String(b.email || "");
+    cupon = String(b.cupon || ""); email = String(b.email || ""); medir = b.medir === true;
   } catch { /* vacío */ }
   const p = producto(plan, fmt);
   if (!p) return json({ error: "Plan inválido" }, 400);
@@ -32,9 +32,10 @@ export default async (req: Request, context: Context) => {
     } catch (e) { console.error("cupon", e); return json({ error: "No se pudo aplicar el cupón. Probá de nuevo.", cupon: true }, 502); }
   }
   // Mail donde el comprador quiere recibir la compra (puede ser distinto al de su cuenta de Mercado Pago).
+  // También se guarda si aceptó las cookies de medición: sin eso, la compra no se le avisa a Meta.
   const mail = mailValido(email);
-  if (mail) {
-    try { ref += "-p-" + (await guardarPedido({ email: mail })); } catch (e) { console.error("pedido", e); }
+  if (mail || medir) {
+    try { ref += "-p-" + (await guardarPedido({ ...(mail ? { email: mail } : {}), ...(medir ? { meta: true } : {}) })); } catch (e) { console.error("pedido", e); }
   }
   try {
     const rate = await cotizacionTarjeta();
