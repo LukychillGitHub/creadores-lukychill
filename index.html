@@ -604,6 +604,32 @@ footer .flinks{flex-wrap:wrap}
   .step{border-top:1px solid var(--line);padding:24px 0 28px}
   .step::before{font-size:2.2rem;margin-bottom:10px}
 }
+
+/* Comparativas de planes y formatos */
+.cmp{margin-top:56px}
+.cmp h3{font-size:1.45rem;margin:0 0 6px}
+.cmp>p{color:var(--muted);margin:0 0 18px;max-width:720px}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cmp table{width:100%;border-collapse:collapse;min-width:640px;font-size:.93rem}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-size:.95rem;background:var(--surface2)}
+.cmp thead th small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.cmp tbody th{font-weight:600;color:var(--ink);width:26%}
+.cmp td.no{color:var(--muted)}
+.cmp td.si{color:var(--good);font-weight:700}
+.cmp .grp th{background:var(--surface2);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.cmp .pro{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.cmp .nota{font-size:.82rem;color:var(--muted);margin-top:10px}
+.cmp-hint{display:none;font-size:.8rem;color:var(--muted);margin:-8px 0 8px}
+@media (max-width:640px){
+  .cmp table{min-width:540px;font-size:.84rem}
+  .cmp th,.cmp td{padding:10px}
+  .cmp tbody th,.cmp thead th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);width:118px;min-width:118px;box-shadow:1px 0 0 var(--line)}
+  .cmp thead th:first-child{background:var(--surface2)}
+  .cmp .grp th{position:sticky;left:0;background:var(--surface2);box-shadow:none}
+  .cmp-hint{display:block}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -925,8 +951,9 @@ footer .flinks{flex-wrap:wrap}
             <ul>
               <li data-fmt-solo="shorts combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>4 recetas verticales: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay</li>
               <li data-fmt-solo="shorts combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Cortes, subtítulos, zooms, música y gancho inicial</li>
-              <li data-fmt-solo="horizontal combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Receta de video largo para YouTube: cortes, subtítulos y .srt</li>
-              <li data-fmt-solo="horizontal combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Capítulos para la descripción y miniatura con tu marca</li>
+              <li data-fmt-solo="horizontal combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>4 recetas para YouTube: video hablado, tutorial de pantalla, partida comentada y directo a video</li>
+              <li data-fmt-solo="horizontal combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Zooms donde pasa la acción, títulos por paso, capítulos y miniatura con tu marca</li>
+              <li data-fmt-solo="combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Exclusiva del Combo: saca de 3 a 5 Shorts de cada video largo</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu marca con un comando, y tus ajustes guardados video a video</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Claude lo instala solo en tu compu y te deja OBS listo para grabar</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Guía en PDF con el glosario de sus más de 90 comandos</li>
@@ -943,11 +970,11 @@ footer .flinks{flex-wrap:wrap}
               <li class="inc-kit"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span><b>Todo el KIT incluido</b><small>Valor USD <span data-precio="kit">70</span>. Te lo dejamos configurado con tu estilo, sin que toques nada.</small></span></li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Diagnóstico de tu canal para elegir la receta justa</li>
               <li data-fmt-solo="shorts"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu receta vertical principal, a medida con tu marca: fuentes, colores y logo</li>
-              <li data-fmt-solo="horizontal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu receta de video largo armada con tu marca: fuentes, colores y logo</li>
-              <li data-fmt-solo="combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Una receta vertical y la de video largo, armadas con tu marca</li>
+              <li data-fmt-solo="horizontal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu receta de YouTube principal armada con tu marca: fuentes, colores y logo</li>
+              <li data-fmt-solo="combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Una receta vertical y una de YouTube, armadas con tu marca</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Subtítulos, cortes, zooms y sonido con tu estilo</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Instalación guiada en tu compu</li>
-              <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hasta 2 rondas de ajustes sobre tus primeros videos</li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>1 ronda de ajustes sobre tus primeros videos</li>
             </ul>
             <button class="btn btn-ghost pick" type="button" data-pick="starter" role="radio" aria-checked="false">Elegir Starter</button>
           </article>
@@ -959,7 +986,7 @@ footer .flinks{flex-wrap:wrap}
             <div class="per"><b>Pago único</b>, no es mensual · entrega entre el día 14 y el 21</div>
             <ul>
               <li class="inc-kit"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span><b>Todo lo del Starter, con el KIT incluido</b><small>El KIT (valor USD <span data-precio="kit">70</span>) y el armado a medida, en todos tus tipos de video.</small></span></li>
-              <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hasta 4 tipos de video del formato que elegiste</li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hasta 4 tipos de video a tu medida, con 1 ronda de ajustes por cada uno</li>
               <li data-fmt-solo="combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Clips verticales sacados de tus videos largos</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Análisis de tus estadísticas y banco de ideas basado en lo que te funcionó</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Plan para grabar en tandas, carruseles y subtítulos traducidos</li>
@@ -986,6 +1013,53 @@ footer .flinks{flex-wrap:wrap}
       <aside class="summary co-only" id="summary" aria-live="polite">
         <div class="sum-card" data-cart-view></div>
       </aside>
+    </div>
+
+
+    <div class="cmp reveal" id="comparar-planes">
+      <h3>¿Qué cambia entre KIT, Starter y Pro?</h3>
+      <p>El editor es el mismo en los tres. Lo que cambia es quién lo deja funcionando a tu medida y cuánto te acompaño.</p>
+      <p class="cmp-hint">Deslizá la tabla para ver todo →</p><div class="cmp-wrap"><table>
+        <thead><tr><th></th><th>KIT<small>Hacelo vos · desde USD <span data-precio-min="kit">70</span></small></th><th>Starter<small>Te lo armamos · desde USD <span data-precio-min="starter">200</span></small></th><th class="pro">Pro<small>Todo tu canal · desde USD <span data-precio-min="pro">500</span></small></th></tr></thead>
+        <tbody>
+          <tr><th>Quién lo instala</th><td>Claude solo, siguiendo la guía</td><td>Yo, con instalación guiada en tu compu</td><td class="pro">Yo, con instalación guiada en tu compu</td></tr>
+          <tr><th>Diagnóstico de tu canal</th><td class="no">No</td><td class="si">Sí</td><td class="pro si">Sí</td></tr>
+          <tr><th>Tu marca (fuentes, colores, logo)</th><td>La cargás vos con un comando</td><td>Te la dejo puesta</td><td class="pro">Te la dejo puesta</td></tr>
+          <tr><th>Recetas afinadas con tus videos reales</th><td class="no">No, usás las recetas estándar</td><td>Tu receta principal</td><td class="pro">Hasta 4 tipos de video</td></tr>
+          <tr><th>Rondas de ajustes</th><td class="no">No</td><td>1 sobre tus primeros videos</td><td class="pro">1 por cada tipo de video</td></tr>
+          <tr><th>Ideas con tus números</th><td class="no">No</td><td class="no">No</td><td class="pro">Análisis de tus estadísticas y banco de ideas</td></tr>
+          <tr><th>Plan de grabación, carruseles y subtítulos traducidos</th><td class="no">No</td><td class="no">No</td><td class="pro si">Sí</td></tr>
+          <tr><th>Acompañamiento</th><td>Mail, solo por fallas de instalación</td><td>Hasta la entrega</td><td class="pro">30 días por WhatsApp</td></tr>
+          <tr><th>Soporte mensual (USD 80, opcional)</th><td class="no">No disponible</td><td>Lo podés sumar</td><td class="pro">Lo podés sumar</td></tr>
+          <tr><th>Entrega</th><td>Descarga inmediata</td><td>Entre el día 10 y el 14</td><td class="pro">Entre el día 14 y el 21</td></tr>
+          <tr><th>Ideal si</th><td>Te animás solo y querés pagar menos</td><td>Tenés un formato principal y no querés tocar nada técnico</td><td class="pro">Tenés varios formatos y querés crecer con datos</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">Empezaste con el KIT y te trabaste: pasás a Starter o Pro pagando solo la diferencia.</p>
+    </div>
+
+    <div class="cmp reveal" id="comparar-formatos">
+      <h3>¿Shorts, Horizontal o Combo?</h3>
+      <p>Los tres traen la misma base: 56 efectos, 16 estilos de subtítulos, tu marca y OBS listo para grabar. Lo que cambia son las recetas: cada tipo de video se edita distinto, porque lo que sobra en cada uno es distinto.</p>
+      <p class="cmp-hint">Deslizá la tabla para ver todo →</p><div class="cmp-wrap"><table>
+        <thead><tr><th>Receta</th><th>Shorts</th><th>Horizontal</th><th>Combo</th><th>A mano → con el editor<small>tiempo tuyo por video, estimado</small></th></tr></thead>
+        <tbody>
+          <tr class="grp"><th colspan="5">Verticales 9:16 · TikTok, Reels y Shorts</th></tr>
+          <tr><th>Hablando a cámara<small class="muted" style="display:block;font-weight:400">gancho, zooms y subtítulos</small></th><td class="si">✓</td><td class="no">—</td><td class="si">✓</td><td>1 h → 10 min</td></tr>
+          <tr><th>Tutorial en pasos<small class="muted" style="display:block;font-weight:400">lista de pasos que se marca sola</small></th><td class="si">✓</td><td class="no">—</td><td class="si">✓</td><td>1 h 30 → 15 min</td></tr>
+          <tr><th>Tutorial gaming<small class="muted" style="display:block;font-weight:400">pantalla dividida cámara y juego</small></th><td class="si">✓</td><td class="no">—</td><td class="si">✓</td><td>2 h → 15 min</td></tr>
+          <tr><th>Gameplay / clip<small class="muted" style="display:block;font-weight:400">la jugada clave con cámara lenta</small></th><td class="si">✓</td><td class="no">—</td><td class="si">✓</td><td>45 min → 10 min</td></tr>
+          <tr class="grp"><th colspan="5">Horizontales 16:9 · YouTube, con capítulos, .srt y miniatura</th></tr>
+          <tr><th>Video hablado<small class="muted" style="display:block;font-weight:400">charla, opinión o vlog de 20 min</small></th><td class="no">—</td><td class="si">✓</td><td class="si">✓</td><td>3 h → 30 min</td></tr>
+          <tr><th>Tutorial de pantalla<small class="muted" style="display:block;font-weight:400">zoom donde hacés clic, título por paso</small></th><td class="no">—</td><td class="si">✓</td><td class="si">✓</td><td>4 h → 30 min</td></tr>
+          <tr><th>Partida comentada<small class="muted" style="display:block;font-weight:400">sin menús ni cargas, abre con tu mejor jugada</small></th><td class="no">—</td><td class="si">✓</td><td class="si">✓</td><td>3 h → 30 min</td></tr>
+          <tr><th>Directo a video<small class="muted" style="display:block;font-weight:400">de 3 h de directo a 20 min con lo mejor</small></th><td class="no">—</td><td class="si">✓</td><td class="si">✓</td><td>8 h → 1 h</td></tr>
+          <tr class="grp"><th colspan="5">Exclusiva del Combo</th></tr>
+          <tr><th>Clips desde el video largo<small class="muted" style="display:block;font-weight:400">de 3 a 5 Shorts de cada video largo</small></th><td class="no">—</td><td class="no">—</td><td class="si">✓</td><td>4 h → 40 min</td></tr>
+          <tr><th>KIT</th><td>USD <span data-precio-fijo="kit-shorts">70</span></td><td>USD <span data-precio-fijo="kit-horizontal">150</span></td><td>USD <span data-precio-fijo="kit-combo">200</span></td><td></td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">"Con el editor" es tu tiempo: revisar el plan, aprobarlo y mirar el resultado. La compu edita sola mientras hacés otra cosa. Los tiempos a mano son los de una edición típica en un editor de video y varían según tu práctica.</p>
     </div>
 
     <div class="trustrow reveal">
@@ -1026,7 +1100,7 @@ footer .flinks{flex-wrap:wrap}
     <details><summary>¿Cómo pago?</summary><p>Desde el carrito de esta página. En pesos con Mercado Pago (tarjeta, débito o dinero en cuenta, al dólar tarjeta del día), con las cuotas que te ofrezca Mercado Pago según tu tarjeta, o en dólares con PayPal en un solo pago. Tus datos de tarjeta los maneja la plataforma de pago, nunca pasan por mí.</p></details>
     <details><summary>¿Tengo que pagar algo más?</summary><p>Solo tu propia suscripción a Claude, la inteligencia artificial que corre el sistema (desde USD 20 por mes, se la pagás directo a Anthropic). El armado y la instalación ya están incluidos en el precio del plan.</p></details>
     <details><summary>¿KIT, Starter o Pro?</summary><p>KIT si te animás a configurarlo solo con la guía y no necesitás ayuda personal. Starter si subís un solo tipo de video y querés dejar de editarlo a mano. Pro si tenés varios formatos o querés que el sistema también te diga qué grabar según tus números. Starter y Pro incluyen todo el KIT, pero configurado a tu medida con tu estilo. Si dudás, el diagnóstico gratis te lo dice.</p></details>
-    <details><summary>¿Shorts, Horizontal o Combo?</summary><p>Los tres traen lo mismo de base: los 56 efectos, los 16 estilos de subtítulos, tu marca y OBS listo para grabar. Lo que cambia son las <b>recetas</b>, que deciden cómo se edita cada tipo de video. <b>Shorts</b> trae 4 recetas verticales 9:16 para Reels, TikTok y Shorts: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay. <b>Horizontal</b> trae la receta de video largo 16:9 para YouTube: cortes, voz limpia, tu cámara en una esquina, subtítulos y .srt, capítulos para la descripción y miniatura. <b>Combo</b> trae las 5 recetas y sale más barato que comprarlos por separado. Si después querés sumar el otro formato, pasás a Combo pagando solo la diferencia.</p></details>
+    <details><summary>¿Shorts, Horizontal o Combo?</summary><p>Los tres traen lo mismo de base: los 56 efectos, los 16 estilos de subtítulos, tu marca y OBS listo para grabar. Lo que cambia son las <b>recetas</b>, que deciden cómo se edita cada tipo de video. <b>Shorts</b> trae 4 recetas verticales 9:16 para Reels, TikTok y Shorts: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay. <b>Horizontal</b> trae 4 recetas 16:9 para YouTube: video hablado, tutorial de pantalla (con zoom donde hacés clic), partida comentada (sin menús ni cargas) y directo a video (de horas de directo a 15 a 30 minutos con lo mejor), todas con capítulos, .srt y miniatura. <b>Combo</b> trae las 8 y una exclusiva: saca de 3 a 5 Shorts de cada video largo. Si después querés sumar el otro formato, pasás a Combo pagando solo la diferencia.</p></details>
     <details><summary>¿El sistema es mío?</summary><p>Sí. Queda instalado en tu compu y lo usás todas las veces que quieras, sin pagar por video.</p></details>
     <details><summary>¿Tengo que darte mis contraseñas o claves?</summary><p>No. No necesitás darme contraseñas, claves ni acceso a tus cuentas. El editor trabaja con los videos que dejás en tu compu, y en el Pro el análisis lee lo público de tu canal con el link; lo de adentro (retención, CTR) sale de un archivo que descargás vos de tu panel cuando quieras. Todo queda en tu compu.</p></details>
     <details><summary>¿Y si no me convence?</summary><p>Podés arrepentirte en cualquier momento hasta que te entregue el sistema y te devuelvo el 100%. La entrega nunca es antes del día 10 desde la compra, así que siempre tenés al menos esos 10 días. Una vez entregado, ya no hay reembolso, porque es un software hecho a medida para vos. Está todo en <a href="reembolsos.html">reembolsos</a>.</p></details>
