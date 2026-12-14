@@ -17,6 +17,7 @@ const pedidoDe = (ref: string) => (ref.match(/-p-([a-f0-9]{12})/) || [])[1] || "
 const reservaDe = (ref: string) => (ref.match(/-c-([a-f0-9]{16})/) || [])[1] || "";
 
 // Compra en pesos para Meta (API de Conversiones). Así las ventas de Mercado Pago cuentan en los anuncios.
+// Solo se manda si el comprador aceptó las cookies de medición (queda guardado en su pedido).
 const META_PIXEL = "1249866514223902";
 async function sha256(t: string) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t.trim().toLowerCase()));
@@ -53,7 +54,8 @@ type Venta = { id: string; email?: string; payerId?: string; nombre: string; pla
 async function procesar(d: Venta) {
   // Si eligió otro mail en el carrito, la compra y la factura van a ese mail (el de Mercado Pago queda anotado aparte).
   const emailPago = d.email;
-  if (d.pedido) { const ped = await leerPedido(d.pedido); if (ped?.email) d.email = ped.email; }
+  let medir = false; // solo si aceptó las cookies de medición en la página
+  if (d.pedido) { const ped = await leerPedido(d.pedido); if (ped?.email) d.email = ped.email; medir = ped?.meta === true; }
   // Cupón: el monto esperado es el de la reserva (calculado por el servidor), y la reserva tiene que ser de este mismo plan.
   let usdCupon: number | undefined, cupon = "", problemaCupon = "";
   if (d.reserva) {
@@ -83,7 +85,7 @@ async function procesar(d: Venta) {
     await facturarVenta(d.id, { total: d.monto, email: d.email, nombre: d.nombre, detalle: p?.name || d.plan });
   }
   if (d.soporte) await guardarVentaSoporte(d.id, { medio: "mp", email: emailPago || d.email, payerId: d.payerId ? String(d.payerId) : undefined });
-  if (r === "nueva" && !alerta) await avisarMeta(d);
+  if (r === "nueva" && !alerta && medir) await avisarMeta(d);
   return true;
 }
 
