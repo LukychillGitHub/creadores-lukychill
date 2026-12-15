@@ -373,6 +373,15 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .paybtn.mp{background:#009ee3;color:#fff}
 .paybtn.pp{background:#ffc439;color:#14100c}
 .cv-go[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+body.fin section:not(#finalizar),body.fin .cart-fab,body.fin .lk-fab{display:none!important}
+#finalizar{padding:28px 16px 48px;background:var(--bg)}
+.fin-w{max-width:560px;margin:0 auto}
+.fin-back{background:none;border:0;padding:6px 0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer}
+.fin-back:hover{color:var(--ink)}
+.fin-h{font-size:clamp(1.7rem,5vw,2.2rem);letter-spacing:-.02em;margin:6px 0 14px}
+.fin-card .cv-h{display:none}
+.fin-card .cv-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fin-card .cv-mail{border-top:0;margin-top:20px;padding-top:0}
 .co-pago{margin-top:16px}
 .co-pago-h{font-weight:700;font-size:1.05rem;color:var(--ink)}
 .co-pago-s{display:block;color:var(--muted);font-size:.8rem;margin:2px 0 10px}
@@ -875,6 +884,14 @@ footer .flinks{flex-wrap:wrap}
   </div>
 </section>
 
+<section id="finalizar" hidden>
+  <div class="fin-w">
+    <button type="button" class="fin-back" data-fin-salir>← Cambiar plan</button>
+    <h1 class="fin-h">Finalizar compra</h1>
+    <div class="fin-card" data-cart-view></div>
+  </div>
+</section>
+
 <section>
   <div class="wrap faq" id="faq">
     <div class="sec-head reveal">
@@ -1043,8 +1060,11 @@ footer .flinks{flex-wrap:wrap}
     save();
   }
   function bump(){var f=$('#cartfab');if(f){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}var c=$('#cartbtn');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
-  function setPlan(k){var prev=cart.plan;cart.plan=k;if(k==='kit')cart.sup=false;render();bump();if(k==='kit'&&CO&&window.matchMedia('(max-width:1000px)').matches){openCart();return}toast(prev&&prev!==k?'Cambiaste a '+nombre(k):nombre(k)+' agregado al pedido')}
+  function setPlan(k){var prev=cart.plan;cart.plan=k;if(k==='kit')cart.sup=false;render();bump();if(CO){entrarFin();return}toast(prev&&prev!==k?'Cambiaste a '+nombre(k):nombre(k)+' agregado al pedido')}
   function setFmt(f){if(!FMTS[f]||f===cart.fmt)return;cart.fmt=f;render();if(cart.plan)toast('Formato '+FMTS[f]+': '+nombre(cart.plan)+', '+usd(precio(cart.plan)))}
+  function entrarFin(reemplazar){if(!cart.plan)return;closeCart();document.body.classList.add('fin');$('#finalizar').hidden=false;window.scrollTo(0,0);var u=location.pathname+'?plan='+cart.plan+'&fmt='+cart.fmt;try{if(reemplazar)history.replaceState({fin:1},'',u);else if(!(history.state&&history.state.fin))history.pushState({fin:1},'',u)}catch(e){}}
+  function salirFin(desdeAtras){document.body.classList.remove('fin');$('#finalizar').hidden=true;try{if(!desdeAtras&&history.state&&history.state.fin)history.replaceState(null,'',location.pathname)}catch(e){}var pl=$('.shop-plans');pl&&pl.scrollIntoView({block:'start'})}
+  window.addEventListener('popstate',function(e){if(e.state&&e.state.fin)entrarFin(true);else if(document.body.classList.contains('fin'))salirFin(true)});
   function openCart(){var tt=$('#toast');if(tt)tt.hidden=true;$('#drawer').hidden=false;$('#drawer-bg').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var x=$('#drawer .x');x&&x.focus()},50)}
   function closeCart(){$('#drawer').hidden=true;$('#drawer-bg').hidden=true;document.body.style.overflow=''}
   var MODAL_DEFAULT=null,MODAL_X='<button type="button" class="x" data-close-modal aria-label="Cerrar">×</button>';
@@ -1169,7 +1189,7 @@ footer .flinks{flex-wrap:wrap}
       .catch(function(err){cupUI.busy=false;cupUI.msg=(err&&err.error)||'No se pudo revisar el cupón. Probá de nuevo.';render()});
   }
   document.addEventListener('click',function(e){
-    var t=e.target.closest('[data-metodo],[data-cupon],[data-cupon-abrir],[data-sin-cupon],[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],#drawer-bg,#cartbtn');
+    var t=e.target.closest('[data-metodo],[data-cupon],[data-cupon-abrir],[data-sin-cupon],[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],[data-fin-salir],#drawer-bg,#cartbtn');
     if(!t){if(e.target.id==='modal'){$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}return}
     if(t.hasAttribute('data-cupon-abrir')){cupUI.open=true;render();var ci=$$('[data-cup="c"]').filter(function(x){return x.offsetParent})[0];ci&&ci.focus();return}
     if(t.hasAttribute('data-sin-cupon')){cart.cupon=null;render();checkout(LAST_CUR);return}
@@ -1179,9 +1199,10 @@ footer .flinks{flex-wrap:wrap}
     if(t.dataset.fmt){setFmt(t.dataset.fmt);return}
     if(t.dataset.cur&&!t.hasAttribute('data-checkout')){cart.cur=t.dataset.cur;render();return}
     if(!CO&&(t.dataset.pick||t.id==='cartbtn'||t.hasAttribute('data-open-cart'))){if(t.dataset.pick){cart.plan=t.dataset.pick;save()}location.href='comprar.html'+(cart.plan?'?plan='+cart.plan+'&fmt='+cart.fmt:'');return}
-    if(t.hasAttribute('data-open-drawer')){openCart();return}
-    if(t.dataset.pick){if(cart.plan===t.dataset.pick){openCart();return}setPlan(t.dataset.pick)}
-    else if(t.dataset.rm==='plan'){cart.plan=null;cart.sup=false;render();toast('Quitaste el plan del pedido')}
+    if(t.hasAttribute('data-fin-salir')){salirFin();return}
+    if(t.hasAttribute('data-open-drawer')){if(CO&&cart.plan){entrarFin();return}openCart();return}
+    if(t.dataset.pick){if(cart.plan===t.dataset.pick){if(CO){entrarFin();return}openCart();return}setPlan(t.dataset.pick)}
+    else if(t.dataset.rm==='plan'){cart.plan=null;cart.sup=false;render();if(document.body.classList.contains('fin'))salirFin();toast('Quitaste el plan del pedido')}
     else if(t.dataset.rm==='sup'){cart.sup=false;render();toast('Quitaste el soporte mensual')}
     else if(t.hasAttribute('data-addsup')){if(cart.plan==='kit')return;cart.sup=true;render();bump();toast('Soporte mensual agregado')}
     else if(t.hasAttribute('data-topro')){setPlan('pro')}
@@ -1195,6 +1216,7 @@ footer .flinks{flex-wrap:wrap}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}});
   if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}}catch(e){}}
   render();
+  try{if(CO&&cart.plan&&new URLSearchParams(location.search).get('plan')&&!new URLSearchParams(location.search).get('pago'))entrarFin(true)}catch(e){}
   /* Vuelta desde Mercado Pago o PayPal (?pago=ok|pendiente|error|soporte|cancelado) */
   try{var pg=new URLSearchParams(location.search).get('pago'),PG={
     ok:['¡Pago recibido!','Gracias. Para arrancar, completá el diagnóstico así conozco tu canal y armamos todo a tu medida.',1],
