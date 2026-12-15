@@ -19,14 +19,26 @@ export const CUPONES: Record<string, Cupon> = {
 };
 
 const PCT_TOPE = 50; // ningún cupón puede descontar más que esto, aunque alguien lo escriba mal en CUPONES
+
+// Cupón de PRUEBA (para hacer compras reales de punta a punta casi gratis): el código NO está en el repositorio
+// (que es público), vive en la variable de entorno CUPON_PRUEBA de Netlify. 99 % de descuento, solo KIT,
+// UN solo uso en total: después de usarlo queda agotado. Sin la variable, no existe.
+const PRUEBA: Cupon = { pct: 99, max: 1, planes: ["kit"] };
+function codigoPrueba(): string {
+  const v = String((globalThis as any).Netlify?.env?.get("CUPON_PRUEBA") || "").trim().toUpperCase();
+  return /^[A-Z0-9]{8,24}$/.test(v) && !propio(CUPONES, v) ? v : "";
+}
+const cuponDe = (c: string): Cupon | null => (propio(CUPONES, c) ? CUPONES[c] : c && c === codigoPrueba() ? PRUEBA : null);
 const RESERVA_MS = 2 * 60 * 60 * 1000;
 const propio = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 const store = () => getStore({ name: "cupones", consistency: "strong" });
 
 export function normCodigo(c: unknown): string | null {
   const s = String(c ?? "").trim().toUpperCase().replace(/\s+/g, "");
-  if (!/^[A-Z0-9]{3,24}$/.test(s) || !propio(CUPONES, s)) return null;
-  const k = CUPONES[s];
+  if (!/^[A-Z0-9]{3,24}$/.test(s)) return null;
+  const k = cuponDe(s);
+  if (!k) return null;
+  if (k === PRUEBA) return s;
   if (!Number.isInteger(k.pct) || k.pct < 1 || k.pct > PCT_TOPE || !Number.isInteger(k.max) || k.max < 1) return null;
   return s;
 }
@@ -49,7 +61,8 @@ async function sha(t: string) {
 }
 
 // Precio con descuento, redondeado a centavos. Si da algo raro, se rechaza (devuelve null).
-export function conDescuento(usd: number, pct: number): number | null {
+export function conDescuento(usd: number, pct: number, prueba = false): number | null {
+  if (prueba) return usd > 0 ? Math.round(usd * (100 - PRUEBA.pct)) / 100 : null;
   if (!(usd > 0) || !Number.isInteger(pct) || pct < 1 || pct > PCT_TOPE) return null;
   const v = Math.round(usd * (100 - pct)) / 100;
   if (!(v >= 1) || v < usd / 2 || v >= usd) return null;
@@ -77,11 +90,11 @@ const MSG = {
 async function base(codigo: unknown, email: unknown, plan: string, usdLista: number) {
   const c = normCodigo(codigo);
   if (!c) return { ok: false as const, error: MSG.invalido };
-  const k = CUPONES[c];
+  const k = cuponDe(c)!;
   if (!k.planes.includes(plan)) return { ok: false as const, error: MSG.plan };
   const m = normEmail(email);
   if (!m) return { ok: false as const, error: MSG.mail };
-  const usd = conDescuento(usdLista, k.pct);
+  const usd = conDescuento(usdLista, k.pct, k === PRUEBA);
   if (usd === null) return { ok: false as const, error: MSG.invalido };
   return { ok: true as const, c, k, persona: await sha(c + "|" + m), usd };
 }
