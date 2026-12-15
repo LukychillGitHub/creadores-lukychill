@@ -235,6 +235,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px}
 .pz+.pz{--c:#ffc439}
 @container (max-width:300px){.pz{flex-direction:column;align-items:flex-start;gap:6px}.pz-l{order:0}.amount,.pz .ars{font-size:clamp(1.3rem,calc((100cqi - 30px) / 6.6),2.1rem)}}
 .pz-l{order:2;display:flex;align-items:center;flex:none}
+.pz-usd{font-size:.74rem;font-weight:700;color:#003087;background:#fff;border-radius:999px;padding:4px 9px;white-space:nowrap}
 .pz-l .logo-mp,.pz-l .logo-pp{font-size:.72rem;padding:3px 8px 3px 4px;border:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pz-l .logo-mp i{width:15px;height:11px}.pz-l .logo-mp i::after{left:3px;top:3px;width:9px;height:3px}
 .amount,.pz .ars{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.4rem,calc((100cqi - 150px) / 6.3),2.3rem);line-height:1.05;margin:0;color:var(--ink);white-space:nowrap}
@@ -713,7 +714,7 @@ footer .flinks{flex-wrap:wrap}
           <article class="plan" data-plan="kit">
             <h3>KIT</h3>
             <p class="for"><b>Hacelo vos.</b> El editor listo para instalar: lo configurás solo con la guía.</p>
-            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="70" data-ars-plan="kit"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="kit">70</span></div></div></div>
+            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="70" data-ars-plan="kit"></div></div><div class="pz"><span class="pz-l pz-usd">Tarjeta o PayPal</span><div class="amount"><sup>USD</sup><span data-precio="kit">70</span></div></div></div>
             <div class="per"><b>Pago único</b> · descarga inmediata</div>
             <ul>
               <li data-fmt-solo="shorts combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>4 recetas verticales: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay</li>
@@ -731,7 +732,7 @@ footer .flinks{flex-wrap:wrap}
           <article class="plan" data-plan="starter">
             <h3>Starter</h3>
             <p class="for"><b>Te lo armamos a tu medida.</b> Para creadores con un formato principal que quieren dejar de editarlo a mano.</p>
-            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="200" data-ars-plan="starter"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="starter">200</span></div></div></div>
+            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="200" data-ars-plan="starter"></div></div><div class="pz"><span class="pz-l pz-usd">Tarjeta o PayPal</span><div class="amount"><sup>USD</sup><span data-precio="starter">200</span></div></div></div>
             <div class="per"><b>Pago único</b>, no es mensual · entrega entre el día 10 y el 14</div>
             <ul>
               <li class="inc-kit"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span><b>Todo el KIT incluido</b><small>Valor USD <span data-precio="kit">70</span>. Te lo dejamos configurado con tu estilo, sin que toques nada.</small></span></li>
@@ -749,7 +750,7 @@ footer .flinks{flex-wrap:wrap}
             <span class="badge">Recomendado</span>
             <h3>Pro</h3>
             <p class="for"><b>Todo tu canal, con ideas y seguimiento.</b> Para canales con varios formatos que quieren un sistema completo y acompañamiento.</p>
-            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="500" data-ars-plan="pro"></div></div><div class="pz"><span class="pz-l"><span class="logo-pp"><b>Pay</b><b>Pal</b></span></span><div class="amount"><sup>USD</sup><span data-precio="pro">500</span></div></div></div>
+            <div class="precios"><div class="pz"><span class="pz-l"><span class="logo-mp"><i></i>mercado<b>pago</b></span></span><div class="ars" data-ars="500" data-ars-plan="pro"></div></div><div class="pz"><span class="pz-l pz-usd">Tarjeta o PayPal</span><div class="amount"><sup>USD</sup><span data-precio="pro">500</span></div></div></div>
             <div class="per"><b>Pago único</b>, no es mensual · entrega entre el día 14 y el 21</div>
             <ul>
               <li class="inc-kit"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span><b>Todo lo del Starter, con el KIT incluido</b><small>El KIT (valor USD <span data-precio="kit">70</span>) y el armado a medida, en todos tus tipos de video.</small></span></li>
@@ -982,25 +983,25 @@ footer .flinks{flex-wrap:wrap}
     h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
     var esKitM=cart.plan==='kit';
-    h+='<div class="cv-mail"><label for="cv-mail-in">¿A qué mail te mandamos la compra?</label><input id="cv-mail-in" data-mail type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tu@mail.com" value="'+escH(cart.email||'')+'"><small>Ahí te llegan la confirmación'+(esKitM?', el link de descarga':'')+' y la factura. Puede ser distinto al de tu cuenta de Mercado Pago o PayPal.'+(esKitM?' <b>Para el KIT usá un mail de Google (Gmail o cuenta de Google):</b> la descarga se comparte en Google Drive con ese mail.':'')+'</small><p class="cup-msg" role="alert">'+escH(mailMsg)+'</p></div>';
-    if(cart.cupon){h+='<div class="cv-cup"><div class="cv-row cup-ok"><span class="cup-n"><b>Cupón '+escH(cart.cupon.codigo)+'</b><small>'+cart.cupon.pct+'\u00a0% de descuento · <button type="button" data-rm="cupon">Quitar</button></small></span><strong>−'+usd(Math.round((precio(cart.plan)-final(cart.plan))*100)/100)+'</strong></div></div>'}
-    else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="c" placeholder="Código del cupón" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código del cupón" value="'+escH(cupUI.c)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p><small class="cup-ayuda">Un uso por persona: queda asociado a tu mail y a la cuenta con la que pagues.</small>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un cupón de descuento?</button>')+'</div>'}
+    h+='<div class="cv-mail"><label for="cv-mail-in">¿A qué mail te mandamos la compra?</label><input id="cv-mail-in" data-mail type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tu@mail.com" value="'+escH(cart.email||'')+'"><small>'+(esKitM?'Usá tu <b>Gmail</b> (o un mail con cuenta de Google): ahí te llega el link de descarga y la factura.':'Ahí te llegan la confirmación y la factura.')+'</small><p class="cup-msg" role="alert">'+escH(mailMsg)+'</p></div>';
     h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(final(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
     if(rate) h+='<div class="cv-row ars-row"><span>En pesos (dólar tarjeta de hoy)</span><span>'+fmtArs(final(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
     if(cart.sup) h+='<div class="cv-row sub"><span>'+usd(final(cart.plan))+' del armado (una sola vez) + primer mes de soporte</span></div><div class="cv-row sub"><span>Después</span><span>'+usd(SUP.price)+' por mes'+(rate?' ('+fmtArs(SUP.price)+')':'')+'</span></div>';
     else h+='<div class="cv-row sub"><span>Pago único, sin cargos mensuales</span></div>';
     h+='</div>';
-    if(!cart.sup&&cart.plan!=='kit') h+='<div class="cv-up"><span>¿Sumás soporte mensual por '+usd(SUP.price)+'/mes?</span><button type="button" data-addsup>Sumar</button></div>';
-    if(cart.plan==='kit') h+='<div class="cv-up"><span>¿Preferís que te lo dejemos armado a tu medida?</span><button type="button" data-pick="starter">Ver Starter</button></div>';
-    if(cart.plan==='starter') h+='<div class="cv-up"><span>Con Pro sumás varios formatos e ideas con datos.</span><button type="button" data-topro>Pasar a Pro</button></div>';
     var tot=usd(final(cart.plan)+(cart.sup?SUP.price:0));
     h+='<div class="paywith">Pagá con</div>';
     h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?fmtArs(final(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
     h+='<button class="wbtn tj" type="button" data-checkout="card" aria-label="Pagar '+tot+' con tarjeta de débito o crédito"><span class="tj-n"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta de débito o crédito</span><span class="wcur">'+tot+' · ideal fuera de Argentina</span></button>';
     h+='<button class="wbtn pp" type="button" data-checkout="usd" aria-label="Pagar '+tot+' con PayPal"><span class="logo-pp"><b>Pay</b><b>Pal</b></span><span class="wcur">'+tot+'</span></button>';
     h+='<div class="ccrow"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i><i class="cc amex">AMEX</i><i class="cc mae">Débito</i></div>';
-    h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Pago seguro y encriptado. Lo procesan PayPal o Mercado Pago: tus datos de tarjeta nunca pasan por mí. En pesos se cobra al tipo de cambio del día'+(rate?' ('+rateLabel()+'). El monto final lo confirma Mercado Pago.':'.')+'</span></div>';
+    if(cart.cupon){h+='<div class="cv-cup"><div class="cv-row cup-ok"><span class="cup-n"><b>Cupón '+escH(cart.cupon.codigo)+'</b><small>'+cart.cupon.pct+'\u00a0% de descuento · <button type="button" data-rm="cupon">Quitar</button></small></span><strong>−'+usd(Math.round((precio(cart.plan)-final(cart.plan))*100)/100)+'</strong></div></div>'}
+    else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="c" placeholder="Código del cupón" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código del cupón" value="'+escH(cupUI.c)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p><small class="cup-ayuda">Un uso por persona: queda asociado a tu mail y a la cuenta con la que pagues.</small>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un cupón de descuento?</button>')+'</div>'}
+    h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Pago seguro: lo procesan Mercado Pago o PayPal y tus datos de tarjeta nunca pasan por mí.</span></div>';
     h+='<div class="cv-note">'+ICK+'<span>'+(cart.plan==='kit'?'Pago único. Al pagar te llega un mail con el link de descarga y la guía. Como es una descarga inmediata, una vez que la abrís no hay reembolso (<a href="terminos.html#kit" style="color:inherit">ver términos</a>).':'Pago único. Al pagar te llega un mail con los próximos pasos. Podés arrepentirte hasta la entrega, que nunca es antes del día 10.')+'</span></div>';
+    if(!cart.sup&&cart.plan!=='kit') h+='<div class="cv-up"><span>¿Sumás soporte mensual por '+usd(SUP.price)+'/mes?</span><button type="button" data-addsup>Sumar</button></div>';
+    if(cart.plan==='kit') h+='<div class="cv-up"><span>¿Preferís que te lo dejemos armado a tu medida?</span><button type="button" data-pick="starter">Ver Starter</button></div>';
+    if(cart.plan==='starter') h+='<div class="cv-up"><span>Con Pro sumás varios formatos e ideas con datos.</span><button type="button" data-topro>Pasar a Pro</button></div>';
     return h;
   }
   function render(){
@@ -1019,9 +1020,9 @@ footer .flinks{flex-wrap:wrap}
     save();
   }
   function bump(){var f=$('#cartfab');if(f){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}var c=$('#cartbtn');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
-  function setPlan(k){var prev=cart.plan;cart.plan=k;if(k==='kit')cart.sup=false;render();bump();toast(prev&&prev!==k?'Cambiaste a '+nombre(k):nombre(k)+' agregado al pedido')}
+  function setPlan(k){var prev=cart.plan;cart.plan=k;if(k==='kit')cart.sup=false;render();bump();if(k==='kit'&&CO&&window.matchMedia('(max-width:1000px)').matches){openCart();return}toast(prev&&prev!==k?'Cambiaste a '+nombre(k):nombre(k)+' agregado al pedido')}
   function setFmt(f){if(!FMTS[f]||f===cart.fmt)return;cart.fmt=f;render();if(cart.plan)toast('Formato '+FMTS[f]+': '+nombre(cart.plan)+', '+usd(precio(cart.plan)))}
-  function openCart(){$('#drawer').hidden=false;$('#drawer-bg').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var x=$('#drawer .x');x&&x.focus()},50)}
+  function openCart(){var tt=$('#toast');if(tt)tt.hidden=true;$('#drawer').hidden=false;$('#drawer-bg').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var x=$('#drawer .x');x&&x.focus()},50)}
   function closeCart(){$('#drawer').hidden=true;$('#drawer-bg').hidden=true;document.body.style.overflow=''}
   var MODAL_DEFAULT=null,MODAL_X='<button type="button" class="x" data-close-modal aria-label="Cerrar">×</button>';
   // Cobro en pesos con la API de Mercado Pago (función crear-pago en Supabase). Si falla, cae al formulario.
