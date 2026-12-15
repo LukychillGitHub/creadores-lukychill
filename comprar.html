@@ -320,6 +320,10 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .wbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wbtn.pp{background:#ffc439}
 .wbtn.mp{background:#009ee3}
+.wbtn.tj{background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px #d8d4cc}
+.wbtn.tj .tj-n{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem}
+.wbtn.tj .tj-n svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wbtn.tj .wcur{color:#333}
 .wbtn .logo-pp{background:none;padding:0;font-size:1.3rem}
 .wbtn.mp .logo-mp{background:none;color:#fff;font-size:1.05rem;padding:0}
 .wbtn.mp .logo-mp i{background:#fff}
@@ -415,7 +419,8 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
 [hidden]{display:none!important}
 /* modal */
-.modal-bg{display:grid;place-items:center;padding:16px}
+.modal-bg{display:flex;padding:16px;overflow-y:auto;overscroll-behavior:contain}
+.modal-bg>.modal{margin:auto}
 .modal{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px 26px 26px;max-width:440px;width:100%;text-align:center;animation:pop2 .25s ease}
 @keyframes pop2{from{transform:scale(.94);opacity:0}}
 .modal .x{position:absolute;top:12px;right:12px}
@@ -424,6 +429,14 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .modal p{color:var(--muted);margin:8px 0 16px}
 .modal-sum{background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:.9rem;text-align:left;margin-bottom:18px}
 .modal-sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+/* Pago con PayPal o tarjeta: los botones y el formulario de tarjeta de PayPal van sobre fondo blanco, como los diseñó PayPal. */
+.modal.pago{max-width:480px}
+.pp-panel{background:#fff;color:#111;border-radius:16px;padding:16px 14px 6px;margin-top:6px;min-height:60px;text-align:left}
+.pp-panel>p{color:#444;margin:6px 4px 12px;text-align:center}
+.pp-seg{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.78rem;color:var(--muted);margin:12px 0 0}
+.pp-seg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.pp-otro{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;margin-top:10px}
+@media (max-width:480px){.modal-bg{padding:8px}.modal.pago{padding:26px 14px 18px;border-radius:20px}.pp-panel{padding:12px 8px 4px}}
 .modal .btn{width:100%}
 /* carrito */
 .toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop2 .2s ease;max-width:calc(100vw - 32px);text-align:center}
@@ -814,7 +827,7 @@ footer .flinks{flex-wrap:wrap}
     </div>
 
     <div class="trustrow reveal">
-      <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Pagás en pesos o en dólares</b>Con Mercado Pago o PayPal. Tus datos de tarjeta nunca pasan por mí.</span></div>
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Pagás en pesos o en dólares</b>Con Mercado Pago, con tarjeta de débito o crédito (sin cuenta) o con PayPal. Tus datos de tarjeta nunca pasan por mí.</span></div>
       <div><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg><span><b>Soporte sin atadura</b>El mensual lo cancelás cuando quieras. Tu sistema sigue funcionando igual.</span></div>
       <div><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Reembolso hasta la entrega</b>Si te arrepentís antes de que te entregue el sistema, te devuelvo el 100%. La entrega nunca es antes del día 10. <a href="reembolsos.html">Ver cómo funciona</a>.</span></div>
       <div><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span><b>¿Dudas antes de comprar?</b><a href="diagnostico.html">Hacé el diagnóstico gratis</a> y te digo qué plan te conviene.</span></div>
@@ -849,7 +862,7 @@ footer .flinks{flex-wrap:wrap}
     <details><summary>¿Cuánto tarda en estar listo?</summary><p>La entrega nunca es antes del día 10 desde la compra, porque esos primeros días son de análisis y armado (te voy mostrando avances). El Starter se entrega entre el día 10 y el 14. El Pro, entre el día 14 y el 21, porque incluye varios formatos y las revisiones juntos.</p></details>
     <details><summary>¿Qué pasa si después quiero cambiar algo?</summary><p>Con el soporte mensual lo ajustamos cuando quieras. Sin mantenimiento, cada cambio se cotiza aparte.</p></details>
     <details><summary>¿Cómo se cobra el soporte mensual?</summary><p>Es opcional y lo sumás a tu plan desde el carrito. El primer mes se paga junto con el armado y después se cobra automáticamente cada mes. Lo cancelás cuando quieras y tu sistema sigue funcionando igual.</p></details>
-    <details><summary>¿Cómo pago?</summary><p>Desde el carrito de esta página. En pesos con Mercado Pago (tarjeta, débito o dinero en cuenta, al dólar tarjeta del día), con las cuotas que te ofrezca Mercado Pago según tu tarjeta, o en dólares con PayPal en un solo pago. Tus datos de tarjeta los maneja la plataforma de pago, nunca pasan por mí.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Desde el carrito de esta página. En pesos con Mercado Pago (tarjeta, débito o dinero en cuenta, al dólar tarjeta del día), con las cuotas que te ofrezca Mercado Pago según tu tarjeta, o en dólares en un solo pago: con cualquier tarjeta de débito o crédito, sin crear cuenta, o con tu cuenta de PayPal. Tus datos de tarjeta los maneja la plataforma de pago, nunca pasan por mí.</p></details>
     <details><summary>¿Tengo que pagar algo más?</summary><p>Solo tu propia suscripción a Claude, la inteligencia artificial que corre el sistema (desde USD 20 por mes, se la pagás directo a Anthropic). El armado y la instalación ya están incluidos en el precio del plan.</p></details>
     <details><summary>¿KIT, Starter o Pro?</summary><p>KIT si te animás a configurarlo solo con la guía y no necesitás ayuda personal. Starter si subís un solo tipo de video y querés dejar de editarlo a mano. Pro si tenés varios formatos o querés que el sistema también te diga qué grabar según tus números. Starter y Pro incluyen todo el KIT, pero configurado a tu medida con tu estilo. Si dudás, el diagnóstico gratis te lo dice.</p></details>
     <details><summary>¿Shorts, Horizontal o Combo?</summary><p>Los tres traen lo mismo de base: los 56 efectos, los 16 estilos de subtítulos, tu marca y OBS listo para grabar. Lo que cambia son las <b>recetas</b>, que deciden cómo se edita cada tipo de video. <b>Shorts</b> trae 4 recetas verticales 9:16 para Reels, TikTok y Shorts: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay. <b>Horizontal</b> trae 4 recetas 16:9 para YouTube: video hablado, tutorial de pantalla (con zoom donde hacés clic), partida comentada (sin menús ni cargas) y directo a video (de horas de directo a 15 a 30 minutos con lo mejor), todas con capítulos, .srt y miniatura. <b>Combo</b> trae las 8 y una exclusiva: saca de 3 a 5 Shorts de cada video largo. Si después querés sumar el otro formato, pasás a Combo pagando solo la diferencia.</p></details>
@@ -979,6 +992,7 @@ footer .flinks{flex-wrap:wrap}
     if(cart.plan==='starter') h+='<div class="cv-up"><span>Con Pro sumás varios formatos e ideas con datos.</span><button type="button" data-topro>Pasar a Pro</button></div>';
     var tot=usd(final(cart.plan)+(cart.sup?SUP.price:0));
     h+='<div class="paywith">Pagá con</div>';
+    h+='<button class="wbtn tj" type="button" data-checkout="card" aria-label="Pagar '+tot+' con tarjeta de débito o crédito"><span class="tj-n"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta de débito o crédito</span><span class="wcur">'+tot+' · sin crear cuenta</span></button>';
     h+='<button class="wbtn pp" type="button" data-checkout="usd" aria-label="Pagar '+tot+' con PayPal"><span class="logo-pp"><b>Pay</b><b>Pal</b></span><span class="wcur">'+tot+'</span></button>';
     h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?fmtArs(final(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
     h+='<div class="ccrow"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i><i class="cc amex">AMEX</i><i class="cc mae">Débito</i></div>';
@@ -1043,16 +1057,25 @@ footer .flinks{flex-wrap:wrap}
   function ppCall(body){return fetch(PP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:Promise.reject(j)})})}
   function conCupon(b){if(mailOk(cart.email))b.email=String(cart.email).trim();if(cart.cupon)b.cupon=cart.cupon.codigo;return b}
   function errorCupon(m,msg){m.innerHTML=MODAL_X+'<h3 id="modal-t">No se pudo aplicar el cupón</h3><p>'+escH(msg||'Probá de nuevo en unos minutos.')+' No se te cobró nada.</p><button class="btn btn-main" type="button" data-sin-cupon>Seguir sin cupón</button>'}
-  function checkoutPP(){
+  function checkoutPP(tarjeta){
     var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup,plan=cart.plan,fmt=cart.fmt,total=final(cart.plan),ppErr='';
     var rows='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(total)+'</b></div>'+(sup?'<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>':''),sum='<div class="modal-sum">'+rows+'</div>';
-    m.innerHTML=MODAL_X+'<h3 id="modal-t">Pagá con PayPal o tarjeta</h3><p>Pago seguro procesado por PayPal. No hace falta tener cuenta: también podés pagar con tarjeta de débito o crédito.</p>'+sum+
-      (sup?'<p style="font-size:.85em;opacity:.8">Son 2 pasos: primero pagás el armado acá y después activás el soporte mensual, que PayPal cobra solo todos los meses.</p>':'')+'<div id="pp-btns" style="margin-top:14px;min-height:50px">Cargando…</div>';
+    var SEG='<div class="pp-seg"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago encriptado. Tus datos de tarjeta los procesa PayPal y nunca pasan por mí.</div>';
+    m.closest('.modal')&&m.closest('.modal').classList.add('pago');
+    m.innerHTML=MODAL_X+(tarjeta
+      ?'<h3 id="modal-t">Pagá con tarjeta</h3><p>Débito o crédito (Visa, Mastercard, Amex). Se cobra en dólares y no hace falta tener cuenta de PayPal.</p>'
+      :'<h3 id="modal-t">Pagá con PayPal</h3><p>Entrás con tu cuenta de PayPal y confirmás el pago.</p>')+sum+
+      (sup?'<p style="font-size:.85em;opacity:.8">Son 2 pasos: primero pagás el armado acá y después activás el soporte mensual, que PayPal cobra solo todos los meses.</p>':'')+
+      '<div class="pp-panel"><div id="pp-btns">'+(tarjeta?'<p>Cargando el formulario de pago…</p>':'<p>Cargando…</p>')+'</div></div>'+SEG+
+      '<button type="button" class="pp-otro" id="pp-otro">'+(tarjeta?'Prefiero pagar con mi cuenta de PayPal':'Prefiero pagar con tarjeta, sin cuenta')+'</button>';
     closeCart();$('#modal').hidden=false;document.body.style.overflow='hidden';
+    $('#pp-otro').addEventListener('click',function(){checkoutPP(!tarjeta)});
     loadPP().then(function(){
       $('#pp-btns').innerHTML='';
-      window.paypal.Buttons({
-        style:{layout:'vertical',shape:'pill',label:'pay'},
+      var P=window.paypal,fuente=tarjeta?P.FUNDING.CARD:P.FUNDING.PAYPAL;
+      var opts={
+        fundingSource:fuente,
+        style:tarjeta?{layout:'vertical',shape:'rect',color:'black',label:'pay',height:48}:{layout:'vertical',shape:'rect',color:'gold',label:'pay',height:48},
         createOrder:function(){return ppCall(conCupon({action:'create',plan:plan,fmt:fmt})).then(function(d){return d.id},function(err){ppErr=(err&&err.error)||'';throw err})},
         onApprove:function(data){return ppCall({action:'capture',id:data.orderID,sup:!!sup}).then(function(d){
           if(d.status==='CUPON_USADO'){errorCupon(m,d.error);return}
@@ -1069,7 +1092,11 @@ footer .flinks{flex-wrap:wrap}
           m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">¡Pago recibido!</h3><p>Gracias. Para arrancar, completá el diagnóstico así conozco tu canal y armamos todo a tu medida.</p>'+sum+'<a class="btn btn-main" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>';
         })},
         onError:function(){$('#pp-btns').innerHTML=ppErr?'<p>'+escH(ppErr)+' No se te cobró nada.</p>':'<p>No se pudo completar el pago. Probá de nuevo o escribime por el formulario.</p>'}
-      }).render('#pp-btns');
+      };
+      var b=P.Buttons(opts);
+      /* Si PayPal no ofrece la tarjeta sola en este país o navegador, se muestran todas sus opciones juntas. */
+      if(!b.isEligible()){delete opts.fundingSource;opts.style={layout:'vertical',shape:'rect',label:'pay',height:48};b=P.Buttons(opts)}
+      b.render('#pp-btns');
     }).catch(function(){m.innerHTML=MODAL_DEFAULT;$('#modal-sum')&&($('#modal-sum').innerHTML=rows)});
   }
   /* Testimonios: completar con casos reales (con permiso). La sección se muestra sola cuando hay al menos uno.
@@ -1081,12 +1108,13 @@ footer .flinks{flex-wrap:wrap}
     sec.hidden=false;})();
   var LAST_CUR='usd';
   function checkout(cur){
-    LAST_CUR=cur;
+    LAST_CUR=cur==='card'?'usd':cur;
     if(!mailOk(cart.email)){mailMsg='Escribí el mail donde querés recibir tu compra.';render();var mi=$$('[data-mail]').filter(function(x){return x.offsetParent})[0];if(mi){mi.focus();mi.scrollIntoView({block:'center',behavior:'smooth'})}return}
     if(window.lkTrack)window.lkTrack('inicio_pago',{plan:cart.plan+'-'+cart.fmt,moneda:cur,soporte:cart.sup});
     if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
     if(cur==='ars'&&MP_API){checkoutMP();return}
-    if(cur==='usd'&&PP_API){checkoutPP();return}
+    if(cur==='card'&&PP_API){checkoutPP(true);return}
+    if(cur==='usd'&&PP_API){checkoutPP(false);return}
     var L=PAYMENT_LINKS[cur]||{},p=PLANS[cart.plan],s='<div><span>'+nombre(cart.plan)+'</span><b>'+usd(precio(cart.plan))+'</b></div>';
     if(cart.sup)s+='<div><span>'+SUP.name+'</span><b>'+usd(SUP.price)+'/mes</b></div>';
     var url=cur==='ars'?L[cart.plan]:L[cart.plan+(cart.sup?'+soporte':'')];
@@ -1114,7 +1142,7 @@ footer .flinks{flex-wrap:wrap}
   }
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-cupon],[data-cupon-abrir],[data-sin-cupon],[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],#drawer-bg,#cartbtn');
-    if(!t){if(e.target.id==='modal'){$('#modal').hidden=true;document.body.style.overflow=''}return}
+    if(!t){if(e.target.id==='modal'){$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}return}
     if(t.hasAttribute('data-cupon-abrir')){cupUI.open=true;render();var ci=$$('[data-cup="c"]').filter(function(x){return x.offsetParent})[0];ci&&ci.focus();return}
     if(t.hasAttribute('data-sin-cupon')){cart.cupon=null;render();checkout(LAST_CUR);return}
     if(t.hasAttribute('data-cupon')){aplicarCupon();return}
@@ -1131,11 +1159,11 @@ footer .flinks{flex-wrap:wrap}
     else if(t.hasAttribute('data-checkout')){checkout(t.dataset.checkout)}
     else if(t.id==='cartbtn'||t.hasAttribute('data-open-cart')){openCart()}
     else if(t.hasAttribute('data-close-cart')||t.id==='drawer-bg'){closeCart()}
-    else if(t.hasAttribute('data-close-modal')){$('#modal').hidden=true;document.body.style.overflow=''}
+    else if(t.hasAttribute('data-close-modal')){$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}
   });
   $('#addon-cb').addEventListener('change',function(e){if(!cart.plan||cart.plan==='kit'){e.target.checked=false;return}cart.sup=e.target.checked;render();if(cart.sup){bump();toast('Soporte mensual agregado')}});
   $('#addon').addEventListener('click',function(){if(!cart.plan){toast('Primero elegí Starter o Pro');var pl=$('.shop-plans .plans');pl&&pl.scrollIntoView({behavior:'smooth',block:'center'})}});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;document.body.style.overflow=''}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}});
   if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}}catch(e){}}
   render();
   /* Vuelta desde Mercado Pago o PayPal (?pago=ok|pendiente|error|soporte|cancelado) */
