@@ -437,7 +437,7 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .pp-seg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 .pp-ar{background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:.85rem;line-height:1.45;color:var(--muted);text-align:left;margin:0 0 12px}
 .pp-ar b{color:var(--ink)}
-.pp-ar .btn{margin-top:10px;min-height:44px;font-size:.9rem}
+.pp-ar .btn{margin-top:10px;min-height:42px;font-size:.88rem;background:#009ee3;color:#fff;border:0}
 .pp-otro{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;margin-top:10px}
 @media (max-width:480px){.modal-bg{padding:8px}.modal.pago{padding:26px 14px 18px;border-radius:20px}.pp-panel{padding:12px 8px 4px}}
 .modal .btn{width:100%}
@@ -1069,7 +1069,7 @@ footer .flinks{flex-wrap:wrap}
       ?'<h3 id="modal-t">Pagá con tarjeta</h3><p>Débito o crédito (Visa, Mastercard, Amex). Se cobra en dólares y no hace falta tener cuenta de PayPal.</p>'
       :'<h3 id="modal-t">Pagá con PayPal</h3><p>Entrás con tu cuenta de PayPal y confirmás el pago.</p>')+sum+
       (sup?'<p style="font-size:.85em;opacity:.8">Son 2 pasos: primero pagás el armado acá y después activás el soporte mensual, que PayPal cobra solo todos los meses.</p>':'')+
-      (tarjeta?'<div class="pp-ar"><b>¿Estás en Argentina?</b> Pagá en pesos con Mercado Pago: acepta todas las tarjetas nacionales, débito y cuotas. Si PayPal te rechaza la tarjeta, también es la solución. <button type="button" class="btn btn-main" id="pp-a-mp">Pagar en pesos con Mercado Pago</button></div>':'')+'<div class="pp-panel"><div id="pp-btns">'+(tarjeta?'<p>Cargando el formulario de pago…</p>':'<p>Cargando…</p>')+'</div></div>'+SEG+
+      (tarjeta?'<div class="pp-ar"><b>¿Estás en Argentina?</b> Pagá en pesos con Mercado Pago: acepta todas las tarjetas nacionales, débito y cuotas. Si PayPal te rechaza la tarjeta, también es la solución. <button type="button" class="btn" id="pp-a-mp">Pagar en pesos con Mercado Pago</button></div>':'')+'<div class="pp-panel"><div id="pp-btns">'+(tarjeta?'<p>Cargando el formulario de pago…</p>':'<p>Cargando…</p>')+'</div></div>'+SEG+
       '<button type="button" class="pp-otro" id="pp-otro">'+(tarjeta?'Prefiero pagar con mi cuenta de PayPal':'Prefiero pagar con tarjeta, sin cuenta')+'</button>';
     closeCart();$('#modal').hidden=false;document.body.style.overflow='hidden';
     $('#pp-otro').addEventListener('click',function(){checkoutPP(!tarjeta)});
