@@ -59,11 +59,21 @@ export async function facturarVenta(id: string, d: { total: number; email?: stri
   const st = facturasStore();
   let r: RegFactura | null = null;
   try { r = (await st.get(id, { type: "json" })) as RegFactura | null; } catch (e) { console.error("facturas", e); return; }
-  if (r && r.estado !== "pendiente" && r.estado !== "emitida") return;
-  r ??= {
+  if (r) {
+    // Ya hay registro: otro aviso de la misma venta la está facturando (o ya la facturó). Si quedó pendiente,
+    // la reintenta la tarea de cada hora. Nunca se emite desde dos avisos a la vez (evita facturas duplicadas).
+    return;
+  }
+  r = {
     estado: "pendiente", total: d.total, email: d.email, nombre: d.nombre, detalle: d.detalle, creada: new Date().toISOString(), intentos: 0,
     ...(d.moneda === "DOL" ? { moneda: "DOL" as const, pais: d.pais!.toUpperCase() } : {}),
   };
+  // Se reserva la venta con escritura condicional: si dos avisos llegan juntos (Mercado Pago avisa "order" y
+  // "payment", o reintenta), solo el primero factura.
+  try {
+    const w = await st.setJSON(id, r, { onlyIfNew: true });
+    if (!w.modified) return;
+  } catch (e) { console.error("facturas", e); return; }
   await procesarFactura(id, r);
 }
 
@@ -134,6 +144,8 @@ export async function procesarDevolucion(id: string, r: RegFactura) {
   if (dv.estado === "emitida" && (await avisar(id, r, dv.nota!))) { dv.estado = "avisada"; await st.setJSON(id, r); }
 }
 
+// Una factura recién reservada (menos de 10 minutos, sin intentos) la está emitiendo el aviso de pago: no se toca.
+const enCurso = (r: RegFactura) => r.estado === "pendiente" && !r.intentos && !r.error && Date.now() - Date.parse(r.creada) < 10 * 60 * 1000;
 export const reintentable = (r: RegFactura) =>
-  r.estado === "emitida" || (r.estado === "pendiente" && (r.intentos || 0) < MAX_INTENTOS) ||
+  r.estado === "emitida" || (r.estado === "pendiente" && !enCurso(r) && (r.intentos || 0) < MAX_INTENTOS) ||
   (!!r.devolucion && (r.devolucion.estado === "emitida" || (r.devolucion.estado === "pendiente" && (r.devolucion.intentos || 0) < MAX_INTENTOS)));

@@ -966,7 +966,7 @@ footer .flinks{flex-wrap:wrap}
     h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
     var esKitM=cart.plan==='kit';
-    h+='<div class="cv-mail"><label for="cv-mail-in">¿A qué mail te mandamos la compra?</label><input id="cv-mail-in" data-mail type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tu@mail.com" value="'+escH(cart.email||'')+'"><small>Ahí te llegan la confirmación'+(esKitM?', el link de descarga':'')+' y la factura. Puede ser distinto al de tu cuenta de Mercado Pago o PayPal.</small><p class="cup-msg" role="alert">'+escH(mailMsg)+'</p></div>';
+    h+='<div class="cv-mail"><label for="cv-mail-in">¿A qué mail te mandamos la compra?</label><input id="cv-mail-in" data-mail type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tu@mail.com" value="'+escH(cart.email||'')+'"><small>Ahí te llegan la confirmación'+(esKitM?', el link de descarga':'')+' y la factura. Puede ser distinto al de tu cuenta de Mercado Pago o PayPal.'+(esKitM?' <b>Para el KIT usá un mail de Google (Gmail o cuenta de Google):</b> la descarga se comparte en Google Drive con ese mail.':'')+'</small><p class="cup-msg" role="alert">'+escH(mailMsg)+'</p></div>';
     if(cart.cupon){h+='<div class="cv-cup"><div class="cv-row cup-ok"><span class="cup-n"><b>Cupón '+escH(cart.cupon.codigo)+'</b><small>'+cart.cupon.pct+'\u00a0% de descuento · <button type="button" data-rm="cupon">Quitar</button></small></span><strong>−'+usd(Math.round((precio(cart.plan)-final(cart.plan))*100)/100)+'</strong></div></div>'}
     else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="c" placeholder="Código del cupón" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código del cupón" value="'+escH(cupUI.c)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p><small class="cup-ayuda">Un uso por persona: queda asociado a tu mail y a la cuenta con la que pagues.</small>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un cupón de descuento?</button>')+'</div>'}
     h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(final(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
@@ -1020,6 +1020,8 @@ footer .flinks{flex-wrap:wrap}
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:Promise.reject(j)})})
       .then(function(d){
         if(!d.pago)throw 0;
+        /* Para saber qué mensaje mostrar cuando Mercado Pago lo devuelve a la página (el KIT se descarga, los planes arrancan con el diagnóstico). */
+        try{localStorage.setItem('lk-ultimo-plan',cart.plan)}catch(e){}
         if(!sup||!d.soporte){window.location.href=d.pago;return}
         m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">Tu pago en 2 pasos</h3><p>Mercado Pago cobra el armado y el soporte mensual por separado. Hacé los dos pagos en este orden:</p>'+
           '<div class="modal-sum"><div><span>'+nombre(cart.plan)+'</span><b>'+pesos(d.monto)+'</b></div><div><span>'+SUP.name+'</span><b>'+pesos(d.montoSoporte)+'/mes</b></div></div>'+
@@ -1143,9 +1145,12 @@ footer .flinks{flex-wrap:wrap}
     pendiente:['Tu pago está en proceso','Apenas se acredite te escribo. Mientras tanto podés completar el diagnóstico.',1],
     error:['El pago no se completó','No se cobró nada. Podés intentarlo de nuevo cuando quieras.',0],
     cancelado:['No se activó el soporte','No se cobró nada. Podés activarlo más adelante o escribirme por el formulario.',0]};PG=pg&&Object.prototype.hasOwnProperty.call(PG,pg)?PG[pg]:null;
+    var ultKit=false;try{ultKit=localStorage.getItem('lk-ultimo-plan')==='kit';if(PG&&PG[2])localStorage.removeItem('lk-ultimo-plan')}catch(e){}
+    if(PG&&ultKit&&pg==='ok')PG=['¡Pago recibido!','Gracias. En unos minutos te llega un mail con el link de descarga de tu KIT (compartido en Google Drive con tu mail) y la guía para instalarlo. Revisá también la carpeta de spam.',2];
+    if(PG&&ultKit&&pg==='pendiente')PG=['Tu pago está en proceso','Apenas Mercado Pago lo acredite te llega el mail con el link de descarga de tu KIT.',2];
     if(PG){if(PG[2]){try{localStorage.removeItem(KEY)}catch(e){}cart.plan=null;cart.sup=false;render()}
       if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
-      $('#modal-box').innerHTML=MODAL_X+(PG[2]?'<div class="modal-ic">'+ICK+'</div>':'')+'<h3 id="modal-t">'+PG[0]+'</h3><p>'+PG[1]+'</p>'+(PG[2]?'<a class="btn btn-main" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>':'');
+      $('#modal-box').innerHTML=MODAL_X+(PG[2]?'<div class="modal-ic">'+ICK+'</div>':'')+'<h3 id="modal-t">'+PG[0]+'</h3><p>'+PG[1]+'</p>'+(PG[2]===1?'<a class="btn btn-main" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>':'');
       $('#modal').hidden=false;document.body.style.overflow='hidden';
       try{history.replaceState(null,'',location.pathname)}catch(e){}}
   }catch(e){}
