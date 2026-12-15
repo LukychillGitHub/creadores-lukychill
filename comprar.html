@@ -373,6 +373,26 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .paybtn.mp{background:#009ee3;color:#fff}
 .paybtn.pp{background:#ffc439;color:#14100c}
 .cv-go[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.co-pago{margin-top:16px}
+.co-pago-h{font-weight:700;font-size:1.05rem;color:var(--ink)}
+.co-pago-s{display:block;color:var(--muted);font-size:.8rem;margin:2px 0 10px}
+.mets{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.met{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.met:first-child{border-top:0}
+.met.on{background:var(--bg2);box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:11px}
+.met-r{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #b9b4aa;display:grid;place-items:center;background:#fff}
+.met.on .met-r{border:6px solid var(--ink)}
+.met-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.met-t b{font-size:.95rem}
+.met-t small{color:var(--muted);font-size:.8rem}
+.met-l{flex:none;display:flex;align-items:center}
+.met-l .logo-mp{font-size:.82rem}
+.met-l .logo-pp{font-size:1rem;background:none;padding:0}
+.mini-cc{display:flex;gap:4px}.mini-cc .cc{transform:scale(.9)}
+.summary .met-l{display:none}.summary .met{padding:12px;min-height:56px}
+.co-pagar{width:100%;margin-top:14px;min-height:56px;font-size:1.05rem;border-radius:12px}
+#drawer .co-pagar{position:sticky;bottom:12px;z-index:2;box-shadow:0 8px 24px #0004}
+.cv-mail label{font-size:1.05rem;font-weight:700}
 .cv-note{font-size:.78rem;color:var(--muted);margin-top:12px;display:flex;gap:7px;align-items:flex-start}
 .cv-note svg{flex:none;width:14px;height:14px;margin-top:2px;fill:none;stroke:var(--good);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .cv-mail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
@@ -951,7 +971,7 @@ footer .flinks{flex-wrap:wrap}
   var SUP = {name:'Mantenimiento y soporte',price:80};
   var CO=document.body.classList.contains('checkout');
   var KEY='lk-cart-v2', cart={plan:null,fmt:'shorts',sup:false,cur:'usd'};
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');/* Un pedido guardado vence a las 24 h sin tocarlo: así nadie ve un carrito con cosas que eligió hace días. */if(saved&&!(saved.t&&Date.now()-saved.t<864e5)){saved=null;localStorage.removeItem(KEY)}if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;if(saved.cupon&&/^[A-Z0-9]{3,24}$/.test(saved.cupon.codigo)&&saved.cupon.pct>0&&saved.cupon.pct<=50)cart.cupon=saved.cupon;if(typeof saved.email==='string')cart.email=saved.email.slice(0,120);else if(saved.cupon&&saved.cupon.email)cart.email=String(saved.cupon.email).slice(0,120);}}catch(e){}
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');/* Un pedido guardado vence a las 24 h sin tocarlo: así nadie ve un carrito con cosas que eligió hace días. */if(saved&&!(saved.t&&Date.now()-saved.t<864e5)){saved=null;localStorage.removeItem(KEY)}if(saved&&(Object.prototype.hasOwnProperty.call(PLANS,saved.plan)||saved.plan===null)){cart.plan=saved.plan;if(FMTS[saved.fmt])cart.fmt=saved.fmt;cart.sup=!!saved.sup&&!!saved.plan&&saved.plan!=='kit';if(saved.cur==='ars'||saved.cur==='usd')cart.cur=saved.cur;if(saved.metodo==='ars'||saved.metodo==='card'||saved.metodo==='usd')cart.metodo=saved.metodo;if(saved.cupon&&/^[A-Z0-9]{3,24}$/.test(saved.cupon.codigo)&&saved.cupon.pct>0&&saved.cupon.pct<=50)cart.cupon=saved.cupon;if(typeof saved.email==='string')cart.email=saved.email.slice(0,120);else if(saved.cupon&&saved.cupon.email)cart.email=String(saved.cupon.email).slice(0,120);}}catch(e){}
 
   /* ===== Cotización del dólar (precio en pesos del día, mismo cálculo que el servidor) ===== */
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
@@ -973,6 +993,11 @@ footer .flinks{flex-wrap:wrap}
   var toastT;
   function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2200)}
   var ICK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>';
+  var METODOS={
+    ars:{t:'Mercado Pago',s:'en pesos, hasta en cuotas',l:'<span class="logo-mp"><i></i>mercado<b>pago</b></span>'},
+    card:{t:'Tarjeta de débito o crédito',s:'en dólares, sin crear cuenta',l:'<span class="mini-cc"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i></span>'},
+    usd:{t:'PayPal',s:'con tu cuenta de PayPal',l:'<span class="logo-pp"><b>Pay</b><b>Pal</b></span>'}
+  };
   function view(){
     if(!cart.plan){
       return '<div class="cv-h"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Tu pedido</div>'+
@@ -982,23 +1007,21 @@ footer .flinks{flex-wrap:wrap}
     var p=PLANS[cart.plan], h='<div class="cv-h"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Tu pedido</div>';
     h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
-    var esKitM=cart.plan==='kit';
-    h+='<div class="cv-mail"><label for="cv-mail-in">¿A qué mail te mandamos la compra?</label><input id="cv-mail-in" data-mail type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tu@mail.com" value="'+escH(cart.email||'')+'"><small>'+(esKitM?'Usá tu <b>Gmail</b> (o un mail con cuenta de Google): ahí te llega el link de descarga y la factura.':'Ahí te llegan la confirmación y la factura.')+'</small><p class="cup-msg" role="alert">'+escH(mailMsg)+'</p></div>';
-    h+='<div class="cv-tot"><div class="cv-row big"><span>Hoy pagás</span><strong>'+usd(final(cart.plan)+(cart.sup?SUP.price:0))+'</strong></div>';
-    if(rate) h+='<div class="cv-row ars-row"><span>En pesos (dólar tarjeta de hoy)</span><span>'+fmtArs(final(cart.plan)+(cart.sup?SUP.price:0))+'</span></div>';
-    if(cart.sup) h+='<div class="cv-row sub"><span>'+usd(final(cart.plan))+' del armado (una sola vez) + primer mes de soporte</span></div><div class="cv-row sub"><span>Después</span><span>'+usd(SUP.price)+' por mes'+(rate?' ('+fmtArs(SUP.price)+')':'')+'</span></div>';
-    else h+='<div class="cv-row sub"><span>Pago único, sin cargos mensuales</span></div>';
+    var esKitM=cart.plan==='kit',totU=final(cart.plan)+(cart.sup?SUP.price:0),tot=usd(totU),met=METODOS[cart.metodo]?cart.metodo:'ars';
+    h+='<div class="cv-mail"><label for="cv-mail-in">Contacto</label><input id="cv-mail-in" data-mail type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Tu mail" value="'+escH(cart.email||'')+'"><small>'+(esKitM?'Usá tu <b>Gmail</b> (o un mail con cuenta de Google): ahí te llega el link de descarga y la factura.':'Ahí te llegan la confirmación y la factura.')+'</small><p class="cup-msg" role="alert">'+escH(mailMsg)+'</p></div>';
+    h+='<div class="co-pago"><div class="co-pago-h">Pago</div><small class="co-pago-s">Todas las transacciones son seguras y encriptadas.</small><div class="mets" role="radiogroup" aria-label="Forma de pago">';
+    ['ars','card','usd'].forEach(function(k){var M=METODOS[k],on=k===met;
+      h+='<button type="button" class="met'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-metodo="'+k+'"><span class="met-r"></span><span class="met-t"><b>'+M.t+'</b><small>'+(k==='ars'?(rate?fmtArs(totU)+' · ':'')+M.s:tot+' · '+M.s)+'</small></span><span class="met-l">'+M.l+'</span></button>';
+    });
+    h+='</div></div>';
+    if(cart.cupon){h+='<div class="cv-cup"><div class="cv-row cup-ok"><span class="cup-n"><b>Cupón '+escH(cart.cupon.codigo)+'</b><small>'+cart.cupon.pct+' % de descuento · <button type="button" data-rm="cupon">Quitar</button></small></span><strong>−'+usd(Math.round((precio(cart.plan)-final(cart.plan))*100)/100)+'</strong></div></div>'}
+    else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="c" placeholder="Código de descuento" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código de descuento" value="'+escH(cupUI.c)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un código de descuento?</button>')+'</div>'}
+    h+='<div class="cv-tot"><div class="cv-row big"><span>Total</span><strong>'+(met==='ars'&&rate?fmtArs(totU):tot)+'</strong></div>';
+    if(cart.sup) h+='<div class="cv-row sub"><span>Incluye el primer mes de soporte. Después '+usd(SUP.price)+' por mes'+(rate?' ('+fmtArs(SUP.price)+')':'')+'.</span></div>';
+    else h+='<div class="cv-row sub"><span>Pago único, sin cargos mensuales'+(met==='ars'&&rate?' · '+tot+' al dólar tarjeta de hoy':'')+'</span></div>';
     h+='</div>';
-    var tot=usd(final(cart.plan)+(cart.sup?SUP.price:0));
-    h+='<div class="paywith">Pagá con</div>';
-    h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?fmtArs(final(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
-    h+='<button class="wbtn tj" type="button" data-checkout="card" aria-label="Pagar '+tot+' con tarjeta de débito o crédito"><span class="tj-n"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta de débito o crédito</span><span class="wcur">'+tot+' · ideal fuera de Argentina</span></button>';
-    h+='<button class="wbtn pp" type="button" data-checkout="usd" aria-label="Pagar '+tot+' con PayPal"><span class="logo-pp"><b>Pay</b><b>Pal</b></span><span class="wcur">'+tot+'</span></button>';
-    h+='<div class="ccrow"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i><i class="cc amex">AMEX</i><i class="cc mae">Débito</i></div>';
-    if(cart.cupon){h+='<div class="cv-cup"><div class="cv-row cup-ok"><span class="cup-n"><b>Cupón '+escH(cart.cupon.codigo)+'</b><small>'+cart.cupon.pct+'\u00a0% de descuento · <button type="button" data-rm="cupon">Quitar</button></small></span><strong>−'+usd(Math.round((precio(cart.plan)-final(cart.plan))*100)/100)+'</strong></div></div>'}
-    else{h+='<div class="cv-cup">'+(cupUI.open?'<div class="cup-f"><input data-cup="c" placeholder="Código del cupón" maxlength="24" autocomplete="off" autocapitalize="characters" aria-label="Código del cupón" value="'+escH(cupUI.c)+'"><button type="button" data-cupon'+(cupUI.busy?' disabled':'')+'>'+(cupUI.busy?'Revisando…':'Aplicar')+'</button></div><p class="cup-msg" role="status">'+escH(cupUI.msg)+'</p><small class="cup-ayuda">Un uso por persona: queda asociado a tu mail y a la cuenta con la que pagues.</small>':'<button type="button" class="cup-t" data-cupon-abrir>¿Tenés un cupón de descuento?</button>')+'</div>'}
-    h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Pago seguro: lo procesan Mercado Pago o PayPal y tus datos de tarjeta nunca pasan por mí.</span></div>';
-    h+='<div class="cv-note">'+ICK+'<span>'+(cart.plan==='kit'?'Pago único. Al pagar te llega un mail con el link de descarga y la guía. Como es una descarga inmediata, una vez que la abrís no hay reembolso (<a href="terminos.html#kit" style="color:inherit">ver términos</a>).':'Pago único. Al pagar te llega un mail con los próximos pasos. Podés arrepentirte hasta la entrega, que nunca es antes del día 10.')+'</span></div>';
+    h+='<button class="btn btn-main co-pagar" type="button" data-checkout="'+met+'">Pagar '+(met==='ars'&&rate?fmtArs(totU):tot)+'</button>';
+    h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Lo procesa '+(met==='ars'?'Mercado Pago':'PayPal')+'. Tus datos de tarjeta nunca pasan por mí. '+(cart.plan==='kit'?'Al pagar te llega el link de descarga por mail (<a href="terminos.html#kit" style="color:inherit">términos</a>).':'Podés arrepentirte hasta la entrega.')+'</span></div>';
     if(!cart.sup&&cart.plan!=='kit') h+='<div class="cv-up"><span>¿Sumás soporte mensual por '+usd(SUP.price)+'/mes?</span><button type="button" data-addsup>Sumar</button></div>';
     if(cart.plan==='kit') h+='<div class="cv-up"><span>¿Preferís que te lo dejemos armado a tu medida?</span><button type="button" data-pick="starter">Ver Starter</button></div>';
     if(cart.plan==='starter') h+='<div class="cv-up"><span>Con Pro sumás varios formatos e ideas con datos.</span><button type="button" data-topro>Pasar a Pro</button></div>';
@@ -1146,12 +1169,13 @@ footer .flinks{flex-wrap:wrap}
       .catch(function(err){cupUI.busy=false;cupUI.msg=(err&&err.error)||'No se pudo revisar el cupón. Probá de nuevo.';render()});
   }
   document.addEventListener('click',function(e){
-    var t=e.target.closest('[data-cupon],[data-cupon-abrir],[data-sin-cupon],[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],#drawer-bg,#cartbtn');
+    var t=e.target.closest('[data-metodo],[data-cupon],[data-cupon-abrir],[data-sin-cupon],[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],[data-open-drawer],#drawer-bg,#cartbtn');
     if(!t){if(e.target.id==='modal'){$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}return}
     if(t.hasAttribute('data-cupon-abrir')){cupUI.open=true;render();var ci=$$('[data-cup="c"]').filter(function(x){return x.offsetParent})[0];ci&&ci.focus();return}
     if(t.hasAttribute('data-sin-cupon')){cart.cupon=null;render();checkout(LAST_CUR);return}
     if(t.hasAttribute('data-cupon')){aplicarCupon();return}
     if(t.dataset.rm==='cupon'){cart.cupon=null;cupUI.msg='';render();toast('Quitaste el cupón');return}
+    if(t.dataset.metodo){cart.metodo=t.dataset.metodo;render();return}
     if(t.dataset.fmt){setFmt(t.dataset.fmt);return}
     if(t.dataset.cur&&!t.hasAttribute('data-checkout')){cart.cur=t.dataset.cur;render();return}
     if(!CO&&(t.dataset.pick||t.id==='cartbtn'||t.hasAttribute('data-open-cart'))){if(t.dataset.pick){cart.plan=t.dataset.pick;save()}location.href='comprar.html'+(cart.plan?'?plan='+cart.plan+'&fmt='+cart.fmt:'');return}
