@@ -435,6 +435,9 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .pp-panel>p{color:#444;margin:6px 4px 12px;text-align:center}
 .pp-seg{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.78rem;color:var(--muted);margin:12px 0 0}
 .pp-seg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.pp-ar{background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:.85rem;line-height:1.45;color:var(--muted);text-align:left;margin:0 0 12px}
+.pp-ar b{color:var(--ink)}
+.pp-ar .btn{margin-top:10px;min-height:44px;font-size:.9rem}
 .pp-otro{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;margin-top:10px}
 @media (max-width:480px){.modal-bg{padding:8px}.modal.pago{padding:26px 14px 18px;border-radius:20px}.pp-panel{padding:12px 8px 4px}}
 .modal .btn{width:100%}
@@ -992,9 +995,9 @@ footer .flinks{flex-wrap:wrap}
     if(cart.plan==='starter') h+='<div class="cv-up"><span>Con Pro sumás varios formatos e ideas con datos.</span><button type="button" data-topro>Pasar a Pro</button></div>';
     var tot=usd(final(cart.plan)+(cart.sup?SUP.price:0));
     h+='<div class="paywith">Pagá con</div>';
-    h+='<button class="wbtn tj" type="button" data-checkout="card" aria-label="Pagar '+tot+' con tarjeta de débito o crédito"><span class="tj-n"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta de débito o crédito</span><span class="wcur">'+tot+' · sin crear cuenta</span></button>';
-    h+='<button class="wbtn pp" type="button" data-checkout="usd" aria-label="Pagar '+tot+' con PayPal"><span class="logo-pp"><b>Pay</b><b>Pal</b></span><span class="wcur">'+tot+'</span></button>';
     h+='<button class="wbtn mp" type="button" data-checkout="ars" aria-label="Pagar en pesos con Mercado Pago"><span class="logo-mp"><i></i>mercado<b>pago</b></span><span class="wcur">'+(rate?fmtArs(final(cart.plan)+(cart.sup?SUP.price:0)):'en pesos')+'</span></button>';
+    h+='<button class="wbtn tj" type="button" data-checkout="card" aria-label="Pagar '+tot+' con tarjeta de débito o crédito"><span class="tj-n"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta de débito o crédito</span><span class="wcur">'+tot+' · ideal fuera de Argentina</span></button>';
+    h+='<button class="wbtn pp" type="button" data-checkout="usd" aria-label="Pagar '+tot+' con PayPal"><span class="logo-pp"><b>Pay</b><b>Pal</b></span><span class="wcur">'+tot+'</span></button>';
     h+='<div class="ccrow"><i class="cc visa">VISA</i><i class="cc mc"><b></b><b></b></i><i class="cc amex">AMEX</i><i class="cc mae">Débito</i></div>';
     h+='<div class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Pago seguro y encriptado. Lo procesan PayPal o Mercado Pago: tus datos de tarjeta nunca pasan por mí. En pesos se cobra al tipo de cambio del día'+(rate?' ('+rateLabel()+'). El monto final lo confirma Mercado Pago.':'.')+'</span></div>';
     h+='<div class="cv-note">'+ICK+'<span>'+(cart.plan==='kit'?'Pago único. Al pagar te llega un mail con el link de descarga y la guía. Como es una descarga inmediata, una vez que la abrís no hay reembolso (<a href="terminos.html#kit" style="color:inherit">ver términos</a>).':'Pago único. Al pagar te llega un mail con los próximos pasos. Podés arrepentirte hasta la entrega, que nunca es antes del día 10.')+'</span></div>';
@@ -1066,10 +1069,11 @@ footer .flinks{flex-wrap:wrap}
       ?'<h3 id="modal-t">Pagá con tarjeta</h3><p>Débito o crédito (Visa, Mastercard, Amex). Se cobra en dólares y no hace falta tener cuenta de PayPal.</p>'
       :'<h3 id="modal-t">Pagá con PayPal</h3><p>Entrás con tu cuenta de PayPal y confirmás el pago.</p>')+sum+
       (sup?'<p style="font-size:.85em;opacity:.8">Son 2 pasos: primero pagás el armado acá y después activás el soporte mensual, que PayPal cobra solo todos los meses.</p>':'')+
-      '<div class="pp-panel"><div id="pp-btns">'+(tarjeta?'<p>Cargando el formulario de pago…</p>':'<p>Cargando…</p>')+'</div></div>'+SEG+
+      (tarjeta?'<div class="pp-ar"><b>¿Estás en Argentina?</b> Pagá en pesos con Mercado Pago: acepta todas las tarjetas nacionales, débito y cuotas. Si PayPal te rechaza la tarjeta, también es la solución. <button type="button" class="btn btn-main" id="pp-a-mp">Pagar en pesos con Mercado Pago</button></div>':'')+'<div class="pp-panel"><div id="pp-btns">'+(tarjeta?'<p>Cargando el formulario de pago…</p>':'<p>Cargando…</p>')+'</div></div>'+SEG+
       '<button type="button" class="pp-otro" id="pp-otro">'+(tarjeta?'Prefiero pagar con mi cuenta de PayPal':'Prefiero pagar con tarjeta, sin cuenta')+'</button>';
     closeCart();$('#modal').hidden=false;document.body.style.overflow='hidden';
     $('#pp-otro').addEventListener('click',function(){checkoutPP(!tarjeta)});
+    $('#pp-a-mp')&&$('#pp-a-mp').addEventListener('click',function(){m.classList.remove('pago');LAST_CUR='ars';checkoutMP()});
     loadPP().then(function(){
       $('#pp-btns').innerHTML='';
       var P=window.paypal,fuente=tarjeta?P.FUNDING.CARD:P.FUNDING.PAYPAL;
