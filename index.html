@@ -53,7 +53,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
 ::selection{background:var(--accent);color:var(--accent-ink)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.5rem,4.7vw,4.1rem);line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:initial}
+h1{font-size:clamp(2.4rem,4.3vw,3.8rem);line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:initial}
 h2{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.04;font-weight:800;margin-bottom:16px}
 h3{font-size:1.2rem;font-weight:600;line-height:1.25}
 p{margin:0;text-wrap:pretty}
@@ -108,22 +108,9 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 /* Hero */
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,88px);position:relative;overflow-x:clip}
 .hero::before{content:"";position:absolute;top:-260px;right:-12%;width:860px;height:860px;max-width:110vw;background:radial-gradient(circle,var(--glow),transparent 62%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(36px,5vw,72px);align-items:center;position:relative}
-.hero .lead{font-size:clamp(1.1rem,1.5vw,1.25rem);color:var(--muted);max-width:560px;margin:24px 0 34px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);align-items:center;position:relative}
+.hero .lead{font-size:clamp(1.1rem,1.5vw,1.25rem);color:var(--muted);max-width:560px;margin:24px 0 32px}
 .hero .lead b{color:var(--ink);font-weight:600}
-.cta-main{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.cta-meta{font-size:.9rem;color:var(--muted);line-height:1.45}
-.cta-meta b{color:var(--ink);font-weight:600}
-.mplanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 0;max-width:560px}
-.mplanes a{position:relative;display:flex;flex-direction:column;gap:2px;padding:13px 14px 12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--ink);text-decoration:none;line-height:1.2;transition:border-color .2s,transform .2s var(--ease)}
-.mplanes a:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
-.mplanes b{font-family:"Bricolage Grotesque",sans-serif;font-size:1rem}
-.mplanes span{font-size:.76rem;color:var(--muted)}
-.mplanes em{font-style:normal;font-weight:800;font-size:1.08rem;margin-top:6px;font-variant-numeric:tabular-nums}
-.mplanes em small{font-size:.68rem;font-weight:600;color:var(--muted);margin-right:3px}
-.mplanes a.rec{border-color:color-mix(in srgb,var(--accent) 70%,var(--line))}
-.mplanes a.rec::before{content:"Recomendado";position:absolute;top:-9px;left:12px;background:var(--accent);color:var(--accent-ink);font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.dx-line{margin-top:22px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;max-width:560px}
 .trust span{display:flex;align-items:center;gap:7px}
 .trust svg{width:16px;height:16px;color:var(--good);flex:none}
@@ -137,13 +124,74 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .stage figcaption{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.88rem;color:var(--muted)}
 .stage figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 4px var(--glow)}
 
-/* Entrada del hero: el único momento animado de la página */
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes stageIn{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.hero h1,.hero .lead,.hero .cta-main,.hero .mplanes,.hero .dx-line,.hero .trust{animation:rise .8s var(--ease) both}
-.hero .lead{animation-delay:.08s}.hero .cta-main{animation-delay:.16s}.hero .mplanes{animation-delay:.22s}.hero .dx-line{animation-delay:.26s}.hero .trust{animation-delay:.3s}
-.hero .stage{animation:stageIn 1.1s var(--ease) .12s both}
-
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.dxnote{font-size:.86rem;color:var(--muted);margin-top:14px}
+/* Antes y después en 3D (hero) */
+.hero-ab{position:relative;min-width:0;--rx:0deg;--ry:0deg}
+.ab-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(8px);width:max-content;max-width:100%;margin:0 0 52px auto;position:relative;z-index:6}
+.ab-tabs button{border:0;background:transparent;color:var(--muted);font:600 .9rem Inter,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.ab-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.real{margin:0}
+.real[hidden]{display:none}
+.scene{position:relative;aspect-ratio:10/8.6;perspective:1500px;perspective-origin:50% 35%}
+.scene::after{content:"";position:absolute;left:4%;right:4%;bottom:-2%;height:12%;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.5),transparent 70%);filter:blur(6px);z-index:0;pointer-events:none}
+:root[data-theme="light"] .scene::after{background:radial-gradient(ellipse at 50% 50%,rgba(60,40,10,.22),transparent 70%)}
+.dev{position:absolute;z-index:1;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.dev .pill{position:absolute;top:-34px;z-index:4;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.pill.b{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.pill.a{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--accent) 80%,transparent)}
+.scr{position:relative;overflow:hidden;background:#000}
+.scr video{display:block;width:100%;height:100%;object-fit:cover}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 28%,transparent 42%);z-index:2}
+.mon{padding:1.3%;border-radius:14px;background:linear-gradient(155deg,#43434f,#1b1b21 38%,#0d0d11);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 50px 80px -30px rgba(0,0,0,.75),0 22px 34px -22px rgba(0,0,0,.6)}
+.mon .scr{aspect-ratio:16/9;border-radius:7px}
+.mon::before{content:"";position:absolute;left:43%;width:14%;top:100%;height:11%;background:linear-gradient(90deg,#1a1a20,#3a3a44 45%,#1a1a20);transform:translateZ(-20px)}
+.mon::after{content:"";position:absolute;left:30%;width:40%;top:110%;height:4%;border-radius:6px 6px 3px 3px;background:linear-gradient(#3c3c47,#15151a);box-shadow:0 14px 20px -8px rgba(0,0,0,.6)}
+.phone{aspect-ratio:9/19.3;padding:2.6%;border-radius:15%/7%;background:linear-gradient(155deg,#4a4a56,#1c1c22 40%,#0c0c10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 50px 80px -28px rgba(0,0,0,.8),0 22px 34px -22px rgba(0,0,0,.6)}
+.phone .scr{height:100%;border-radius:12.5%/5.8%}
+.phone .scr::before{content:"";position:absolute;top:2.2%;left:50%;transform:translateX(-50%);width:28%;height:3.2%;border-radius:99px;background:#000;z-index:3}
+.phone::after{content:"";position:absolute;right:-1.4%;top:22%;width:1.6%;height:12%;border-radius:0 3px 3px 0;background:#2b2b33}
+.rawmeta{position:absolute;left:10px;bottom:10px;z-index:3;font-size:.72rem;font-family:ui-monospace,monospace;color:#e5e7eb;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
+.snd{position:absolute;right:10px;bottom:12px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.snd svg{width:18px;height:18px}
+/* Short: monitor atrás a la izquierda, celular adelante a la derecha */
+.short .raw-dev{left:0;top:20%;width:66%;transform-origin:100% 50%;transform:rotateY(calc(20deg + var(--ry))) rotateX(calc(4deg + var(--rx))) translateZ(-40px)}
+.short .raw-dev .pill{left:14px}
+.short .ed-dev{right:2%;top:0;width:35%;transform-origin:0 50%;transform:rotateY(calc(-17deg + var(--ry))) rotateX(calc(3deg + var(--rx))) translateZ(30px);z-index:3}
+.short .ed-dev .pill{left:50%;transform:translateX(-50%) translateZ(1px)}
+/* Video largo: dos monitores */
+.largo .scene{aspect-ratio:10/8.2}
+.largo .raw-dev{left:0;top:6%;width:56%;transform-origin:100% 50%;transform:rotateY(calc(22deg + var(--ry))) rotateX(calc(4deg + var(--rx))) translateZ(-60px)}
+.largo .raw-dev .pill{left:14px}
+.largo .ed-dev{right:0;top:36%;width:72%;transform-origin:0 50%;transform:rotateY(calc(-14deg + var(--ry))) rotateX(calc(3deg + var(--rx))) translateZ(20px);z-index:3}
+.largo .ed-dev .pill{left:18px}
+.proc-chip{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.82rem;white-space:nowrap;box-shadow:0 14px 28px -10px rgba(0,0,0,.6);transform:translate(-50%,-50%)}
+.proc-chip>svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.proc-chip i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}
+.proc-chip i svg{width:15px;height:15px}
+.short .proc-chip{left:61%;top:47%}
+.largo .proc-chip{left:47%;top:31%}
+.real figcaption{margin-top:34px;font-size:.92rem;color:var(--muted);max-width:620px;margin-left:auto}
+.real figcaption b{color:var(--ink)}
+/* Entrada: los equipos se acomodan en perspectiva (único momento animado) */
+@keyframes devIn{from{opacity:0;transform:translateY(40px) rotateY(0) scale(.9);filter:blur(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.hero-txt>*{animation:rise .8s var(--ease) both}
+.hero-txt>:nth-child(2){animation-delay:.06s}.hero-txt>:nth-child(3){animation-delay:.12s}.hero-txt>:nth-child(4){animation-delay:.16s}.hero-txt>:nth-child(5){animation-delay:.2s}
+.hero-ab .short .dev{animation:devIn 1.1s var(--ease) both}
+.hero-ab .short .raw-dev{animation-delay:.15s}.hero-ab .short .ed-dev{animation-delay:.3s}
+.hero-ab .proc-chip{animation:rise .7s var(--ease) .7s both}
+/* Video del Editor en "Qué es" */
+.que-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:clamp(36px,5vw,56px)}
+.que-intro .sec-head{margin-bottom:0}
+.stage{position:relative;margin:0}
+.stage-v{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;background:#0b0b0e;border:1px solid var(--line);box-shadow:var(--shadow)}
+.stage-v video,.stage-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vctl{position:absolute;right:14px;bottom:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vctl svg{width:16px;height:16px;fill:currentColor}
+.vctl .i-play{display:none}.vctl.paused .i-play{display:block}.vctl.paused .i-pause{display:none}
+.stage figcaption{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.stage figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 4px var(--glow)}
 /* Datos rápidos */
 .facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
 .facts ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
@@ -182,45 +230,6 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .need{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;border:1px dashed var(--line);border-radius:20px;padding:20px 26px}
 .need p{color:var(--muted);max-width:760px;font-size:.95rem}
 .need p b{color:var(--ink)}
-
-/* Antes y después */
-.ab-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-bottom:22px;max-width:100%}
-.ab-tabs button{border:0;background:transparent;color:var(--muted);font:600 .9rem Inter,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.ab-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
-.studio{position:relative;margin:0;border:1px solid var(--line);border-radius:30px;padding:clamp(18px,3vw,40px);background:
-  radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 55%),
-  linear-gradient(180deg,var(--surface),var(--bg2));overflow:hidden;box-shadow:var(--shadow)}
-.studio[hidden]{display:none}
-.studio::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.28;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000,transparent 75%)}
-.studio>*{position:relative;z-index:1}
-.ab{display:grid;grid-template-columns:minmax(0,1.35fr) auto minmax(0,.62fr);gap:clamp(14px,2.4vw,32px);align-items:center}
-.studio.largo .ab{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
-.ab-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.ab-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted)}
-.pill{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
-.pill.b{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
-.pill.a{background:var(--accent);color:var(--accent-ink)}
-.monitor{position:relative;border-radius:14px;background:var(--frame);padding:8px;box-shadow:var(--shadow)}
-.monitor video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
-.monitor .raw{filter:saturate(.8) contrast(.95)}
-.monitor::after{content:"";display:block;width:22%;height:8px;margin:8px auto -2px;border-radius:0 0 8px 8px;background:color-mix(in srgb,var(--frame) 80%,#000)}
-.phone{position:relative;width:100%;max-width:260px;margin:0 auto;aspect-ratio:9/19.2;border-radius:36px;background:var(--frame);padding:8px;box-shadow:var(--shadow)}
-.phone::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:58px;height:16px;border-radius:10px;background:#000;z-index:3}
-.phone .scr{position:absolute;inset:8px;border-radius:29px;overflow:hidden;background:#000}
-.phone video{width:100%;height:100%;object-fit:cover;display:block}
-.snd{position:absolute;right:12px;bottom:12px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
-.snd svg{width:18px;height:18px}
-.proc{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
-.proc-chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.82rem;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
-.proc-chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.proc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.proc li{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:6px 11px 6px 8px;border-radius:999px;white-space:nowrap}
-.proc li::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;background:var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/9px no-repeat}
-.proc .arr{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
-.proc .arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.studio figcaption{margin-top:clamp(20px,3vw,32px);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:.92rem;color:var(--muted)}
-.studio figcaption b{color:var(--ink)}
-.studio figcaption p{max-width:760px}
 
 /* Cómo funciona */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;border-top:1px solid var(--line);counter-reset:s}
@@ -388,8 +397,12 @@ footer{padding:64px 0 36px;color:var(--muted);font-size:.9rem;border-top:1px sol
   .hero-grid,.pain,.calc,.que,.idea-grid,.faq-grid,.final-box{grid-template-columns:1fr}
   .faq-grid .sec-head{position:static}
   .hero-grid{gap:40px}
-  .hero .stage{max-width:520px;width:100%;margin:0 auto}
-  .cta-main .btn-xl{width:100%}
+  .que-intro{grid-template-columns:1fr}
+  .que-intro .stage{max-width:480px}
+  .hero-ab{max-width:560px;width:100%;margin:0 auto}
+  .ab-tabs{margin:0 auto 44px}
+  .real figcaption{margin-top:28px}
+  .cta-row .btn-xl{width:100%}
   .steps{grid-template-columns:1fr;border-top:0}
   .step{border-top:1px solid var(--line);padding:24px 0 28px}
   .step::before{font-size:2.2rem;margin-bottom:10px}
@@ -398,11 +411,6 @@ footer{padding:64px 0 36px;color:var(--muted);font-size:.9rem;border-top:1px sol
   .feat.full{display:flex}
   .idea-case,.idea-loop{padding:22px}
   .ret-row{grid-template-columns:80px 1fr 40px}
-  .ab,.studio.largo .ab{grid-template-columns:1fr;gap:20px}
-  .proc{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .proc ul{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .proc .arr{transform:rotate(90deg)}
-  .phone{max-width:240px}
   .midcta{flex-direction:column;align-items:flex-start}
   .midcta-b{align-items:flex-start}
   .after ol{grid-template-columns:1fr 1fr}
@@ -436,11 +444,11 @@ footer{padding:64px 0 36px;color:var(--muted);font-size:.9rem;border-top:1px sol
   .calc-in,.calc-out{padding:26px}
   .need{padding:18px}
   .f-grid{grid-template-columns:1fr}
-  .mplanes{gap:8px}
-  .mplanes a{padding:12px 10px 11px}
-  .mplanes span{font-size:.7rem}
   .nav-cta{padding:10px 15px;font-size:.88rem}
-  .proc li{font-size:.74rem}
+  .dev .pill{top:-28px;font-size:.62rem;padding:4px 9px}
+  .proc-chip{font-size:.72rem;padding:6px 6px 6px 10px;gap:6px}.proc-chip i{width:22px;height:22px}
+  .rawmeta{font-size:.6rem}
+  .snd{width:32px;height:32px}
 }
 @media (max-width:360px){.theme{display:none}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -683,7 +691,7 @@ footer .flinks{flex-wrap:wrap}
     <a class="logo" href="#" aria-label="Lukychill, inicio"><i>L</i>Lukychill</a>
     <div class="navlinks">
       <a href="#que-es">Qué es</a>
-      <a href="#casos">Antes y después</a>
+      <a href="#ideas">Ideas</a>
       <a href="#como">Cómo funciona</a>
       <a href="#planes">Planes</a>
       <a href="#faq">Preguntas</a>
@@ -699,35 +707,43 @@ footer .flinks{flex-wrap:wrap}
 
 <header class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-txt">
       <h1>Vos grabá tus ideas.<br><span class="hl">La edición sale sola.</span></h1>
-      <p class="lead">El <b>Editor Lukychill</b> se instala en tu compu y edita tus videos con tu estilo: corta silencios y errores, pone subtítulos, zooms, música y tu marca. Sirve para Shorts, Reels, TikTok y videos largos de YouTube. Y en el Plan Pro, además, te dice qué grabar después según tus números.</p>
-      <div class="cta-main">
-        <a class="btn btn-main btn-xl" href="comprar.html">Ver planes y precios <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="cta-meta"><b>Desde USD 70, pago único.</b><br>En pesos con Mercado Pago o en dólares con PayPal.</p>
+      <p class="lead">Te armo un sistema que se instala en tu compu y edita tus videos con tu estilo: corta silencios y errores, pone subtítulos, zooms, música y tu marca. Para Shorts, Reels, TikTok y YouTube. Y te dice qué grabar después, según lo que mejor le funcionó a tu canal.</p>
+      <div class="cta-row">
+        <a class="btn btn-main btn-xl" href="comprar.html">Ver planes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost btn-xl" href="diagnostico.html">Hacer mi diagnóstico gratis</a>
       </div>
-      <nav class="mplanes" aria-label="Planes">
-        <a href="comprar.html?sel=kit" data-ir="kit"><b>KIT</b><span>Lo instalás vos</span><em><small>USD</small>70</em></a>
-        <a href="comprar.html?sel=starter" data-ir="starter"><b>Starter</b><span>Te lo armo a tu medida</span><em><small>USD</small>200</em></a>
-        <a href="comprar.html?sel=pro" data-ir="pro" class="rec"><b>Pro</b><span>Todo tu canal + ideas</span><em><small>USD</small>500</em></a>
-      </nav>
-      <p class="dx-line"><a class="lnk-sub" href="diagnostico.html">¿No sabés cuál te conviene? Hacé el diagnóstico gratis (2 minutos)</a></p>
+      <p class="dxnote">El diagnóstico es gratis, toma 2 minutos y no te compromete a nada.</p>
       <div class="trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>No es mensual: el sistema queda tuyo</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Pago único, el sistema queda tuyo</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Reembolso total hasta la entrega</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>No necesitás saber editar</span>
       </div>
     </div>
 
-    <figure class="stage">
-      <div class="stage-v">
-        <video id="hero-v" poster="media/editor-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animación del Editor Lukychill: un video crudo se convierte en un Short editado con cortes, subtítulos, zooms y pasos"></video>
-        <script>(function(){var v=document.getElementById('hero-v'),g=window.matchMedia&&matchMedia('(min-width:901px)').matches;v.src='media/'+(g?'editor-1080.mp4':'editor.mp4')})();</script>
-        <noscript><img src="media/editor-poster.jpg" alt="El Editor Lukychill editando un video en el celular"></noscript>
-        <button class="vctl" id="hero-vc" type="button" aria-label="Pausar la animación"><svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+    <div class="ejemplos hero-ab" id="casos">
+      <div class="ab-tabs" role="tablist" aria-label="Elegí el ejemplo">
+        <button type="button" role="tab" aria-selected="true" data-ej="short">Short vertical</button>
+        <button type="button" role="tab" aria-selected="false" data-ej="largo">Video largo horizontal</button>
       </div>
-      <figcaption>Así trabaja: vos grabás y la IA edita en tu compu, con tu estilo.</figcaption>
-    </figure>
+      <figure class="real short" aria-label="Caso real: el mismo momento de un video, crudo y editado">
+        <div class="scene">
+          <div class="dev mon raw-dev"><span class="pill b">Crudo</span><div class="scr"><video src="media/wavedash-crudo.mp4" poster="media/wavedash-crudo.jpg" muted loop playsinline preload="none" data-lazy></video><span class="rawmeta">Grabación de OBS, sin tocar</span></div></div>
+          <span class="proc-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Editor Lukychill<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          <div class="dev phone ed-dev"><span class="pill a">Editado</span><div class="scr"><video id="edv" src="media/wavedash-editado.mp4" poster="media/wavedash-editado.jpg" muted loop playsinline preload="none" data-lazy></video><button class="snd" id="snd" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx" d="M22 9l-6 6M16 9l6 6"/></svg></button></div></div>
+        </div>
+        <figcaption><b>Caso real de mi canal.</b> Del mismo momento grabado, el sistema armó solo el encuadre vertical, los subtítulos y el panel con los 3 pasos.</figcaption>
+      </figure>
+      <figure class="real largo" aria-label="Caso real en video largo: la intro de un video de YouTube, cruda y editada" hidden>
+        <div class="scene">
+          <div class="dev mon raw-dev"><span class="pill b">Crudo</span><div class="scr"><video src="media/ia-minecraft-crudo.mp4" poster="media/ia-minecraft-crudo.jpg" muted loop playsinline preload="none" data-lazy></video><span class="rawmeta">Cámara de OBS, sin tocar</span></div></div>
+          <span class="proc-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Editor Lukychill<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          <div class="dev mon ed-dev"><span class="pill a">Editado</span><div class="scr"><video id="edv2" src="media/ia-minecraft-editado.mp4" poster="media/ia-minecraft-editado.jpg" muted loop playsinline preload="none" data-lazy></video><button class="snd" id="snd2" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx2" d="M22 9l-6 6M16 9l6 6"/></svg></button></div></div>
+        </div>
+        <figcaption><b>Caso real, video largo de YouTube.</b> La intro de mi video "3 IAs crean Minecraft": de la toma a cámara, el sistema armó los subtítulos, los logos, la pantalla dividida con el prompt y las tarjetas de cada juego.</figcaption>
+      </figure>
+    </div>
   </div>
 </header>
 
@@ -768,9 +784,20 @@ footer .flinks{flex-wrap:wrap}
 
 <section id="que-es" class="alt">
   <div class="wrap">
+    <div class="que-intro">
     <div class="sec-head reveal">
       <h2>Qué es y qué hacemos.</h2>
       <p>El Editor Lukychill es un sistema de edición automática que corre en tu compu con Claude, la inteligencia artificial de Anthropic. Dejás tu video grabado en una carpeta y el editor lo edita siguiendo una <b style="color:var(--ink)">receta</b>: las reglas de edición de ese tipo de video, con tu estilo.</p>
+    </div>
+    <figure class="stage reveal">
+      <div class="stage-v">
+        <video id="hero-v" poster="media/editor-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animación del Editor Lukychill: un video crudo se convierte en un Short editado con cortes, subtítulos, zooms y pasos"></video>
+        <script>(function(){var v=document.getElementById('hero-v'),g=window.matchMedia&&matchMedia('(min-width:901px)').matches;v.src='media/'+(g?'editor-1080.mp4':'editor.mp4')})();</script>
+        <noscript><img src="media/editor-poster.jpg" alt="El Editor Lukychill editando un video en el celular"></noscript>
+        <button class="vctl" id="hero-vc" type="button" aria-label="Pausar la animación"><svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+      </div>
+      <figcaption>Así trabaja: vos grabás y la IA edita en tu compu, con tu estilo.</figcaption>
+    </figure>
     </div>
     <div class="que">
       <div class="que-col reveal">
@@ -797,61 +824,6 @@ footer .flinks{flex-wrap:wrap}
         <p><b>Qué necesitás vos:</b> una compu con Windows o Mac y una suscripción activa a Claude (desde USD 20 por mes, se la pagás directo a Anthropic; no está incluida en el precio). No necesitás saber editar ni programar.</p>
         <a class="btn btn-ghost" href="#comparar-planes">Comparar los planes</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="casos">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>El antes y el después, <span class="hl">con videos reales.</span></h2>
-      <p>No son demos armadas para vender: son videos de mi canal, tal como salieron de OBS y tal como los dejó el editor.</p>
-    </div>
-    <div class="ejemplos reveal">
-      <div class="ab-tabs" role="tablist" aria-label="Elegí el ejemplo">
-        <button type="button" role="tab" aria-selected="true" data-ej="short">Short vertical</button>
-        <button type="button" role="tab" aria-selected="false" data-ej="largo">Video largo de YouTube</button>
-      </div>
-      <figure class="studio real short" aria-label="Caso real: el mismo momento de un video, crudo y editado">
-        <div class="ab">
-          <div class="ab-side">
-            <div class="ab-h"><span class="pill b">Antes</span><span>Grabación de OBS, sin tocar</span></div>
-            <div class="monitor"><video class="raw" src="media/wavedash-crudo.mp4" poster="media/wavedash-crudo.jpg" muted loop playsinline preload="none" data-lazy></video></div>
-          </div>
-          <div class="proc" aria-hidden="true">
-            <span class="proc-chip"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Editor Lukychill</span>
-            <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            <ul><li>Vertical 9:16</li><li>Subtítulos</li><li>Panel de 3 pasos</li></ul>
-          </div>
-          <div class="ab-side">
-            <div class="ab-h"><span class="pill a">Después</span><span>Listo para publicar</span></div>
-            <div class="phone"><div class="scr"><video id="edv" src="media/wavedash-editado.mp4" poster="media/wavedash-editado.jpg" muted loop playsinline preload="none" data-lazy></video></div>
-              <button class="snd" id="snd" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx" d="M22 9l-6 6M16 9l6 6"/></svg></button>
-            </div>
-          </div>
-        </div>
-        <figcaption><p><b>Tutorial de Wavedash, de mi canal.</b> Del mismo momento grabado, el editor armó solo el encuadre vertical, los subtítulos y el panel con los 3 pasos.</p><span>Receta: tutorial gaming</span></figcaption>
-      </figure>
-      <figure class="studio real largo" aria-label="Caso real en video largo: la intro de un video de YouTube, cruda y editada" hidden>
-        <div class="ab">
-          <div class="ab-side">
-            <div class="ab-h"><span class="pill b">Antes</span><span>Cámara de OBS, sin tocar</span></div>
-            <div class="monitor"><video class="raw" src="media/ia-minecraft-crudo.mp4" poster="media/ia-minecraft-crudo.jpg" muted loop playsinline preload="none" data-lazy></video></div>
-          </div>
-          <div class="proc" aria-hidden="true">
-            <span class="proc-chip"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Editor Lukychill</span>
-            <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            <ul><li>Subtítulos</li><li>Pantalla dividida</li><li>Tarjetas</li></ul>
-          </div>
-          <div class="ab-side">
-            <div class="ab-h"><span class="pill a">Después</span><span>Listo para YouTube</span></div>
-            <div class="monitor"><video id="edv2" src="media/ia-minecraft-editado.mp4" poster="media/ia-minecraft-editado.jpg" muted loop playsinline preload="none" data-lazy></video>
-              <button class="snd" id="snd2" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx2" d="M22 9l-6 6M16 9l6 6"/></svg></button>
-            </div>
-          </div>
-        </div>
-        <figcaption><p><b>Intro de mi video "3 IAs crean Minecraft".</b> De la toma a cámara, el editor armó los subtítulos, los logos, la pantalla dividida con el prompt y las tarjetas de cada juego.</p><span>Receta: video hablado</span></figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -1534,6 +1506,14 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.targe
     c.addEventListener('click',function(){if(v.paused){v.play().catch(function(){})}else{v.pause()}});
     if('IntersectionObserver' in window&&!rm){new IntersectionObserver(function(es){if(c.dataset.user)return;es[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}
     c.addEventListener('click',function(){c.dataset.user='1'});
+  }
+  /* Antes y después: inclinación suave siguiendo el mouse (solo compu, sin movimiento reducido) */
+  var ab=document.querySelector('.hero-ab'),hero=document.querySelector('.hero');
+  if(ab&&hero&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var tx=0,ty=0,cx=0,cy=0,raf=0;
+    function step(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;ab.style.setProperty('--ry',cx.toFixed(2)+'deg');ab.style.setProperty('--rx',cy.toFixed(2)+'deg');if(Math.abs(tx-cx)>.01||Math.abs(ty-cy)>.01){raf=requestAnimationFrame(step)}else raf=0}
+    hero.addEventListener('pointermove',function(e){var r=ab.getBoundingClientRect();tx=((e.clientX-(r.left+r.width/2))/r.width)*-6;ty=((e.clientY-(r.top+r.height/2))/r.height)*4;if(!raf)raf=requestAnimationFrame(step)});
+    hero.addEventListener('pointerleave',function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(step)});
   }
 })();
 </script>
