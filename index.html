@@ -143,7 +143,8 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .scr3d.cel{border-radius:24px}
 .scr3d video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .scr3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 30%,transparent 45%)}
-.stage3d .cl{pointer-events:none}
+.stage3d .cl,.stage3d .frente{pointer-events:none}
+.scr3d.lejos video{filter:brightness(.82) saturate(.9)}
 @media (min-width:1101px){.hero-ab .scene{width:110%;margin-left:-4%}}
 .stage3d .pill{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:9px 22px;border-radius:999px;white-space:nowrap;transform:translateY(-100%)}
 .pill.b{background:rgba(22,22,28,.86);color:#d2d2da;border:2px solid rgba(255,255,255,.14)}
@@ -714,14 +715,15 @@ footer .flinks{flex-wrap:wrap}
         <figcaption><b>Caso real de mi canal.</b> Del mismo momento grabado, el sistema armó solo el encuadre vertical, los subtítulos y el panel con los 3 pasos.</figcaption>
       </figure>
       <figure class="real largo" aria-label="Caso real en video largo: la intro de un video de YouTube, cruda y editada" hidden>
-        <div class="scene" style="--sw:1115;--sh:848"><div class="stage3d" style="width:1115px;height:848px">
-          <img class="esc" src="media/ab-largo-escena.webp" width="1115" height="848" alt="" loading="lazy" decoding="async">
-          <div class="scr3d" style="width:362.87px;height:212.58px;transform:matrix3d(1.15944255,0.0764859,0,0.000346525,0.053963846,1.0776695,0,4.2371e-05,0,0,1,0,83.8590851,246.265415,0,1)"><video src="media/ia-minecraft-crudo.mp4" poster="media/ia-minecraft-crudo.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video crudo: cámara de obs, sin tocar"></video></div>
-          <div class="scr3d" style="width:583.94px;height:335.91px;transform:matrix3d(0.740005816,-0.057808498,0,-0.000261906,-0.00809938,0.936949092,0,3.5767e-05,0,0,1,0,427.557549,232.651541,0,1)"><video id="edv2" src="media/ia-minecraft-editado.mp4" poster="media/ia-minecraft-editado.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video editado por el sistema"></video></div>
-          <img class="cl" src="media/ab-largo-claude.webp" width="670" height="554" style="left:307px;top:20px" alt="Claude le tira tijeras, subtítulos, una lupa y pasos al video editado" loading="lazy" decoding="async">
-          <span class="pill b" style="left:84px;top:232px">Crudo</span>
-          <span class="pill a" style="left:1015px;top:221px;translate:-100% 0">Editado</span>
-          <button class="snd" id="snd2" type="button" aria-label="Activar sonido" style="left:936px;top:532px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx2" d="M22 9l-6 6M16 9l6 6"/></svg></button>
+        <div class="scene" style="--sw:1037;--sh:880"><div class="stage3d" style="width:1037px;height:880px">
+          <img class="esc" src="media/ab-largo-escena.webp" width="1037" height="880" alt="" loading="lazy" decoding="async">
+          <div class="scr3d lejos" style="width:342.37px;height:192.1px;transform:matrix3d(1.08969763,0.018672331,0,0.000192492,0.055381979,1.06837677,0,8.7424e-05,0,0,1,0,81.7590828,236.533213,0,1)"><video src="media/ia-minecraft-crudo.mp4" poster="media/ia-minecraft-crudo.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video crudo: cámara de obs, sin tocar"></video></div>
+          <img class="frente" src="media/ab-largo-frente.webp" width="611" height="500" style="left:358px;top:262px" alt="" loading="lazy" decoding="async">
+          <div class="scr3d" style="width:575.25px;height:316.06px;transform:matrix3d(0.837936442,-0.017687746,0,-0.00018234,0.016450764,0.992676942,0,8.1366e-05,0,0,1,0,372.260925,275.309664,0,1)"><video id="edv2" src="media/ia-minecraft-editado.mp4" poster="media/ia-minecraft-editado.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video editado por el sistema"></video></div>
+          <img class="cl" src="media/ab-largo-claude.webp" width="618" height="539" style="left:227px;top:20px" alt="Claude le tira tijeras, subtítulos, una lupa y pasos al video editado" loading="lazy" decoding="async">
+          <span class="pill b" style="left:82px;top:223px">Crudo</span>
+          <span class="pill a" style="left:954px;top:282px;translate:-100% 0">Editado</span>
+          <button class="snd" id="snd2" type="button" aria-label="Activar sonido" style="left:871px;top:563px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx2" d="M22 9l-6 6M16 9l6 6"/></svg></button>
           </div></div>
         <figcaption><b>Caso real, video largo de YouTube.</b> La intro de mi video "3 IAs crean Minecraft": de la toma a cámara, el sistema armó los subtítulos, los logos, la pantalla dividida con el prompt y las tarjetas de cada juego.</figcaption>
       </figure>
