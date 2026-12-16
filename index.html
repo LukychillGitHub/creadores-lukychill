@@ -629,6 +629,7 @@ footer .flinks{flex-wrap:wrap}
 .cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .cmp table{width:100%;border-collapse:collapse;min-width:640px;font-size:.93rem}
 .cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp .cmp-buy th,.cmp .cmp-buy td{border-bottom:0;padding-top:18px;padding-bottom:18px;vertical-align:middle}.cmp-buy .btn{width:100%;justify-content:center;padding:11px 14px;font-size:.92rem;white-space:nowrap}
 .cmp tr:last-child td{border-bottom:0}
 .cmp thead th{font-size:.95rem;background:var(--surface2)}
 .cmp thead th small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
@@ -910,7 +911,7 @@ footer .flinks{flex-wrap:wrap}
         </div>
       </div>
     </div>
-    <div class="midcta reveal"><div><b>El análisis de ideas viene incluido en el Plan Pro.</b><span>Edición automática más un banco de ideas basado en tus propios números.</span></div><div class="midcta-b"><a class="btn btn-main" href="comprar.html?sel=pro">Ver el Plan Pro</a></div></div>
+    <div class="midcta reveal"><div><b>El análisis de ideas viene incluido en el Plan Pro.</b><span>Edición automática más un banco de ideas basado en tus propios números.</span></div><div class="midcta-b"><a class="btn btn-main" href="comprar.html?plan=pro&amp;fmt=shorts" data-pick="pro">Elegir el Plan Pro</a></div></div>
   </div>
 </section>
 
@@ -1085,6 +1086,7 @@ footer .flinks{flex-wrap:wrap}
           <tr><th>Soporte mensual (USD 80, opcional)</th><td class="no">No disponible</td><td>Lo podés sumar</td><td class="pro">Lo podés sumar</td></tr>
           <tr><th>Entrega</th><td>Descarga inmediata</td><td>Entre el día 10 y el 14</td><td class="pro">Entre el día 14 y el 21</td></tr>
           <tr><th>Ideal si</th><td>Te animás solo y querés pagar menos</td><td>Tenés un formato principal y no querés tocar nada técnico</td><td class="pro">Tenés varios formatos y querés crecer con datos</td></tr>
+          <tr class="cmp-buy"><th></th><td><a class="btn btn-ghost" href="comprar.html?plan=kit&amp;fmt=shorts" data-pick="kit">Elegir KIT</a></td><td><a class="btn btn-ghost" href="comprar.html?plan=starter&amp;fmt=shorts" data-pick="starter">Elegir Starter</a></td><td class="pro"><a class="btn btn-main" href="comprar.html?plan=pro&amp;fmt=shorts" data-pick="pro">Elegir Pro</a></td></tr>
         </tbody>
       </table></div>
       <p class="nota">Empezaste con el KIT y te trabaste: pasás a Starter o Pro pagando solo la diferencia.</p>
@@ -1416,6 +1418,7 @@ footer .flinks{flex-wrap:wrap}
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-fmt],[data-cur],[data-pick],[data-rm],[data-addsup],[data-topro],[data-checkout],[data-open-cart],[data-close-cart],[data-close-modal],#drawer-bg,#cartbtn');
     if(!t){if(e.target.id==='modal'){$('#modal').hidden=true;document.body.style.overflow=''}return}
+    if(t.tagName==='A'&&t.dataset.pick)e.preventDefault();
     if(t.dataset.fmt){setFmt(t.dataset.fmt);return}
     if(t.dataset.cur&&!t.hasAttribute('data-checkout')){cart.cur=t.dataset.cur;render();return}
     if(!CO&&(t.dataset.pick||t.id==='cartbtn'||t.hasAttribute('data-open-cart'))){if(t.dataset.pick){cart.plan=t.dataset.pick;save()}location.href='comprar.html'+(cart.plan?'?plan='+cart.plan+'&fmt='+cart.fmt:'');return}
