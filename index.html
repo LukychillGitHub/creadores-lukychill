@@ -127,60 +127,37 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .dxnote{font-size:.86rem;color:var(--muted);margin-top:14px}
 /* Antes y después en 3D (hero) */
-.hero-ab{position:relative;min-width:0;--rx:0deg;--ry:0deg}
-.ab-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(8px);width:max-content;max-width:100%;margin:0 0 52px auto;position:relative;z-index:6}
+.hero-ab{position:relative;min-width:0}
+.ab-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(8px);width:max-content;max-width:100%;margin:0 0 18px auto;position:relative;z-index:6}
 .ab-tabs button{border:0;background:transparent;color:var(--muted);font:600 .9rem Inter,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .ab-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .real{margin:0}
 .real[hidden]{display:none}
-.scene{position:relative;aspect-ratio:10/8.6;perspective:1500px;perspective-origin:50% 35%}
-.scene::after{content:"";position:absolute;left:4%;right:4%;bottom:-2%;height:12%;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.5),transparent 70%);filter:blur(6px);z-index:0;pointer-events:none}
-:root[data-theme="light"] .scene::after{background:radial-gradient(ellipse at 50% 50%,rgba(60,40,10,.22),transparent 70%)}
-.dev{position:absolute;z-index:1;transform-style:preserve-3d;transition:transform .5s var(--ease)}
-.dev .pill{position:absolute;top:-34px;z-index:4;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
-.pill.b{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
-.pill.a{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--accent) 80%,transparent)}
-.scr{position:relative;overflow:hidden;background:#000}
-.scr video{display:block;width:100%;height:100%;object-fit:cover}
-.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 28%,transparent 42%);z-index:2}
-.mon{padding:1.3%;border-radius:14px;background:linear-gradient(155deg,#43434f,#1b1b21 38%,#0d0d11);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 50px 80px -30px rgba(0,0,0,.75),0 22px 34px -22px rgba(0,0,0,.6)}
-.mon .scr{aspect-ratio:16/9;border-radius:7px}
-.mon::before{content:"";position:absolute;left:43%;width:14%;top:100%;height:11%;background:linear-gradient(90deg,#1a1a20,#3a3a44 45%,#1a1a20);transform:translateZ(-20px)}
-.mon::after{content:"";position:absolute;left:30%;width:40%;top:110%;height:4%;border-radius:6px 6px 3px 3px;background:linear-gradient(#3c3c47,#15151a);box-shadow:0 14px 20px -8px rgba(0,0,0,.6)}
-.phone{aspect-ratio:9/19.3;padding:2.6%;border-radius:15%/7%;background:linear-gradient(155deg,#4a4a56,#1c1c22 40%,#0c0c10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 50px 80px -28px rgba(0,0,0,.8),0 22px 34px -22px rgba(0,0,0,.6)}
-.phone .scr{height:100%;border-radius:12.5%/5.8%}
-.phone .scr::before{content:"";position:absolute;top:2.2%;left:50%;transform:translateX(-50%);width:28%;height:3.2%;border-radius:99px;background:#000;z-index:3}
-.phone::after{content:"";position:absolute;right:-1.4%;top:22%;width:1.6%;height:12%;border-radius:0 3px 3px 0;background:#2b2b33}
-.rawmeta{position:absolute;left:10px;bottom:10px;z-index:3;font-size:.72rem;font-family:ui-monospace,monospace;color:#e5e7eb;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
-.snd{position:absolute;right:10px;bottom:12px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
-.snd svg{width:18px;height:18px}
-/* Short: monitor atrás a la izquierda, celular adelante a la derecha */
-.short .raw-dev{left:0;top:20%;width:66%;transform-origin:100% 50%;transform:rotateY(calc(20deg + var(--ry))) rotateX(calc(4deg + var(--rx))) translateZ(-40px)}
-.short .raw-dev .pill{left:14px}
-.short .ed-dev{right:2%;top:0;width:35%;transform-origin:0 50%;transform:rotateY(calc(-17deg + var(--ry))) rotateX(calc(3deg + var(--rx))) translateZ(30px);z-index:3}
-.short .ed-dev .pill{left:50%;transform:translateX(-50%) translateZ(1px)}
-/* Video largo: dos monitores */
-.largo .scene{aspect-ratio:10/8.2}
-.largo .raw-dev{left:0;top:6%;width:56%;transform-origin:100% 50%;transform:rotateY(calc(22deg + var(--ry))) rotateX(calc(4deg + var(--rx))) translateZ(-60px)}
-.largo .raw-dev .pill{left:14px}
-.largo .ed-dev{right:0;top:36%;width:72%;transform-origin:0 50%;transform:rotateY(calc(-14deg + var(--ry))) rotateX(calc(3deg + var(--rx))) translateZ(20px);z-index:3}
-.largo .ed-dev .pill{left:18px}
-.proc-chip{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.82rem;white-space:nowrap;box-shadow:0 14px 28px -10px rgba(0,0,0,.6);transform:translate(-50%,-50%)}
-.proc-chip>svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.proc-chip i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}
-.proc-chip i svg{width:15px;height:15px}
-.short .proc-chip{left:61%;top:47%}
-.largo .proc-chip{left:47%;top:31%}
-.real figcaption{margin-top:34px;font-size:.92rem;color:var(--muted);max-width:620px;margin-left:auto}
+.scene{position:relative;aspect-ratio:var(--sw)/var(--sh);--k:.42}
+.scene::before{content:"";position:absolute;inset:8% 6% 4%;background:radial-gradient(ellipse 60% 55% at 50% 62%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 72%);filter:blur(10px);pointer-events:none}
+:root[data-theme="light"] .scene::before{opacity:.55}
+.stage3d{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k))}
+.stage3d>*{position:absolute}
+.stage3d .esc{left:0;top:0;width:100%;height:100%}
+.scr3d{left:0;top:0;transform-origin:0 0;background:#000;overflow:hidden;backface-visibility:hidden}
+.scr3d.cel{border-radius:24px}
+.scr3d video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.scr3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 30%,transparent 45%)}
+.stage3d .cl{pointer-events:none}
+@media (min-width:1101px){.hero-ab .scene{width:110%;margin-left:-4%}}
+.stage3d .pill{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:9px 22px;border-radius:999px;white-space:nowrap;transform:translateY(-100%)}
+.pill.b{background:rgba(22,22,28,.86);color:#d2d2da;border:2px solid rgba(255,255,255,.14)}
+.pill.a{background:var(--accent);color:#16110c;box-shadow:0 10px 26px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.stage3d .snd{width:84px;height:84px;border-radius:50%;border:0;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
+.snd svg{width:38px;height:38px}
+.snd:focus-visible{outline:4px solid var(--accent);outline-offset:6px}
+.real figcaption{margin-top:6px;font-size:.92rem;color:var(--muted);max-width:620px;margin-left:auto}
 .real figcaption b{color:var(--ink)}
 /* Entrada: los equipos se acomodan en perspectiva (único momento animado) */
-@keyframes devIn{from{opacity:0;transform:translateY(40px) rotateY(0) scale(.9);filter:blur(4px)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .hero-txt>*{animation:rise .8s var(--ease) both}
 .hero-txt>:nth-child(2){animation-delay:.06s}.hero-txt>:nth-child(3){animation-delay:.12s}.hero-txt>:nth-child(4){animation-delay:.16s}.hero-txt>:nth-child(5){animation-delay:.2s}
-.hero-ab .short .dev{animation:devIn 1.1s var(--ease) both}
-.hero-ab .short .raw-dev{animation-delay:.15s}.hero-ab .short .ed-dev{animation-delay:.3s}
-.hero-ab .proc-chip{animation:rise .7s var(--ease) .7s both}
+.hero-ab .scene{animation:rise 1s var(--ease) .15s both}
 /* Video del Editor en "Qué es" */
 .que-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:clamp(36px,5vw,56px)}
 .que-intro .sec-head{margin-bottom:0}
@@ -400,8 +377,8 @@ footer{padding:64px 0 36px;color:var(--muted);font-size:.9rem;border-top:1px sol
   .que-intro{grid-template-columns:1fr}
   .que-intro .stage{max-width:480px}
   .hero-ab{max-width:560px;width:100%;margin:0 auto}
-  .ab-tabs{margin:0 auto 44px}
-  .real figcaption{margin-top:28px}
+  .ab-tabs{margin:0 auto 16px}
+  .real figcaption{margin-top:4px}
   .cta-row .btn-xl{width:100%}
   .steps{grid-template-columns:1fr;border-top:0}
   .step{border-top:1px solid var(--line);padding:24px 0 28px}
@@ -445,10 +422,6 @@ footer{padding:64px 0 36px;color:var(--muted);font-size:.9rem;border-top:1px sol
   .need{padding:18px}
   .f-grid{grid-template-columns:1fr}
   .nav-cta{padding:10px 15px;font-size:.88rem}
-  .dev .pill{top:-28px;font-size:.62rem;padding:4px 9px}
-  .proc-chip{font-size:.72rem;padding:6px 6px 6px 10px;gap:6px}.proc-chip i{width:22px;height:22px}
-  .rawmeta{font-size:.6rem}
-  .snd{width:32px;height:32px}
 }
 @media (max-width:360px){.theme{display:none}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -728,19 +701,27 @@ footer .flinks{flex-wrap:wrap}
         <button type="button" role="tab" aria-selected="false" data-ej="largo">Video largo horizontal</button>
       </div>
       <figure class="real short" aria-label="Caso real: el mismo momento de un video, crudo y editado">
-        <div class="scene">
-          <div class="dev mon raw-dev"><span class="pill b">Crudo</span><div class="scr"><video src="media/wavedash-crudo.mp4" poster="media/wavedash-crudo.jpg" muted loop playsinline preload="none" data-lazy></video><span class="rawmeta">Grabación de OBS, sin tocar</span></div></div>
-          <span class="proc-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Editor Lukychill<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
-          <div class="dev phone ed-dev"><span class="pill a">Editado</span><div class="scr"><video id="edv" src="media/wavedash-editado.mp4" poster="media/wavedash-editado.jpg" muted loop playsinline preload="none" data-lazy></video><button class="snd" id="snd" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx" d="M22 9l-6 6M16 9l6 6"/></svg></button></div></div>
-        </div>
+        <div class="scene" style="--sw:1200;--sh:967"><div class="stage3d" style="width:1200px;height:967px">
+          <img class="esc" src="media/ab-short-escena.webp" width="1200" height="967" alt="" decoding="async">
+          <div class="scr3d" style="width:560.07px;height:331.94px;transform:matrix3d(1.18971093,0.067667741,0,0.000283136,0.047133099,1.08802115,0,2.791e-05,0,0,1,0,92.9216766,210.068583,0,1)"><video src="media/wavedash-crudo.mp4" poster="media/wavedash-crudo.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video crudo: grabación de obs, sin tocar"></video></div>
+          <div class="scr3d cel" style="width:222.01px;height:467.3px;transform:matrix3d(0.780043154,-0.118478695,0,-0.000212015,0.032434868,0.975380792,0,2.8e-08,0,0,1,0,802.052917,306.836718,0,1)"><video id="edv" src="media/wavedash-editado.mp4" poster="media/wavedash-editado.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video editado por el sistema"></video></div>
+          <img class="cl" src="media/ab-short-claude.webp" width="729" height="887" style="left:475px;top:20px" alt="Claude le tira tijeras, subtítulos, una lupa y pasos al video editado" decoding="async">
+          <span class="pill b" style="left:93px;top:196px">Crudo</span>
+          <span class="pill a" style="left:802px;top:293px">Editado</span>
+          <button class="snd" id="snd" type="button" aria-label="Activar sonido" style="left:977px;top:707px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx" d="M22 9l-6 6M16 9l6 6"/></svg></button>
+          </div></div>
         <figcaption><b>Caso real de mi canal.</b> Del mismo momento grabado, el sistema armó solo el encuadre vertical, los subtítulos y el panel con los 3 pasos.</figcaption>
       </figure>
       <figure class="real largo" aria-label="Caso real en video largo: la intro de un video de YouTube, cruda y editada" hidden>
-        <div class="scene">
-          <div class="dev mon raw-dev"><span class="pill b">Crudo</span><div class="scr"><video src="media/ia-minecraft-crudo.mp4" poster="media/ia-minecraft-crudo.jpg" muted loop playsinline preload="none" data-lazy></video><span class="rawmeta">Cámara de OBS, sin tocar</span></div></div>
-          <span class="proc-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Editor Lukychill<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
-          <div class="dev mon ed-dev"><span class="pill a">Editado</span><div class="scr"><video id="edv2" src="media/ia-minecraft-editado.mp4" poster="media/ia-minecraft-editado.jpg" muted loop playsinline preload="none" data-lazy></video><button class="snd" id="snd2" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx2" d="M22 9l-6 6M16 9l6 6"/></svg></button></div></div>
-        </div>
+        <div class="scene" style="--sw:1115;--sh:848"><div class="stage3d" style="width:1115px;height:848px">
+          <img class="esc" src="media/ab-largo-escena.webp" width="1115" height="848" alt="" loading="lazy" decoding="async">
+          <div class="scr3d" style="width:362.87px;height:212.58px;transform:matrix3d(1.15944255,0.0764859,0,0.000346525,0.053963846,1.0776695,0,4.2371e-05,0,0,1,0,83.8590851,246.265415,0,1)"><video src="media/ia-minecraft-crudo.mp4" poster="media/ia-minecraft-crudo.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video crudo: cámara de obs, sin tocar"></video></div>
+          <div class="scr3d" style="width:583.94px;height:335.91px;transform:matrix3d(0.740005816,-0.057808498,0,-0.000261906,-0.00809938,0.936949092,0,3.5767e-05,0,0,1,0,427.557549,232.651541,0,1)"><video id="edv2" src="media/ia-minecraft-editado.mp4" poster="media/ia-minecraft-editado.jpg" muted loop playsinline preload="none" data-lazy aria-label="Video editado por el sistema"></video></div>
+          <img class="cl" src="media/ab-largo-claude.webp" width="670" height="554" style="left:307px;top:20px" alt="Claude le tira tijeras, subtítulos, una lupa y pasos al video editado" loading="lazy" decoding="async">
+          <span class="pill b" style="left:84px;top:232px">Crudo</span>
+          <span class="pill a" style="left:1015px;top:221px;translate:-100% 0">Editado</span>
+          <button class="snd" id="snd2" type="button" aria-label="Activar sonido" style="left:936px;top:532px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndx2" d="M22 9l-6 6M16 9l6 6"/></svg></button>
+          </div></div>
         <figcaption><b>Caso real, video largo de YouTube.</b> La intro de mi video "3 IAs crean Minecraft": de la toma a cámara, el sistema armó los subtítulos, los logos, la pantalla dividida con el prompt y las tarjetas de cada juego.</figcaption>
       </figure>
     </div>
@@ -1507,15 +1488,11 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.targe
     if('IntersectionObserver' in window&&!rm){new IntersectionObserver(function(es){if(c.dataset.user)return;es[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}
     c.addEventListener('click',function(){c.dataset.user='1'});
   }
-  /* Antes y después: inclinación suave siguiendo el mouse (solo compu, sin movimiento reducido) */
-  var ab=document.querySelector('.hero-ab'),hero=document.querySelector('.hero');
-  if(ab&&hero&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var tx=0,ty=0,cx=0,cy=0,raf=0;
-    function step(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;ab.style.setProperty('--ry',cx.toFixed(2)+'deg');ab.style.setProperty('--rx',cy.toFixed(2)+'deg');if(Math.abs(tx-cx)>.01||Math.abs(ty-cy)>.01){raf=requestAnimationFrame(step)}else raf=0}
-    hero.addEventListener('pointermove',function(e){var r=ab.getBoundingClientRect();tx=((e.clientX-(r.left+r.width/2))/r.width)*-6;ty=((e.clientY-(r.top+r.height/2))/r.height)*4;if(!raf)raf=requestAnimationFrame(step)});
-    hero.addEventListener('pointerleave',function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(step)});
-  }
 })();
+</script>
+<script>
+(function(){var sc=document.querySelectorAll('.scene');function fit(e){var w=e.clientWidth,sw=+getComputedStyle(e).getPropertyValue('--sw');if(w&&sw)e.style.setProperty('--k',(w/sw).toFixed(4))}
+sc.forEach(fit);if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(x){fit(x.target)})});sc.forEach(function(e){ro.observe(e)})}else{addEventListener('resize',function(){sc.forEach(fit)})}})();
 </script>
 <script src="sitio.js?v=6" defer></script>
 </body>
