@@ -769,10 +769,9 @@ footer .flinks{flex-wrap:wrap}
 <section id="tienda">
   <div class="wrap td">
     <div class="td-media">
-      <video id="td-v" poster="media/editor-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Qué es el Editor automático de videos con IA">
-        <source src="media/editor.mp4" type="video/mp4">
-        <source src="media/editor.webm" type="video/webm">
-      </video>
+      <video id="td-v" poster="media/editor-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Qué es el Editor automático de videos con IA"></video>
+      <script>(function(){var v=document.getElementById('td-v'),g=window.matchMedia&&matchMedia('(min-width:901px)').matches;v.src='media/'+(g?'editor-1080.mp4':'editor.mp4')})();</script>
+      <noscript><video poster="media/editor-poster.jpg" controls muted playsinline style="width:100%;height:100%;position:absolute;inset:0" src="media/editor.mp4"></video></noscript>
       <button type="button" class="td-snd" id="td-snd" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg><span>Activar sonido</span></button>
     </div>
     <div class="td-info">
