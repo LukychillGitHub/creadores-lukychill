@@ -373,30 +373,30 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .paybtn.mp{background:#009ee3;color:#fff}
 .paybtn.pp{background:#ffc439;color:#14100c}
 .cv-go[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-#tienda{padding:28px 0 56px;background:var(--bg)}
-.td{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
-.td-media{position:sticky;top:90px;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#111}
+#tienda{padding:20px 0 56px;background:var(--bg)}
+.td{display:grid;grid-template-columns:minmax(0,460px) minmax(0,560px);justify-content:center;gap:64px;align-items:start}
+.td-media{position:sticky;top:84px;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#111}
 .td-media video{position:relative;width:100%;height:100%;object-fit:cover;display:block}
 .td-snd{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:0;border-radius:999px;background:#111d;color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;backdrop-filter:blur(6px)}
 .td-snd svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .td-snd .on{display:none}.td-snd[aria-pressed="true"] .on{display:inline}.td-snd[aria-pressed="true"] .off{display:none}
-.td-h{font-size:clamp(2rem,3.6vw,3rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 14px}
-.td-sub{color:var(--muted);font-size:1.05rem;line-height:1.55;margin:0}
-.td-precio{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.td-h{font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 10px}
+.td-sub{color:var(--muted);font-size:.98rem;line-height:1.5;margin:0}
+.td-precio{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 0 4px}
 .td-ars{font-size:clamp(2rem,3vw,2.5rem);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .td-usd{color:var(--muted);font-weight:600}
-.td-sep{display:flex;align-items:center;gap:14px;margin:22px 0 12px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.td-sep{display:flex;align-items:center;gap:14px;margin:16px 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .td-sep::before,.td-sep::after{content:"";flex:1;height:1px;background:var(--line)}
 .td-fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .td-fmt button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
 .td-fmt button small{color:var(--muted);font-size:.74rem}
 .td-fmt button[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--bg2)}
-.td-plans{display:flex;flex-direction:column;gap:12px}
-.tp{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.td-plans{display:flex;flex-direction:column;gap:10px}
+.tp{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
 .tp:hover{border-color:#b9b4aa}
 .tp[aria-checked="true"]{border-color:var(--accent);background:var(--glow);box-shadow:inset 0 0 0 1px var(--accent)}
-.tp-r{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #b9b4aa;background:#fff}
-.tp[aria-checked="true"] .tp-r{border:7px solid var(--ink)}
+.tp-r{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);background:var(--surface)}
+.tp[aria-checked="true"] .tp-r{border:7px solid var(--accent);background:#fff}
 .tp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .tp-t b{font-size:1.02rem;letter-spacing:.02em}
 .tp-t small{color:var(--muted);font-size:.86rem;line-height:1.35}
@@ -404,10 +404,13 @@ footer .datafiscal{flex-basis:100%;padding-bottom:40px}
 .tp-p b{font-size:1.15rem;font-weight:800;white-space:nowrap}
 .tp-p small{color:var(--muted);font-size:.8rem;white-space:nowrap}
 .tp-badge{position:absolute;top:-11px;right:16px;background:#111;color:#fff;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px}
-.td-inc{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px}
+.td-inc{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:7px}
+.td-reqbox{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--glow);border:1px solid var(--accent);font-size:.88rem;line-height:1.4;color:var(--ink)}
+.td-reqbox svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
+body.checkout #planes .co-layout,body.checkout #planes .shop-plans,body.checkout #planes .sec-head .co-mini,body.checkout #planes .sec-head .reqs{display:none!important}
 .td-inc li{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;color:var(--ink)}
 .td-inc svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--good);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.td-buy{width:100%;margin-top:20px;min-height:58px;border:0;border-radius:14px;background:#111;color:#fff;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;transition:transform .15s}
+.td-buy{width:100%;margin-top:12px;min-height:58px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;transition:transform .15s}
 .td-buy:hover{transform:translateY(-1px)}
 .td-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.82rem;color:var(--muted)}
 .td-trust span{display:inline-flex;align-items:center;gap:5px}
@@ -418,7 +421,7 @@ body.checkout #planes .co-steps,body.checkout #planes #summary,body.checkout #pl
 body.checkout #planes .co-layout{grid-template-columns:1fr}
 body.checkout .cart-fab{display:none!important}
 @media (max-width:900px){body.checkout .lk-fab{display:none!important}.td-buy{position:sticky;bottom:12px;z-index:5;box-shadow:0 10px 30px #0005}}
-@media (max-width:900px){.td{grid-template-columns:1fr;gap:22px}.td-media{position:relative;top:0;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}#tienda{padding:14px 0 40px}.td-h{font-size:1.85rem}.td-sub{font-size:.98rem}.td-precio{margin-top:16px}.tp{padding:16px 14px;gap:12px}.tp-t small{font-size:.8rem}.tp-p b{font-size:1.02rem}}
+@media (max-width:900px){.td{grid-template-columns:1fr;gap:22px}.td-media{position:relative;top:0;aspect-ratio:1/1;max-width:min(300px,78vw);width:100%;margin:0 auto}#tienda{padding:14px 0 40px}.td-h{font-size:1.85rem}.td-sub{font-size:.98rem}.td-precio{margin-top:16px}.tp{padding:16px 14px;gap:12px}.tp-t small{font-size:.8rem}.tp-p b{font-size:1.02rem}}
 body.fin section:not(#finalizar),body.fin .cart-fab,body.fin .lk-fab{display:none!important}
 #finalizar{padding:28px 16px 48px;background:var(--bg)}
 .fin-w{max-width:560px;margin:0 auto}
@@ -435,8 +438,8 @@ body.fin section:not(#finalizar),body.fin .cart-fab,body.fin .lk-fab{display:non
 .met{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
 .met:first-child{border-top:0}
 .met.on{background:var(--bg2);box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:11px}
-.met-r{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #b9b4aa;display:grid;place-items:center;background:#fff}
-.met.on .met-r{border:6px solid var(--ink)}
+.met-r{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;background:var(--surface)}
+.met.on .met-r{border:6px solid var(--accent);background:#fff}
 .met-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .met-t b{font-size:.95rem}
 .met-t small{color:var(--muted);font-size:.8rem}
@@ -776,7 +779,7 @@ footer .flinks{flex-wrap:wrap}
     </div>
     <div class="td-info">
       <h1 class="td-h">Editor automático de videos con IA</h1>
-      <p class="td-sub">Grabás y Claude edita por vos con tu estilo: cortes, subtítulos, zooms, música y gancho. Pagás <b>una sola vez</b> y el sistema queda tuyo.</p>
+      <p class="td-sub">Grabás y Claude edita por vos con tu estilo: cortes, subtítulos, zooms y música. Pagás <b>una sola vez</b> y queda tuyo.</p>
       <div class="td-precio"><span id="td-ars" class="td-ars"></span><span id="td-usd" class="td-usd"></span></div>
       <div class="td-sep"><span>Elegí tu formato</span></div>
       <div class="td-fmt" role="radiogroup" aria-label="Formato">
@@ -790,10 +793,11 @@ footer .flinks{flex-wrap:wrap}
         <button type="button" class="tp" data-sel="starter" role="radio" aria-checked="false"><span class="tp-r"></span><span class="tp-t"><b>STARTER</b><small>Te lo armamos a tu medida · KIT incluido</small></span><span class="tp-p"><b data-tp-ars="starter"></b><small data-tp-usd="starter"></small></span></button>
         <button type="button" class="tp" data-sel="pro" role="radio" aria-checked="false"><span class="tp-badge">Recomendado</span><span class="tp-r"></span><span class="tp-t"><b>PRO</b><small>Todo tu canal, ideas con tus números y seguimiento</small></span><span class="tp-p"><b data-tp-ars="pro"></b><small data-tp-usd="pro"></small></span></button>
       </div>
-      <ul class="td-inc" id="td-inc"></ul>
       <button type="button" class="td-buy" data-comprar>Comprar</button>
+      <div class="td-reqbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>Requiere una suscripción activa a Claude</b> (desde USD 20 por mes) y una compu con Windows o Mac.</span></div>
       <div class="td-trust"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro</span><span>Mercado Pago en cuotas</span><span>Tarjeta o PayPal</span></div>
-      <p class="td-req">Necesitás una compu con Windows o Mac y tu suscripción a Claude (desde USD 20 por mes). <a href="#planes">Ver qué incluye cada plan</a></p>
+      <ul class="td-inc" id="td-inc"></ul>
+      <p class="td-req"><a href="#comparar-planes">Compará los planes en detalle</a></p>
     </div>
   </div>
 </section>
@@ -801,8 +805,8 @@ footer .flinks{flex-wrap:wrap}
 <section id="planes" style="background:var(--bg2)">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>Qué incluye cada plan.</h2>
-      <p>Elegí tu plan y pagá en pesos o en dólares. El plan se paga <b>una sola vez</b> y el sistema queda tuyo. Si querés, sumá el soporte, que es lo único mensual.</p>
+      <h2>Compará los planes.</h2>
+      <p>Todo lo que trae cada plan y cada formato, lado a lado. Todos se pagan <b>una sola vez</b>; el soporte mensual es opcional.</p>
       <div class="co-mini"><span>Pago único</span><span>Pesos o dólares</span><span>Cuotas con Mercado Pago</span><span>Reembolso hasta la entrega</span></div>
       <p class="reqs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Para usarlo necesitás una compu con Windows o Mac y tu suscripción a Claude (desde USD 20 por mes). En Starter y Pro lo instalo yo; el KIT lo instala Claude solo.</span></p>
     </div>
@@ -931,7 +935,10 @@ footer .flinks{flex-wrap:wrap}
           <tr><th>Directo a video<small class="muted" style="display:block;font-weight:400">de 3 h de directo a 20 min con lo mejor</small></th><td class="no">—</td><td class="si">✓</td><td class="si">✓</td><td>8 h → 1 h</td></tr>
           <tr class="grp"><th colspan="5">Exclusiva del Combo</th></tr>
           <tr><th>Clips desde el video largo<small class="muted" style="display:block;font-weight:400">de 3 a 5 Shorts de cada video largo</small></th><td class="no">—</td><td class="no">—</td><td class="si">✓</td><td>4 h → 40 min</td></tr>
-          <tr><th>KIT</th><td>USD <span data-precio-fijo="kit-shorts">70</span></td><td>USD <span data-precio-fijo="kit-horizontal">150</span></td><td>USD <span data-precio-fijo="kit-combo">200</span></td><td></td></tr>
+          <tr class="grp"><th colspan="5">Precio, pago único</th></tr>
+          <tr><th>KIT</th><td data-pf="kit-shorts">USD 70</td><td data-pf="kit-horizontal">USD 150</td><td data-pf="kit-combo">USD 200</td><td></td></tr>
+          <tr><th>Starter</th><td data-pf="starter-shorts">USD 200</td><td data-pf="starter-horizontal">USD 350</td><td data-pf="starter-combo">USD 450</td><td></td></tr>
+          <tr><th>Pro</th><td data-pf="pro-shorts">USD 500</td><td data-pf="pro-horizontal">USD 700</td><td data-pf="pro-combo">USD 1000</td><td></td></tr>
         </tbody>
       </table></div>
       <p class="nota">"Con el editor" es tu tiempo: revisar el plan, aprobarlo y mirar el resultado. La compu edita sola mientras hacés otra cosa. Los tiempos a mano son los de una edición típica en un editor de video y varían según tu práctica.</p>
@@ -1071,7 +1078,9 @@ footer .flinks{flex-wrap:wrap}
   /* ===== Cotización del dólar (precio en pesos del día, mismo cálculo que el servidor) ===== */
   // Tipo de dólar para mostrar: 'tarjeta', 'oficial', 'blue' o 'bolsa' (MEP). Fuente: dolarapi.com
   var DOLAR_TIPO='tarjeta', DOLAR_NOMBRE={oficial:'oficial',blue:'blue',bolsa:'MEP',tarjeta:'tarjeta'}, rate=null, rateDate=null;
-  function fmtArs(n){var v=Math.ceil(n*rate/100)*100;return '$ '+v.toLocaleString('es-AR')}
+  function fmtArs(n){var v=Math.ceil(n*rate/100)*100;return 'AR$ '+v.toLocaleString('es-AR')}
+  var ES_AR=(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(/^America\/(Argentina\/|Buenos_Aires$)/.test(z))return true;if(z)return false}catch(e){}return /-AR$/i.test(navigator.language||'')})();
+  function grande(u){return ES_AR&&rate?fmtArs(u):'USD '+u}
   function pintarArs(el){var t=fmtArs(+el.dataset.ars)+(el.dataset.suffix||'');if(el.classList.contains('ars-in')){el.textContent=t}else{el.innerHTML='';el.appendChild(document.createTextNode(t));}el.hidden=false}
   function applyRate(){
     if(!rate)return;
@@ -1102,10 +1111,10 @@ footer .flinks{flex-wrap:wrap}
     var p=PLANS[cart.plan], h='<div class="cv-h"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Tu pedido</div>';
     h+='<div class="cv-item"><div><b>'+nombre(cart.plan)+'</b><small>'+p.desc+'</small></div><div class="cv-right"><strong>'+usd(precio(cart.plan))+'</strong><small>pago único</small><button class="rm" type="button" data-rm="plan">Quitar</button></div></div>';
     if(cart.sup) h+='<div class="cv-item"><div><b>'+SUP.name+'</b><small>Se cobra todos los meses · cancelás cuando quieras</small></div><div class="cv-right"><strong>'+usd(SUP.price)+'/mes</strong><button class="rm" type="button" data-rm="sup">Quitar</button></div></div>';
-    var esKitM=cart.plan==='kit',totU=final(cart.plan)+(cart.sup?SUP.price:0),tot=usd(totU),met=METODOS[cart.metodo]?cart.metodo:'ars';
+    var esKitM=cart.plan==='kit',totU=final(cart.plan)+(cart.sup?SUP.price:0),tot=usd(totU),met=METODOS[cart.metodo]?cart.metodo:(ES_AR?'ars':'card');
     h+='<div class="cv-mail"><label for="cv-mail-in">Contacto</label><input id="cv-mail-in" data-mail type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Tu mail" value="'+escH(cart.email||'')+'"><small>'+(esKitM?'Usá tu <b>Gmail</b> (o un mail con cuenta de Google): ahí te llega el link de descarga y la factura.':'Ahí te llegan la confirmación y la factura.')+'</small><p class="cup-msg" role="alert">'+escH(mailMsg)+'</p></div>';
     h+='<div class="co-pago"><div class="co-pago-h">Pago</div><small class="co-pago-s">Todas las transacciones son seguras y encriptadas.</small><div class="mets" role="radiogroup" aria-label="Forma de pago">';
-    ['ars','card','usd'].forEach(function(k){var M=METODOS[k],on=k===met;
+    (ES_AR?['ars','card','usd']:['card','usd','ars']).forEach(function(k){var M=METODOS[k],on=k===met;
       h+='<button type="button" class="met'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-metodo="'+k+'"><span class="met-r"></span><span class="met-t"><b>'+M.t+'</b><small>'+(k==='ars'?(rate?fmtArs(totU)+' · ':'')+M.s:tot+' · '+M.s)+'</small></span><span class="met-l">'+M.l+'</span></button>';
     });
     h+='</div></div>';
@@ -1130,8 +1139,9 @@ footer .flinks{flex-wrap:wrap}
   function pintarTienda(){
     if(!$('#tienda'))return;var sel=SEL||cart.plan||'kit';
     $$('[data-sel]').forEach(function(b){b.setAttribute('aria-checked',b.dataset.sel===sel)});
-    ['kit','starter','pro'].forEach(function(k){var u=PRECIOS[k][cart.fmt],a=$('[data-tp-ars="'+k+'"]'),d=$('[data-tp-usd="'+k+'"]');if(a)a.textContent=rate?fmtArs(u):'USD '+u;if(d)d.textContent=rate?'o USD '+u:'pago único'});
-    var u=PRECIOS[sel][cart.fmt];$('#td-ars').textContent=rate?fmtArs(u):'USD '+u;$('#td-usd').textContent=rate?'o USD '+u+' · pago único':'pago único';
+    ['kit','starter','pro'].forEach(function(k){var u=PRECIOS[k][cart.fmt],a=$('[data-tp-ars="'+k+'"]'),d=$('[data-tp-usd="'+k+'"]');if(a)a.textContent=grande(u);if(d)d.textContent=ES_AR&&rate?'o USD '+u:'pago único'});
+    var u=PRECIOS[sel][cart.fmt];$('#td-ars').textContent=grande(u);$('#td-usd').textContent=(ES_AR&&rate?'o USD '+u+' · ':'')+'pago único';
+    $$('[data-pf]').forEach(function(td){var q=td.dataset.pf.split('-');td.textContent=grande(PRECIOS[q[0]][q[1]])});
     $('#td-inc').innerHTML=INC[sel].map(function(t){return '<li>'+ICKI+'<span>'+t+'</span></li>'}).join('');
     $('.td-buy').textContent='Comprar '+(sel==='kit'?'KIT':sel==='starter'?'Starter':'Pro')+' · '+FMTS[cart.fmt];
   }
@@ -1311,6 +1321,7 @@ footer .flinks{flex-wrap:wrap}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}});
   if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}}catch(e){}}
   render();
+  try{var qsel=new URLSearchParams(location.search).get('sel');if(CO&&qsel&&PLANS[qsel]){SEL=qsel;pintarTienda()}}catch(e){}
   try{if(CO&&cart.plan&&new URLSearchParams(location.search).get('plan')&&!new URLSearchParams(location.search).get('pago'))entrarFin(true)}catch(e){}
   /* Vuelta desde Mercado Pago o PayPal (?pago=ok|pendiente|error|soporte|cancelado) */
   try{var pg=new URLSearchParams(location.search).get('pago'),PG={
