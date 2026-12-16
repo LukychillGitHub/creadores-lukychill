@@ -1311,6 +1311,7 @@ footer .flinks{flex-wrap:wrap}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}});
   if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}}catch(e){}}
   render();
+  try{var qsel=new URLSearchParams(location.search).get('sel');if(CO&&qsel&&PLANS[qsel]){SEL=qsel;pintarTienda()}}catch(e){}
   try{if(CO&&cart.plan&&new URLSearchParams(location.search).get('plan')&&!new URLSearchParams(location.search).get('pago'))entrarFin(true)}catch(e){}
   /* Vuelta desde Mercado Pago o PayPal (?pago=ok|pendiente|error|soporte|cancelado) */
   try{var pg=new URLSearchParams(location.search).get('pago'),PG={
