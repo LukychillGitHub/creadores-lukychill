@@ -1,3 +1,39 @@
+# Lukychill · creadores.lukychill.com
+# Todo el sitio público se puede rastrear. Buscadores y asistentes de IA permitidos explícitamente.
+
+# OpenAI: búsqueda de ChatGPT, visitas pedidas por usuarios y entrenamiento
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+# Anthropic (Claude)
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Google (buscador y Gemini)
+User-agent: Googlebot
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Bing (también alimenta a Copilot)
+User-agent: Bingbot
+Allow: /
+
+# Apple, DuckDuckGo y Meta
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckDuckBot
+User-agent: meta-externalagent
+Allow: /
+
 User-agent: *
 Allow: /
 
