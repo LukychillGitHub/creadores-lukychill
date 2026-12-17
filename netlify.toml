@@ -38,6 +38,22 @@
   status = 404
   force = true
 
+# URLs limpias para las páginas de contenido.
+[[redirects]]
+  from = "/gaming"
+  to = "/gaming.html"
+  status = 200
+[[redirects]]
+  from = "/youtube"
+  to = "/youtube.html"
+  status = 200
+
+# llms.txt en texto plano UTF-8.
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
 # Headers de seguridad para todas las páginas.
 [[headers]]
   for = "/*"
