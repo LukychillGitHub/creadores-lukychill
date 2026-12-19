@@ -660,9 +660,79 @@ footer .flinks{flex-wrap:wrap}
   .cmp .grp th{position:sticky;left:0;background:var(--surface2);box-shadow:none}
   .cmp-hint{display:block}
 }
+/* ---- Estudio Lukychill ---- */
+#estudio{background:radial-gradient(120% 70% at 85% 0%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 60%),var(--bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+.est-tour{display:grid;grid-template-columns:minmax(240px,.36fr) 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.est-tabs{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:est}
+.est-tab{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px 1fr;gap:2px 14px;width:100%;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.est-tab:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.est-tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.est-tab[aria-selected="true"]{border-color:var(--accent);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 70%)}
+.est-tab .n{grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.95rem;background:var(--surface2);color:var(--muted)}
+.est-tab[aria-selected="true"] .n{background:var(--accent);color:var(--accent-ink)}
+.est-tab b{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:1.08rem;font-weight:700;line-height:1.3;align-self:center}
+.est-tab span.d{color:var(--muted);font-size:.9rem;line-height:1.5}
+.est-shot{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0e0e11;box-shadow:var(--shadow)}
+.est-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#17171c;border-bottom:1px solid #26262e}
+.est-bar i{width:11px;height:11px;border-radius:50%;background:#34343d}
+.est-bar span{margin-left:10px;font-size:.78rem;color:#8f8e98;font-family:ui-monospace,Menlo,monospace}
+.est-pics{position:relative;aspect-ratio:16/10;display:block;cursor:zoom-in}
+.est-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s var(--ease)}
+.est-pics img.on{opacity:1}
+.est-cap{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.est-cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 4px var(--glow)}
+.est-fmts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,5vw,64px)}
+.est-fmt{border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;background:var(--surface);display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.est-fmt .ar{grid-row:1/3;display:grid;place-items:center;width:52px;height:52px}
+.est-fmt .ar i{display:block;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.est-fmt h3{font-size:1.08rem}
+.est-fmt p{color:var(--muted);font-size:.9rem}
+.est-fmt .tag{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);padding:1px 7px;border-radius:999px;vertical-align:2px}
+.est-need{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.est-card{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,2.6vw,30px);background:var(--surface)}
+.est-card h3{display:flex;align-items:center;gap:10px;font-size:1.2rem;margin-bottom:8px}
+.est-card h3 svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.est-card>p{color:var(--muted);font-size:.93rem}
+.est-card small{display:block;color:var(--muted);font-size:.8rem;margin-top:12px}
+.est-planes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.est-planes div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface2)}
+.est-planes b{display:block;font-size:.95rem}
+.est-planes span{font-size:.85rem;color:var(--muted)}
+.est-planes .big{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:1.5rem;font-weight:800;color:var(--ink);line-height:1.1;display:block;margin:4px 0 2px}
+.est-pc{width:100%;border-collapse:collapse;margin-top:16px;font-size:.92rem}
+.est-pc th,.est-pc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.est-pc thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.est-pc tbody th{font-weight:600;color:var(--ink)}
+.est-pc td:last-child{color:var(--ink)}
+.est-pc tr:last-child th,.est-pc tr:last-child td{border-bottom:0}
+.est-todos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:16px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:20px;padding:20px 26px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface) 60%)}
+.est-todos p{max-width:760px;font-size:.98rem}
+.est-todos .btn{flex:none}
+@media (max-width:1000px){.est-tour{grid-template-columns:1fr}.est-tabs{grid-template-columns:1fr 1fr}.est-tab{grid-template-columns:30px 1fr}.est-tab .n{width:30px;height:30px}.est-tour .est-shot-w{order:-1}.est-fmts{grid-template-columns:1fr}.est-need{grid-template-columns:1fr}}
+@media (max-width:560px){.est-pc{font-size:.86rem}.est-pc th,.est-pc td{padding:9px 6px}.est-pc td{white-space:nowrap}.est-tabs{grid-template-columns:1fr 1fr;gap:8px}.est-tab{display:flex;flex-direction:column;gap:6px;padding:12px}.est-tab span.d{display:none}.est-tab b{font-size:.95rem}.est-planes{grid-template-columns:1fr}}
+/* ---- Cuál te conviene ---- */
+.elegir{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.elegir-h{grid-column:1/-1;margin-bottom:4px}
+.elegir-h h3{font-size:1.45rem;margin:0 0 6px}
+.elegir-h p{color:var(--muted);max-width:760px}
+.el{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,2.4vw,28px);background:var(--surface)}
+.el.top{border-color:var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 65%)}
+.el .who{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.el h4{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:1.3rem;letter-spacing:-.02em;margin:0 0 10px;line-height:1.2}
+.el>p{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+.el .suma{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.el .suma b{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.el .suma ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px}
+.el .suma li{display:flex;gap:9px;font-size:.92rem;line-height:1.45}
+.el .suma li::before{content:"+";flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;line-height:1;color:var(--accent-ink);background:var(--accent);margin-top:2px}
+.el .suma.base li::before{content:"✓";background:var(--good)}
+.el .btn{width:100%;justify-content:center}
+@media (max-width:900px){.elegir{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://creadores.lukychill.com/#org","name":"Lukychill","alternateName":["LukyChill","Editor Lukychill"],"url":"https://creadores.lukychill.com/","logo":"https://creadores.lukychill.com/apple-touch-icon.png","image":"https://creadores.lukychill.com/og-image.jpg","email":"lukychillcontacto@gmail.com","description":"Sistemas de edición automática de videos con IA para creadores de contenido, hechos a medida en Argentina.","areaServed":"Worldwide","founder":{"@id":"https://creadores.lukychill.com/#lukychill"},"sameAs":["https://www.tiktok.com/@lukychill","https://www.youtube.com/lukychill","https://www.instagram.com/lukychill/","https://www.twitch.tv/lukychill","https://kick.com/lukychill"]},{"@type":"Person","@id":"https://creadores.lukychill.com/#lukychill","name":"Lukychill","alternateName":"LukyChill","jobTitle":"Creador de contenido de Rocket League","image":"https://creadores.lukychill.com/media/lukychill.jpg","url":"https://creadores.lukychill.com/","sameAs":["https://www.tiktok.com/@lukychill","https://www.youtube.com/lukychill","https://www.instagram.com/lukychill/","https://www.twitch.tv/lukychill","https://kick.com/lukychill","https://store.lukychill.com/"]},{"@type":"WebSite","@id":"https://creadores.lukychill.com/#web","url":"https://creadores.lukychill.com/","name":"Lukychill · Editor de videos con IA para creadores","inLanguage":"es-AR","publisher":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"SoftwareApplication","@id":"https://creadores.lukychill.com/#editor","name":"Editor Lukychill","applicationCategory":"MultimediaApplication","applicationSubCategory":"Editor de videos con IA","operatingSystem":"Windows, macOS","inLanguage":"es","url":"https://creadores.lukychill.com/","image":"https://creadores.lukychill.com/og-image.jpg","description":"Editor de videos con IA que se instala en tu compu y edita automáticamente Shorts, Reels, TikTok y videos de YouTube con tu estilo: corta silencios y tomas repetidas, pone subtítulos, zooms, música y tu marca. Funciona con Claude, la IA de Anthropic: necesitás tu propia suscripción (desde USD 20 por mes, no incluida). Pago único; soporte mensual opcional de USD 80.","featureList":["Recetas de edición por tipo de video: 4 verticales y 4 horizontales para YouTube","56 efectos y 16 estilos de subtítulos","Corte automático de silencios y tomas repetidas","Zooms en palabras clave, música con ducking y efectos de sonido","Tu marca: fuentes, colores y logo","Formatos 9:16, 1:1 y 16:9 siguiendo la cara","Combo: saca de 3 a 5 Shorts de cada video largo","Plan Pro: análisis de estadísticas y banco de ideas"],"publisher":{"@id":"https://creadores.lukychill.com/#org"},"offers":[{"@type":"Offer","name":"KIT Shorts","price":"70","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=kit&fmt=shorts","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"KIT Horizontal","price":"150","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=kit&fmt=horizontal","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"KIT Combo","price":"200","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=kit&fmt=combo","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Starter Shorts","price":"200","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=starter&fmt=shorts","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Starter Horizontal","price":"350","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=starter&fmt=horizontal","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Starter Combo","price":"450","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=starter&fmt=combo","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Pro Shorts","price":"500","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=pro&fmt=shorts","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Pro Horizontal","price":"700","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=pro&fmt=horizontal","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Pro Combo","price":"1000","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=pro&fmt=combo","seller":{"@id":"https://creadores.lukychill.com/#org"}}]},{"@type":"FAQPage","@id":"https://creadores.lukychill.com/#faq","mainEntity":[{"@type":"Question","name":"¿Tengo que saber editar?","acceptedAnswer":{"@type":"Answer","text":"No. El sistema edita por vos. Vos revisás el resultado y, si querés un cambio, lo pedís con tus palabras."}},{"@type":"Question","name":"¿Los planes son mensuales?","acceptedAnswer":{"@type":"Answer","text":"No. KIT, Starter y Pro se pagan una sola vez y el sistema queda tuyo para siempre. Lo único mensual es el soporte (USD 80 por mes), que es opcional y lo cancelás cuando quieras."}},{"@type":"Question","name":"¿Qué es Claude y por qué lo necesito?","acceptedAnswer":{"@type":"Answer","text":"Claude es la inteligencia artificial de Anthropic que hace funcionar el editor en tu compu. Necesitás tu propia suscripción activa (desde USD 20 por mes), que le pagás directo a Anthropic y no está incluida en el precio del plan. El armado y la instalación sí están incluidos."}},{"@type":"Question","name":"¿Sirve para mi tipo de contenido?","acceptedAnswer":{"@type":"Answer","text":"Funciona muy bien con videos hablados, tutoriales, reseñas, gaming, negocios y tiendas. Mirá cómo edita videos gaming y videos largos de YouTube. En el diagnóstico gratis vemos si encaja con lo tuyo antes de que pagues nada."}},{"@type":"Question","name":"¿Cuánto tarda en estar listo?","acceptedAnswer":{"@type":"Answer","text":"El KIT se descarga en el momento. En Starter y Pro, la entrega nunca es antes del día 10 desde la compra, porque esos primeros días son de análisis y armado (te voy mostrando avances). El Starter se entrega entre el día 10 y el 14. El Pro, entre el día 14 y el 21, porque incluye varios formatos y las revisiones juntos."}},{"@type":"Question","name":"¿Qué pasa si después quiero cambiar algo?","acceptedAnswer":{"@type":"Answer","text":"Con el soporte mensual lo ajustamos cuando quieras. Sin mantenimiento, cada cambio se cotiza aparte."}},{"@type":"Question","name":"¿Cómo se cobra el soporte mensual?","acceptedAnswer":{"@type":"Answer","text":"Es opcional y lo sumás a tu plan desde el carrito. El primer mes se paga junto con el armado y después se cobra automáticamente cada mes. Lo cancelás cuando quieras, también desde el botón de baja, y tu sistema sigue funcionando igual."}},{"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"En pesos con Mercado Pago (tarjeta, débito o dinero en cuenta, al dólar tarjeta del día), con las cuotas que te ofrezca Mercado Pago según tu tarjeta, o en dólares en un solo pago: con cualquier tarjeta de débito o crédito, sin crear cuenta, o con tu cuenta de PayPal. Tus datos de tarjeta los maneja la plataforma de pago, nunca pasan por mí. Recibís factura electrónica."}},{"@type":"Question","name":"¿KIT, Starter o Pro?","acceptedAnswer":{"@type":"Answer","text":"KIT si te animás a configurarlo solo con la guía y no necesitás ayuda personal. Starter si subís un solo tipo de video y querés dejar de editarlo a mano. Pro si tenés varios formatos o querés que el sistema también te diga qué grabar según tus números. Starter y Pro incluyen todo el KIT, pero configurado a tu medida con tu estilo. Si dudás, el diagnóstico gratis te lo dice."}},{"@type":"Question","name":"¿Shorts, Horizontal o Combo?","acceptedAnswer":{"@type":"Answer","text":"Los tres traen lo mismo de base: los 56 efectos, los 16 estilos de subtítulos, tu marca y OBS listo para grabar. Lo que cambia son las recetas, que deciden cómo se edita cada tipo de video. Shorts trae 4 recetas verticales 9:16 para Reels, TikTok y Shorts: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay. Horizontal trae 4 recetas 16:9 para YouTube: video hablado, tutorial de pantalla (con zoom donde hacés clic), partida comentada (sin menús ni cargas) y directo a video (de horas de directo a 15 a 30 minutos con lo mejor), todas con capítulos, .srt y miniatura. Combo trae las 8 y una exclusiva: saca de 3 a 5 Shorts de cada video largo. Si después querés sumar el otro formato, pasás a Combo pagando solo la diferencia."}},{"@type":"Question","name":"¿El sistema es mío?","acceptedAnswer":{"@type":"Answer","text":"Sí. Queda instalado en tu compu y lo usás todas las veces que quieras, sin pagar por video."}},{"@type":"Question","name":"¿Tengo que darte mis contraseñas o claves?","acceptedAnswer":{"@type":"Answer","text":"No. No necesitás darme contraseñas, claves ni acceso a tus cuentas. El editor trabaja con los videos que dejás en tu compu, y en el Pro el análisis lee lo público de tu canal con el link; lo de adentro (retención, CTR) sale de un archivo que descargás vos de tu panel cuando quieras. Todo queda en tu compu."}},{"@type":"Question","name":"¿Y si no me convence?","acceptedAnswer":{"@type":"Answer","text":"En Starter y Pro el KIT te llega apenas pagás. Podés arrepentirte en cualquier momento hasta que te entregue el sistema y te devuelvo el 100%, o todo menos el valor del KIT si ya lo descargaste. La entrega nunca es antes del día 10 desde la compra, así que siempre tenés al menos esos 10 días. Una vez entregado, ya no hay reembolso, porque es un software hecho a medida para vos. El KIT es una descarga inmediata: una vez que la abrís no hay reembolso. Está todo en reembolsos y, para pedirlo, en el botón de arrepentimiento."}},{"@type":"Question","name":"¿Cómo es el diagnóstico gratis?","acceptedAnswer":{"@type":"Answer","text":"Contestás unas preguntas cortas sobre tu canal (toma dos minutos) y te mando qué podés automatizar, cuántas horas te ahorrás y qué plan te conviene. Sin compromiso."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://creadores.lukychill.com/#org","name":"Lukychill","alternateName":["LukyChill","Editor Lukychill"],"url":"https://creadores.lukychill.com/","logo":"https://creadores.lukychill.com/apple-touch-icon.png","image":"https://creadores.lukychill.com/og-image.jpg","email":"lukychillcontacto@gmail.com","description":"Sistemas de edición automática de videos con IA para creadores de contenido, hechos a medida en Argentina.","areaServed":"Worldwide","founder":{"@id":"https://creadores.lukychill.com/#lukychill"},"sameAs":["https://www.tiktok.com/@lukychill","https://www.youtube.com/lukychill","https://www.instagram.com/lukychill/","https://www.twitch.tv/lukychill","https://kick.com/lukychill"]},{"@type":"Person","@id":"https://creadores.lukychill.com/#lukychill","name":"Lukychill","alternateName":"LukyChill","jobTitle":"Creador de contenido de Rocket League","image":"https://creadores.lukychill.com/media/lukychill.jpg","url":"https://creadores.lukychill.com/","sameAs":["https://www.tiktok.com/@lukychill","https://www.youtube.com/lukychill","https://www.instagram.com/lukychill/","https://www.twitch.tv/lukychill","https://kick.com/lukychill","https://store.lukychill.com/"]},{"@type":"WebSite","@id":"https://creadores.lukychill.com/#web","url":"https://creadores.lukychill.com/","name":"Lukychill · Editor de videos con IA para creadores","inLanguage":"es-AR","publisher":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"SoftwareApplication","@id":"https://creadores.lukychill.com/#editor","name":"Editor Lukychill","applicationCategory":"MultimediaApplication","applicationSubCategory":"Editor de videos con IA","operatingSystem":"Windows, macOS","inLanguage":"es","url":"https://creadores.lukychill.com/","image":"https://creadores.lukychill.com/og-image.jpg","description":"Editor de videos con IA que se instala en tu compu y edita automáticamente Shorts, Reels, TikTok y videos de YouTube con tu estilo: corta silencios y tomas repetidas, pone subtítulos, zooms, música y tu marca. Funciona con Claude, la IA de Anthropic: necesitás tu propio plan Pro o Max (desde USD 20 por mes, no incluido). Requisitos mínimos: 4 núcleos, 8 GB de RAM y 15 GB libres, sin placa de video. Pago único; soporte mensual opcional de USD 80.","featureList":["Estudio Lukychill: app para elegir pantalla, subtítulos, letra y gancho y aprobar el plan con fotos antes de editar","Recetas de edición por tipo de video: 4 verticales y 4 horizontales para YouTube","56 efectos y 16 estilos de subtítulos","Corte automático de silencios y tomas repetidas","Zooms en palabras clave, música con ducking y efectos de sonido","Tu marca: fuentes, colores y logo","Formatos 9:16, 1:1 y 16:9 siguiendo la cara","Combo: saca de 3 a 5 Shorts de cada video largo","Plan Pro: análisis de estadísticas y banco de ideas"],"publisher":{"@id":"https://creadores.lukychill.com/#org"},"offers":[{"@type":"Offer","name":"KIT Shorts","price":"70","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=kit&fmt=shorts","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"KIT Horizontal","price":"150","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=kit&fmt=horizontal","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"KIT Combo","price":"200","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=kit&fmt=combo","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Starter Shorts","price":"200","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=starter&fmt=shorts","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Starter Horizontal","price":"350","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=starter&fmt=horizontal","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Starter Combo","price":"450","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=starter&fmt=combo","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Pro Shorts","price":"500","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=pro&fmt=shorts","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Pro Horizontal","price":"700","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=pro&fmt=horizontal","seller":{"@id":"https://creadores.lukychill.com/#org"}},{"@type":"Offer","name":"Pro Combo","price":"1000","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://creadores.lukychill.com/comprar.html?plan=pro&fmt=combo","seller":{"@id":"https://creadores.lukychill.com/#org"}}]},{"@type":"FAQPage","@id":"https://creadores.lukychill.com/#faq","mainEntity":[{"@type":"Question","name":"¿Tengo que saber editar?","acceptedAnswer":{"@type":"Answer","text":"No. El sistema edita por vos. Vos revisás el resultado y, si querés un cambio, lo pedís con tus palabras."}},{"@type":"Question","name":"¿Los planes son mensuales?","acceptedAnswer":{"@type":"Answer","text":"No. KIT, Starter y Pro se pagan una sola vez y el sistema queda tuyo para siempre. Lo único mensual es el soporte (USD 80 por mes), que es opcional y lo cancelás cuando quieras."}},{"@type":"Question","name":"¿Qué es Claude y por qué lo necesito?","acceptedAnswer":{"@type":"Answer","text":"Claude es la inteligencia artificial de Anthropic que hace funcionar el editor en tu compu. Necesitás tu propio plan Pro o Max (desde USD 20 por mes), que le pagás directo a Anthropic y no está incluido en el precio del plan; el plan gratis no alcanza. Con Pro rinden unos 5 a 7 videos de 3 minutos cada 5 horas (estimado) y Max rinde de 5 a 20 veces más. El armado y la instalación sí están incluidos."}},{"@type":"Question","name":"¿Qué compu necesito?","acceptedAnswer":{"@type":"Answer","text":"Windows o Mac. Mínimo: procesador de 4 núcleos, 8 GB de RAM y 15 GB libres en el disco. Recomendado: 8 núcleos y 16 GB de RAM. No hace falta placa de video: el editor mira tu compu y elige cómo renderizar, así que en una más chica tarda más, con la misma calidad."}},{"@type":"Question","name":"¿Sirve para mi tipo de contenido?","acceptedAnswer":{"@type":"Answer","text":"Funciona muy bien con videos hablados, tutoriales, reseñas, gaming, negocios y tiendas. Mirá cómo edita videos gaming y videos largos de YouTube. En el diagnóstico gratis vemos si encaja con lo tuyo antes de que pagues nada."}},{"@type":"Question","name":"¿Cuánto tarda en estar listo?","acceptedAnswer":{"@type":"Answer","text":"El KIT se descarga en el momento. En Starter y Pro, la entrega nunca es antes del día 10 desde la compra, porque esos primeros días son de análisis y armado (te voy mostrando avances). El Starter se entrega entre el día 10 y el 14. El Pro, entre el día 14 y el 21, porque incluye varios formatos y las revisiones juntos."}},{"@type":"Question","name":"¿Qué pasa si después quiero cambiar algo?","acceptedAnswer":{"@type":"Answer","text":"Con el soporte mensual lo ajustamos cuando quieras. Sin mantenimiento, cada cambio se cotiza aparte."}},{"@type":"Question","name":"¿Cómo se cobra el soporte mensual?","acceptedAnswer":{"@type":"Answer","text":"Es opcional y lo sumás a tu plan desde el carrito. El primer mes se paga junto con el armado y después se cobra automáticamente cada mes. Lo cancelás cuando quieras, también desde el botón de baja, y tu sistema sigue funcionando igual."}},{"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"En pesos con Mercado Pago (tarjeta, débito o dinero en cuenta, al dólar tarjeta del día), con las cuotas que te ofrezca Mercado Pago según tu tarjeta, o en dólares en un solo pago: con cualquier tarjeta de débito o crédito, sin crear cuenta, o con tu cuenta de PayPal. Tus datos de tarjeta los maneja la plataforma de pago, nunca pasan por mí. Recibís factura electrónica."}},{"@type":"Question","name":"¿KIT, Starter o Pro?","acceptedAnswer":{"@type":"Answer","text":"KIT si te animás a configurarlo solo con la guía y no necesitás ayuda personal. Starter si subís un solo tipo de video y querés dejar de editarlo a mano. Pro si tenés varios formatos o querés que el sistema también te diga qué grabar según tus números. Starter y Pro incluyen todo el KIT, pero configurado a tu medida con tu estilo. Si dudás, el diagnóstico gratis te lo dice."}},{"@type":"Question","name":"¿Shorts, Horizontal o Combo?","acceptedAnswer":{"@type":"Answer","text":"Los tres traen lo mismo de base: los 56 efectos, los 16 estilos de subtítulos, tu marca y OBS listo para grabar. Lo que cambia son las recetas, que deciden cómo se edita cada tipo de video. Shorts trae 4 recetas verticales 9:16 para Reels, TikTok y Shorts: hablando a cámara, tutorial en pasos, tutorial gaming y gameplay. Horizontal trae 4 recetas 16:9 para YouTube: video hablado, tutorial de pantalla (con zoom donde hacés clic), partida comentada (sin menús ni cargas) y directo a video (de horas de directo a 15 a 30 minutos con lo mejor), todas con capítulos, .srt y miniatura. Combo trae las 8 y una exclusiva: saca de 3 a 5 Shorts de cada video largo. Si después querés sumar el otro formato, pasás a Combo pagando solo la diferencia."}},{"@type":"Question","name":"¿El sistema es mío?","acceptedAnswer":{"@type":"Answer","text":"Sí. Queda instalado en tu compu y lo usás todas las veces que quieras, sin pagar por video."}},{"@type":"Question","name":"¿Tengo que darte mis contraseñas o claves?","acceptedAnswer":{"@type":"Answer","text":"No. No necesitás darme contraseñas, claves ni acceso a tus cuentas. El editor trabaja con los videos que dejás en tu compu, y en el Pro el análisis lee lo público de tu canal con el link; lo de adentro (retención, CTR) sale de un archivo que descargás vos de tu panel cuando quieras. Todo queda en tu compu."}},{"@type":"Question","name":"¿Y si no me convence?","acceptedAnswer":{"@type":"Answer","text":"En Starter y Pro el KIT te llega apenas pagás. Podés arrepentirte en cualquier momento hasta que te entregue el sistema y te devuelvo el 100%, o todo menos el valor del KIT si ya lo descargaste. La entrega nunca es antes del día 10 desde la compra, así que siempre tenés al menos esos 10 días. Una vez entregado, ya no hay reembolso, porque es un software hecho a medida para vos. El KIT es una descarga inmediata: una vez que la abrís no hay reembolso. Está todo en reembolsos y, para pedirlo, en el botón de arrepentimiento."}},{"@type":"Question","name":"¿Cómo es el diagnóstico gratis?","acceptedAnswer":{"@type":"Answer","text":"Contestás unas preguntas cortas sobre tu canal (toma dos minutos) y te mando qué podés automatizar, cuántas horas te ahorrás y qué plan te conviene. Sin compromiso."}}]}]}
 </script>
 </head>
 <body>
@@ -675,6 +745,7 @@ footer .flinks{flex-wrap:wrap}
       <a href="#que-es">Qué es</a>
       <a href="#ideas">Ideas</a>
       <a href="#como">Cómo funciona</a>
+      <a href="#estudio">Estudio</a>
       <a href="#planes">Planes</a>
       <a href="#faq">Preguntas</a>
     </div>
@@ -779,7 +850,7 @@ footer .flinks{flex-wrap:wrap}
     <div class="que-intro">
     <div class="sec-head reveal">
       <h2>Qué es y qué hacemos.</h2>
-      <p>El Editor Lukychill es un sistema de edición automática que corre en tu compu con Claude, la inteligencia artificial de Anthropic. Dejás tu video grabado en una carpeta y el editor lo edita siguiendo una <b style="color:var(--ink)">receta</b>: las reglas de edición de ese tipo de video, con tu estilo.</p>
+      <p>El Editor Lukychill es un sistema de edición automática que corre en tu compu con Claude, la inteligencia artificial de Anthropic. Abrís tu video en el <a href="#estudio" style="color:var(--ink);font-weight:700">Estudio Lukychill</a>, elegís cómo lo querés y el editor lo edita siguiendo una <b style="color:var(--ink)">receta</b>: las reglas de edición de ese tipo de video, con tu estilo.</p>
     </div>
     <figure class="stage reveal">
       <div class="stage-v">
@@ -796,6 +867,7 @@ footer .flinks{flex-wrap:wrap}
         <h3>Lo que trae el editor</h3>
         <p>Viene en los tres planes. En el KIT lo configurás vos; en Starter y Pro te lo dejo armado.</p>
         <dl>
+          <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><dt>Estudio Lukychill</dt><dd>La app del editor: armás la pantalla, elegís subtítulos, letra y gancho, aprobás el plan con fotos y descargás tu video.</dd></div>
           <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><dt>Recetas por tipo de video</dt><dd>4 verticales (hablando a cámara, tutorial en pasos, tutorial gaming y gameplay) y 4 para YouTube (video hablado, tutorial de pantalla, partida comentada y directo a video). El Combo suma una que saca de 3 a 5 Shorts de cada video largo.</dd></div>
           <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><dt>56 efectos y 16 estilos de subtítulos</dt><dd>Cortes de silencios y tomas repetidas, zooms en las palabras clave, música que baja cuando hablás, efectos de sonido y ganchos animados.</dd></div>
           <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><dt>Tu marca y tus ajustes guardados</dt><dd>Fuentes, colores y logo. Lo que corregís en un video queda guardado para los siguientes.</dd></div>
@@ -813,7 +885,7 @@ footer .flinks{flex-wrap:wrap}
         </dl>
       </div>
       <div class="need reveal">
-        <p><b>Qué necesitás vos:</b> una compu con Windows o Mac y una suscripción activa a Claude (desde USD 20 por mes, se la pagás directo a Anthropic; no está incluida en el precio). No necesitás saber editar ni programar.</p>
+        <p><b>Qué necesitás vos:</b> una compu con Windows o Mac y un plan Pro o Max de Claude (desde USD 20 por mes, se lo pagás directo a Anthropic; no está incluido en el precio). No necesitás saber editar ni programar. <a href="#estudio-req" style="color:var(--accent)">Ver requisitos</a></p>
         <a class="btn btn-ghost" href="#comparar-planes">Comparar los planes</a>
       </div>
     </div>
@@ -832,13 +904,79 @@ footer .flinks{flex-wrap:wrap}
         <p>Con el celu o la cámara. Si te equivocás, repetís la frase y seguís: el sistema se queda con la mejor toma.</p>
       </div>
       <div class="step reveal">
-        <h3>Lo dejás en tu carpeta</h3>
-        <p>Tu sistema reconoce qué tipo de video es y lo edita con las reglas de ese formato y con tu estilo.</p>
+        <h3>Lo elegís en el Estudio</h3>
+        <p>Arrastrás tu video, elegís pantalla, subtítulos y gancho, y aprobás el plan. Lo edita con las reglas de ese formato y con tu estilo.</p>
       </div>
       <div class="step reveal">
         <h3>Revisás y publicás</h3>
         <p>Si querés un cambio, lo pedís con tus palabras ("más corto", "otro gancho") y se rehace.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="estudio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Estudio Lukychill · viene en los tres planes</span>
+      <h2>Elegís todo en una app. <span class="hl">Claude edita con lo que elegiste.</span></h2>
+      <p>El Estudio es la app del editor. Se abre en tu navegador, pero todo pasa en tu compu: tus videos no se suben a ningún lado. Subís el video, armás la pantalla, elegís subtítulos, letra y gancho, y tocás <b style="color:var(--ink)">Editar mi video</b>. Sin escribir pedidos ni tocar una línea de tiempo.</p>
+    </div>
+    <div class="est-tour reveal">
+      <div class="est-tabs" role="tablist" aria-label="Cómo se usa el Estudio">
+        <button class="est-tab" type="button" role="tab" id="est-t1" aria-controls="est-panel" aria-selected="true" data-est="0"><span class="n">1</span><b>Armás la pantalla</b><span class="d">Cámara arriba, juego arriba, cámara en esquina o a tu medida: arrastrás y agrandás cada parte en la vista previa.</span></button>
+        <button class="est-tab" type="button" role="tab" id="est-t2" aria-controls="est-panel" aria-selected="false" tabindex="-1" data-est="1"><span class="n">2</span><b>Elegís subtítulos y gancho</b><span class="d">16 estilos y 41 letras, con tamaño y color. Fijos en un lugar o siguiendo tu cara.</span></button>
+        <button class="est-tab" type="button" role="tab" id="est-t3" aria-controls="est-panel" aria-selected="false" tabindex="-1" data-est="2"><span class="n">3</span><b>Aprobás el plan</b><span class="d">Antes de editar, Claude te muestra fotos de cómo va a quedar. Si algo no va, lo pedís con tus palabras.</span></button>
+        <button class="est-tab" type="button" role="tab" id="est-t4" aria-controls="est-panel" aria-selected="false" tabindex="-1" data-est="3"><span class="n">4</span><b>Descargás tu video</b><span class="d">Con el .srt incluido. Si te gustó, lo guardás como tipo de video y la próxima vez lo cargás con un clic.</span></button>
+      </div>
+      <div class="est-shot-w">
+        <figure class="est-shot" id="est-panel" role="tabpanel" aria-labelledby="est-t1">
+          <div class="est-bar" aria-hidden="true"><i></i><i></i><i></i><span>Estudio Lukychill · en tu compu</span></div>
+          <a class="est-pics" id="est-zoom" href="media/estudio/estudio-pantalla-1600.webp" target="_blank" rel="noopener" aria-label="Ver la captura en grande">
+            <img class="on" src="media/estudio/estudio-pantalla-1600.webp" srcset="media/estudio/estudio-pantalla-900.webp 900w, media/estudio/estudio-pantalla-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 860px" width="1600" height="1000" loading="lazy" decoding="async" alt="Estudio Lukychill: vista previa vertical con la cámara arriba, el juego abajo, el gancho y los subtítulos, y las opciones de pantalla">
+            <img src="media/estudio/estudio-subtitulos-1600.webp" srcset="media/estudio/estudio-subtitulos-900.webp 900w, media/estudio/estudio-subtitulos-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 860px" width="1600" height="1000" loading="lazy" decoding="async" alt="Estudio Lukychill: elección del estilo de subtítulos y de la letra, con tamaño y palabras a la vez">
+            <img src="media/estudio/estudio-plan-1600.webp" srcset="media/estudio/estudio-plan-900.webp 900w, media/estudio/estudio-plan-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 860px" width="1600" height="1000" loading="lazy" decoding="async" alt="Estudio Lukychill: el plan de Claude con fotos de momentos del video final antes de editar">
+            <img src="media/estudio/estudio-resultado-1600.webp" srcset="media/estudio/estudio-resultado-900.webp 900w, media/estudio/estudio-resultado-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 860px" width="1600" height="1000" loading="lazy" decoding="async" alt="Estudio Lukychill: el video editado listo para descargar, con el .srt y botones para pedir cambios">
+          </a>
+        </figure>
+        <p class="est-cap">Capturas reales del Estudio editando uno de mis tutoriales de Rocket League.</p>
+      </div>
+    </div>
+
+    <div class="est-fmts reveal">
+      <div class="est-fmt"><span class="ar" aria-hidden="true"><i style="width:26px;height:46px"></i></span><h3>Vertical corto</h3><p>Shorts, Reels y TikTok en 9:16. Te muestra qué parte de la pantalla tapa cada app.</p></div>
+      <div class="est-fmt"><span class="ar" aria-hidden="true"><i style="width:48px;height:28px"></i></span><h3>Horizontal largo</h3><p>YouTube en 16:9: videos hablados, tutoriales de pantalla, partidas comentadas y directos.</p></div>
+      <div class="est-fmt"><span class="ar" aria-hidden="true"><i style="width:22px;height:38px;margin-right:-6px;transform:rotate(-8deg)"></i></span><h3>Clips <span class="tag">Combo</span></h3><p>De un video largo o un directo saca de 3 a 5 Shorts con lo mejor.</p></div>
+    </div>
+
+    <div class="est-need reveal" id="estudio-req">
+      <div class="est-card">
+        <h3><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.4L20 9.2l-4.2 3.9 1.1 5.8L12 16l-4.9 2.9 1.1-5.8L4 9.2l5.6-.8z"/></svg>Tu plan de Claude: Pro o Max</h3>
+        <p>El Estudio edita con tu cuenta de Claude. El plan gratis no alcanza: hace falta Pro o Max, que le pagás directo a Anthropic y no está incluido en el precio.</p>
+        <div class="est-planes">
+          <div><b>Pro · desde USD 20 por mes</b><span class="big">5 a 7 videos</span><span>de 3 minutos cada 5 horas</span></div>
+          <div><b>Max · desde USD 100 por mes</b><span class="big">5 a 20 veces más</span><span>uso que el Pro, según el plan</span></div>
+        </div>
+        <small>Son estimaciones: dependen del largo del video y de lo que pidas. Antes de editar, el Estudio te dice cuánto de tu plan va a usar ese video.</small>
+      </div>
+      <div class="est-card">
+        <h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Tu compu: Windows o Mac</h3>
+        <p>No hace falta placa de video. Antes de editar, el editor mira tu compu y elige cómo renderizar: en una más chica tarda más, con la misma calidad.</p>
+        <table class="est-pc">
+          <thead><tr><th></th><th>Mínimo</th><th>Recomendado</th></tr></thead>
+          <tbody>
+            <tr><th>Procesador</th><td>4 núcleos</td><td>8 núcleos</td></tr>
+            <tr><th>Memoria RAM</th><td>8 GB</td><td>16 GB</td></tr>
+            <tr><th>Disco libre</th><td>15 GB</td><td>15 GB</td></tr>
+            <tr><th>Placa de video</th><td>No hace falta</td><td>No hace falta</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="est-todos reveal">
+      <p><b>El Estudio viene en KIT, Starter y Pro.</b> Lo que cambia es cuántos tipos de video te dejo hechos a tu medida adentro: en el KIT usás las recetas de tu formato, en Starter te armo tu tipo de video principal y en Pro, hasta 4.</p>
+      <a class="btn btn-ghost" href="#elegir-plan">Ver qué plan te conviene</a>
     </div>
   </div>
 </section>
@@ -994,7 +1132,7 @@ footer .flinks{flex-wrap:wrap}
     <div class="sec-head reveal">
       <h2 data-co-h>Elegí tu plan.</h2>
       <p data-co-p>Los tres planes se pagan <b>una sola vez</b>, no son mensuales, y el sistema queda tuyo. Lo único mensual es el soporte, y es opcional.</p>
-      <p class="reqs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Para usarlo necesitás una compu con Windows o Mac y tu suscripción a Claude (desde USD 20 por mes). En Starter y Pro lo instalo yo; el KIT lo instala Claude solo.</span></p>
+      <p class="reqs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Para usarlo necesitás una compu con Windows o Mac (4 núcleos y 8 GB de RAM como mínimo, sin placa de video) y tu plan Pro o Max de Claude (desde USD 20 por mes). En Starter y Pro lo instalo yo; el KIT lo instala Claude solo.</span></p>
     </div>
 
     <div class="shop">
@@ -1017,6 +1155,7 @@ footer .flinks{flex-wrap:wrap}
               <li data-fmt-solo="horizontal combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>4 recetas para YouTube: video hablado, tutorial de pantalla, partida comentada y directo a video</li>
               <li data-fmt-solo="horizontal combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Zooms donde pasa la acción, títulos por paso, capítulos y miniatura con tu marca</li>
               <li data-fmt-solo="combo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Exclusiva del Combo: saca de 3 a 5 Shorts de cada video largo</li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span><b>Estudio Lukychill:</b> la app para elegir pantalla, subtítulos, letra y gancho, y aprobar el plan antes de editar</span></li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu marca con un comando, y tus ajustes guardados video a video</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Claude lo instala solo en tu compu y te deja OBS listo para grabar</li>
               <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Guía en PDF con el glosario de sus más de 90 comandos</li>
@@ -1079,16 +1218,45 @@ footer .flinks{flex-wrap:wrap}
     </div>
 
 
+    <div class="elegir reveal" id="elegir-plan">
+      <div class="elegir-h">
+        <h3>¿Cuál te conviene?</h3>
+        <p>El editor y el Estudio son los mismos en los tres planes. Lo que pagás de más es mi trabajo: que el sistema salga con tu estilo desde el primer video, sin que configures nada.</p>
+      </div>
+      <article class="el">
+        <span class="who">KIT · hacelo vos</span>
+        <h4>Te animás solo y querés pagar lo mínimo.</h4>
+        <p>Lo instala Claude con la guía y editás desde el Estudio con las recetas estándar de tu formato. Sin armado ni ayuda personal.</p>
+        <div class="suma base"><b>Lo que trae</b><ul><li>El Estudio y todas las recetas de tu formato</li><li>56 efectos y 16 estilos de subtítulos</li><li>Tu marca con un comando y OBS listo para grabar</li><li>Descarga inmediata</li></ul>
+        <a class="btn btn-ghost" href="comprar.html?plan=kit&amp;fmt=shorts" data-pick="kit">Elegir KIT</a></div>
+      </article>
+      <article class="el">
+        <span class="who">Starter · te lo armamos</span>
+        <h4>Subís sobre todo un tipo de video y querés que salga con tu estilo.</h4>
+        <p>Las recetas estándar editan bien, pero no conocen tu canal. Miro tus videos, armo tu tipo de video principal con tu material real y te lo dejo cargado en el Estudio.</p>
+        <div class="suma"><b>Suma al KIT</b><ul><li>Diagnóstico de tu canal</li><li><span>Tu tipo de video principal hecho a tu medida, listo en tu Estudio <span class="muted">(en Combo, uno vertical y uno de YouTube)</span></span></li><li>Tu marca puesta: fuentes, colores y logo</li><li>Instalación guiada y 1 ronda de ajustes</li></ul>
+        <a class="btn btn-ghost" href="comprar.html?plan=starter&amp;fmt=shorts" data-pick="starter">Elegir Starter</a></div>
+      </article>
+      <article class="el top">
+        <span class="who">Pro · todo tu canal</span>
+        <h4>Tenés varios formatos y querés crecer con datos.</h4>
+        <p>Cada tipo de video de tu canal sale con su propio estilo, y además el sistema te dice qué grabar según lo que mejor te funcionó.</p>
+        <div class="suma"><b>Suma al Starter</b><ul><li>Hasta 4 tipos de video a tu medida en tu Estudio, con 1 ronda de ajustes cada uno</li><li>Análisis de tus estadísticas y banco de ideas</li><li>Plan para grabar en tandas, carruseles y subtítulos traducidos</li><li>30 días de seguimiento por WhatsApp</li></ul>
+        <a class="btn btn-main" href="comprar.html?plan=pro&amp;fmt=shorts" data-pick="pro">Elegir el Plan Pro</a></div>
+      </article>
+    </div>
+
     <div class="cmp reveal" id="comparar-planes">
       <h3>¿Qué cambia entre KIT, Starter y Pro?</h3>
-      <p>El editor es el mismo en los tres. Lo que cambia es quién lo deja funcionando a tu medida y cuánto te acompaño.</p>
+      <p>El editor y el Estudio son los mismos en los tres. Lo que cambia es quién lo deja funcionando a tu medida y cuánto te acompaño.</p>
       <p class="cmp-hint">Deslizá la tabla para ver todo →</p><div class="cmp-wrap"><table>
         <thead><tr><th></th><th>KIT<small>Hacelo vos · desde USD <span data-precio-min="kit">70</span></small></th><th>Starter<small>Te lo armamos · desde USD <span data-precio-min="starter">200</span></small></th><th class="pro">Pro<small>Todo tu canal · desde USD <span data-precio-min="pro">500</span></small></th></tr></thead>
         <tbody>
+          <tr><th>Estudio Lukychill (la app)</th><td class="si">Sí</td><td class="si">Sí</td><td class="pro si">Sí</td></tr>
           <tr><th>Quién lo instala</th><td>Claude solo, siguiendo la guía</td><td>Yo, con instalación guiada en tu compu</td><td class="pro">Yo, con instalación guiada en tu compu</td></tr>
           <tr><th>Diagnóstico de tu canal</th><td class="no">No</td><td class="si">Sí</td><td class="pro si">Sí</td></tr>
           <tr><th>Tu marca (fuentes, colores, logo)</th><td>La cargás vos con un comando</td><td>Te la dejo puesta</td><td class="pro">Te la dejo puesta</td></tr>
-          <tr><th>Recetas afinadas con tus videos reales</th><td class="no">No, usás las recetas estándar</td><td>Tu receta principal</td><td class="pro">Hasta 4 tipos de video</td></tr>
+          <tr><th>Tipos de video hechos a tu medida, listos en tu Estudio</th><td class="no">No: usás las recetas estándar de tu formato</td><td>1: tu tipo de video principal<small class="muted" style="display:block">En Combo, uno vertical y uno de YouTube</small></td><td class="pro">Hasta 4</td></tr>
           <tr><th>Rondas de ajustes</th><td class="no">No</td><td>1 sobre tus primeros videos</td><td class="pro">1 por cada tipo de video</td></tr>
           <tr><th>Ideas con tus números</th><td class="no">No</td><td class="no">No</td><td class="pro">Análisis de tus estadísticas y banco de ideas</td></tr>
           <tr><th>Plan de grabación, carruseles y subtítulos traducidos</th><td class="no">No</td><td class="no">No</td><td class="pro si">Sí</td></tr>
@@ -1145,7 +1313,7 @@ footer .flinks{flex-wrap:wrap}
     </div>
     <div class="req reveal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-      <span><b style="color:var(--ink)">Qué necesitás:</b> una compu con Windows o Mac y tu propia suscripción a Claude, la inteligencia artificial que corre tu sistema (desde USD 20 por mes, la pagás directo a Anthropic). Todo lo demás lo instalo yo y está incluido en el precio.</span>
+      <span><b style="color:var(--ink)">Qué necesitás:</b> una compu con Windows o Mac (mínimo 4 núcleos, 8 GB de RAM y 15 GB libres; sin placa de video) y tu propio plan Pro o Max de Claude, la inteligencia artificial que corre tu sistema (desde USD 20 por mes, lo pagás directo a Anthropic). Todo lo demás lo instalo yo y está incluido en el precio.</span>
     </div>
   </div>
 </section>
@@ -1159,7 +1327,8 @@ footer .flinks{flex-wrap:wrap}
     <div>
     <details open><summary>¿Tengo que saber editar?</summary><p>No. El sistema edita por vos. Vos revisás el resultado y, si querés un cambio, lo pedís con tus palabras.</p></details>
     <details><summary>¿Los planes son mensuales?</summary><p>No. KIT, Starter y Pro se pagan <b>una sola vez</b> y el sistema queda tuyo para siempre. Lo único mensual es el soporte (USD 80 por mes), que es opcional y lo cancelás cuando quieras.</p></details>
-    <details><summary>¿Qué es Claude y por qué lo necesito?</summary><p>Claude es la inteligencia artificial de Anthropic que hace funcionar el editor en tu compu. Necesitás tu propia suscripción activa (desde USD 20 por mes), que le pagás directo a Anthropic y no está incluida en el precio del plan. El armado y la instalación sí están incluidos.</p></details>
+    <details><summary>¿Qué es Claude y por qué lo necesito?</summary><p>Claude es la inteligencia artificial de Anthropic que hace funcionar el editor en tu compu. Necesitás tu propio plan Pro o Max (desde USD 20 por mes), que le pagás directo a Anthropic y no está incluido en el precio del plan; el plan gratis no alcanza. Con Pro rinden unos 5 a 7 videos de 3 minutos cada 5 horas (estimado) y Max rinde de 5 a 20 veces más. El armado y la instalación sí están incluidos.</p></details>
+<details><summary>¿Qué compu necesito?</summary><p>Windows o Mac. Mínimo: procesador de 4 núcleos, 8 GB de RAM y 15 GB libres en el disco. Recomendado: 8 núcleos y 16 GB de RAM. No hace falta placa de video: el editor mira tu compu y elige cómo renderizar, así que en una más chica tarda más, con la misma calidad.</p></details>
     <details><summary>¿Sirve para mi tipo de contenido?</summary><p>Funciona muy bien con videos hablados, tutoriales, reseñas, gaming, negocios y tiendas. Mirá cómo edita <a href="gaming">videos gaming</a> y <a href="youtube">videos largos de YouTube</a>. En el diagnóstico gratis vemos si encaja con lo tuyo antes de que pagues nada.</p></details>
     <details><summary>¿Cuánto tarda en estar listo?</summary><p>El KIT se descarga en el momento. En Starter y Pro, la entrega nunca es antes del día 10 desde la compra, porque esos primeros días son de análisis y armado (te voy mostrando avances). El Starter se entrega entre el día 10 y el 14. El Pro, entre el día 14 y el 21, porque incluye varios formatos y las revisiones juntos.</p></details>
     <details><summary>¿Qué pasa si después quiero cambiar algo?</summary><p>Con el soporte mensual lo ajustamos cuando quieras. Sin mantenimiento, cada cambio se cotiza aparte.</p></details>
@@ -1506,6 +1675,12 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.targe
 <script>
 (function(){var sc=document.querySelectorAll('.scene');function fit(e){var w=e.clientWidth,sw=+getComputedStyle(e).getPropertyValue('--sw');if(w&&sw)e.style.setProperty('--k',(w/sw).toFixed(4))}
 sc.forEach(fit);if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(x){fit(x.target)})});sc.forEach(function(e){ro.observe(e)})}else{addEventListener('resize',function(){sc.forEach(fit)})}})();
+</script>
+<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.est-tab')),imgs=[].slice.call(document.querySelectorAll('.est-pics img')),p=document.getElementById('est-panel');if(!tabs.length)return;
+function ir(i,f){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;imgs[k]&&imgs[k].classList.toggle('on',on)});var z=document.getElementById('est-zoom');if(z&&imgs[i])z.href=imgs[i].getAttribute('src');p.setAttribute('aria-labelledby',tabs[i].id);if(f)tabs[i].focus()}
+tabs.forEach(function(t,k){t.addEventListener('click',function(){ir(k)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(e.key==='Home'){e.preventDefault();ir(0,1)}else if(e.key==='End'){e.preventDefault();ir(tabs.length-1,1)}else if(n){e.preventDefault();ir((k+n+tabs.length)%tabs.length,1)}})});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){imgs.forEach(function(i){i.loading='eager'});io.disconnect()}},{rootMargin:'400px'});io.observe(p)}})();
 </script>
 <script src="sitio.js?v=6" defer></script>
 </body>
