@@ -6,6 +6,7 @@ import { SUP, SITE, producto, conSoporte, json, origenValido, cotizacionTarjeta,
 import { mp, planSoporte } from "../lib/mp.mts";
 import { reservarCupon } from "../lib/cupones.mts";
 import { mailValido, guardarPedido } from "../lib/pedidos.mts";
+import { fbpValido, fbcValido } from "../lib/meta.mts";
 
 
 export default async (req: Request, context: Context) => {
@@ -14,10 +15,11 @@ export default async (req: Request, context: Context) => {
   if (!(await permitir(context.ip, "mp", 10, 600))) return demasiados();
   const token = Netlify.env.get("MP_ACCESS_TOKEN");
   if (!token) return json({ error: "Falta configurar el cobro" }, 503);
-  let plan = "", fmt = "shorts", sup = false, cupon = "", email = "", medir = false;
+  let plan = "", fmt = "shorts", sup = false, cupon = "", email = "", medir = false, fbp: string | undefined, fbc: string | undefined;
   try {
     const b = await req.json(); plan = String(b.plan || ""); fmt = String(b.fmt || "shorts"); sup = b.sup === true;
     cupon = String(b.cupon || ""); email = String(b.email || ""); medir = b.medir === true;
+    fbp = fbpValido(b.fbp); fbc = fbcValido(b.fbc);
   } catch { /* vacío */ }
   const p = producto(plan, fmt);
   if (!p) return json({ error: "Plan inválido" }, 400);
@@ -35,7 +37,8 @@ export default async (req: Request, context: Context) => {
   // También se guarda si aceptó las cookies de medición: sin eso, la compra no se le avisa a Meta.
   const mail = mailValido(email);
   if (mail || medir) {
-    try { ref += "-p-" + (await guardarPedido({ ...(mail ? { email: mail } : {}), ...(medir ? { meta: true } : {}) })); } catch (e) { console.error("pedido", e); }
+    const meta = medir ? { meta: true, fbp, fbc, ip: context.ip, ua: req.headers.get("user-agent")?.slice(0, 500) || undefined } : {};
+    try { ref += "-p-" + (await guardarPedido({ ...(mail ? { email: mail } : {}), ...meta })); } catch (e) { console.error("pedido", e); }
   }
   try {
     const rate = await cotizacionTarjeta();
