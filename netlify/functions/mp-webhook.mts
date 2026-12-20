@@ -1,12 +1,13 @@
 // Mercado Pago avisa acá cada pago. No se confía en lo que llega: se vuelve a consultar el pago con
 // nuestra clave. Si es una venta aprobada de un plan real, se registra (planilla + mails + WhatsApp)
 // vía el Apps Script. Si el registro falla, se responde error para que Mercado Pago reintente.
-// Variables de entorno: MP_ACCESS_TOKEN, MAIL_CLAVE, META_CAPI_TOKEN (opcional).
+// Variables de entorno: MP_ACCESS_TOKEN, MAIL_CLAVE, META_CAPI_TOKEN y META_TEST_CODE (opcionales, ver lib/meta.mts).
 import type { Config } from "@netlify/functions";
-import { cotizacionTarjeta, registrarVenta, guardarVentaSoporte, leerClave, producto } from "../lib/comun.mts";
+import { cotizacionTarjeta, registrarVenta, guardarVentaSoporte, leerClave, producto, SITE } from "../lib/comun.mts";
 import { facturarVenta, registrarDevolucion } from "../lib/facturas.mts";
 import { leerReserva, confirmarCupon } from "../lib/cupones.mts";
-import { leerPedido } from "../lib/pedidos.mts";
+import { leerPedido, type Pedido } from "../lib/pedidos.mts";
+import { enviarMeta } from "../lib/meta.mts";
 
 // Referencia: "plan-formato" (+ "-c-<reserva del cupón>") (+ "-soporte"), por ejemplo "kit-shorts",
 // "pro-combo-soporte" o "starter-shorts-c-1a2b3c4d5e6f7a8b". Se aceptan también las viejas "starter" y "pro" (formato Shorts).
@@ -15,32 +16,6 @@ const REF = /^(kit|starter|pro)(-(shorts|horizontal|combo))?(-c-[a-f0-9]{16})?(-
 const clavePlan = (ref: string) => ref.replace(/-soporte$/, "").replace(/-p-[a-f0-9]{12}$/, "").replace(/-c-[a-f0-9]{16}$/, "");
 const pedidoDe = (ref: string) => (ref.match(/-p-([a-f0-9]{12})/) || [])[1] || "";
 const reservaDe = (ref: string) => (ref.match(/-c-([a-f0-9]{16})/) || [])[1] || "";
-
-// Compra en pesos para Meta (API de Conversiones). Así las ventas de Mercado Pago cuentan en los anuncios.
-// Solo se manda si el comprador aceptó las cookies de medición (queda guardado en su pedido).
-const META_PIXEL = "1249866514223902";
-async function sha256(t: string) {
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t.trim().toLowerCase()));
-  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-}
-async function avisarMeta(d: { id: string; email?: string; plan: string; moneda: string; monto: number }) {
-  const token = Netlify.env.get("META_CAPI_TOKEN");
-  if (!token) return;
-  try {
-    const user_data: Record<string, unknown> = {};
-    if (d.email) user_data.em = [await sha256(d.email)];
-    const r = await fetch(`https://graph.facebook.com/v25.0/${META_PIXEL}/events?access_token=${encodeURIComponent(token)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: [{
-        event_name: "Purchase", event_time: Math.floor(Date.now() / 1000), event_id: d.id, action_source: "website",
-        event_source_url: "https://creadores.lukychill.com/comprar.html", user_data,
-        custom_data: { currency: d.moneda || "ARS", value: d.monto, content_name: d.plan },
-      }] }),
-    });
-    console.log("meta", r.status);
-  } catch (e) { console.error("meta", e); }
-}
 
 // En pesos el monto depende del dólar del día: se marca para revisar si quedó por debajo del 80 % esperado.
 // Si no se puede verificar (sin cotización), también se marca para revisar.
@@ -54,8 +29,8 @@ type Venta = { id: string; email?: string; payerId?: string; nombre: string; pla
 async function procesar(d: Venta) {
   // Si eligió otro mail en el carrito, la compra y la factura van a ese mail (el de Mercado Pago queda anotado aparte).
   const emailPago = d.email;
-  let medir = false; // solo si aceptó las cookies de medición en la página
-  if (d.pedido) { const ped = await leerPedido(d.pedido); if (ped?.email) d.email = ped.email; medir = ped?.meta === true; }
+  let ped: Pedido | null = null; // la compra se le avisa a Meta solo si aceptó las cookies de medición en la página
+  if (d.pedido) { ped = await leerPedido(d.pedido); if (ped?.email) d.email = ped.email; }
   // Cupón: el monto esperado es el de la reserva (calculado por el servidor), y la reserva tiene que ser de este mismo plan.
   let usdCupon: number | undefined, cupon = "", problemaCupon = "";
   if (d.reserva) {
@@ -85,7 +60,12 @@ async function procesar(d: Venta) {
     await facturarVenta(d.id, { total: d.monto, email: d.email, nombre: d.nombre, detalle: p?.name || d.plan });
   }
   if (d.soporte) await guardarVentaSoporte(d.id, { medio: "mp", email: emailPago || d.email, payerId: d.payerId ? String(d.payerId) : undefined });
-  if (r === "nueva" && !alerta && medir) await avisarMeta(d);
+  // Compra en pesos para Meta (API de Conversiones). Así las ventas de Mercado Pago cuentan en los anuncios.
+  if (r === "nueva" && !alerta && ped?.meta) await enviarMeta({
+    nombre: "Purchase", id: d.id, url: SITE + "/comprar.html",
+    usuario: { email: d.email, ip: ped.ip, ua: ped.ua, fbp: ped.fbp, fbc: ped.fbc },
+    datos: { currency: d.moneda || "ARS", value: d.monto, content_ids: [d.plan], content_type: "product", num_items: 1 },
+  });
   return true;
 }
 

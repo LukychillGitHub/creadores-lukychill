@@ -11,11 +11,30 @@
   var MOTIVOS = ['Consulta','Soporte de mi sistema','Arrepentimiento de compra','Mis datos personales'];
 
   /* ---------- Medición ---------- */
-  function track(ev, params){
-    try{ if(window.gtag) window.gtag('event', ev, params||{}); }catch(e){}
-    try{ if(window.fbq){ var map={compra:'Purchase',inicio_pago:'InitiateCheckout',diagnostico:'Lead',contacto:'Contact'}; window.fbq(map[ev]?'track':'trackCustom', map[ev]||ev, params||{}); } }catch(e){}
+  /* Eventos estándar de Meta. Los pasos de la compra también se mandan desde el servidor (API de Conversiones)
+     con el mismo event_id, así Meta los cuenta una sola vez aunque el navegador bloquee el píxel.
+     La compra (Purchase) la manda el servidor del cobro con el id de la venta: acá se pasa ese mismo id. */
+  var META_EV={compra:'Purchase',inicio_pago:'InitiateCheckout',metodo_pago:'AddPaymentInfo',ver_producto:'ViewContent',diagnostico:'Lead',contacto:'Contact'};
+  var META_SERVIDOR={ViewContent:1,InitiateCheckout:1,AddPaymentInfo:1};
+  function cookie(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''}
+  /* Clic en un anuncio (?fbclid=): si el píxel todavía no guardó _fbc, se guarda igual que lo hace él (90 días). */
+  function fbc(){var c=cookie('_fbc');if(c)return c;try{var id=new URLSearchParams(location.search).get('fbclid');if(id&&/^[\w-]{1,400}$/.test(id)){c='fb.1.'+Date.now()+'.'+id;document.cookie='_fbc='+c+';path=/;max-age=7776000;SameSite=Lax;Secure';return c}}catch(e){}return ''}
+  function track(ev, params, eventId){
+    params=params||{};
+    try{ if(window.gtag) window.gtag('event', ev, params); }catch(e){}
+    if(!window.fbq) return; /* sin cookies aceptadas no hay píxel ni aviso al servidor */
+    try{
+      var nombre=META_EV[ev];
+      if(!nombre){ window.fbq('trackCustom', ev, params); return; }
+      var id=eventId||(ev+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
+      window.fbq('track', nombre, params, {eventID:id});
+      if(META_SERVIDOR[nombre]) fetch('/api/meta-evento',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({evento:nombre,id:id,url:location.href.split('#')[0].slice(0,500),valor:params.value,moneda:params.currency,contenido:params.content_ids,fbp:cookie('_fbp'),fbc:fbc()})}).catch(function(){});
+    }catch(e){}
   }
   window.lkTrack = track;
+  /* Para el cobro: si aceptó las cookies, el servidor guarda estos datos con el pedido y avisa la compra a Meta. */
+  window.lkMedicion = function(){ return medicionCargada ? {medir:true,fbp:cookie('_fbp'),fbc:fbc()} : null; };
   /* Analytics y el píxel solo cargan si la persona acepta las cookies (se guarda la elección). */
   var CK='lk-cookies';
   function leerCk(){try{return localStorage.getItem(CK)}catch(e){return null}}

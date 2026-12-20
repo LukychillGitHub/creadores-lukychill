@@ -1218,7 +1218,13 @@ footer .flinks{flex-wrap:wrap}
   function bump(){var f=$('#cartfab');if(f){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}var c=$('#cartbtn');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
   function setPlan(k){var prev=cart.plan;cart.plan=k;if(k==='kit')cart.sup=false;render();bump();if(CO){entrarFin();return}toast(prev&&prev!==k?'Cambiaste a '+nombre(k):nombre(k)+' agregado al pedido')}
   function setFmt(f){if(!FMTS[f]||f===cart.fmt)return;cart.fmt=f;render();if(cart.plan)toast('Formato '+FMTS[f]+': '+nombre(cart.plan)+', '+usd(precio(cart.plan)))}
-  function entrarFin(reemplazar){if(!cart.plan)return;closeCart();document.body.classList.add('fin');$('#finalizar').hidden=false;window.scrollTo(0,0);var u=location.pathname+'?plan='+cart.plan+'&fmt='+cart.fmt;try{if(reemplazar)history.replaceState({fin:1},'',u);else if(!(history.state&&history.state.fin))history.pushState({fin:1},'',u)}catch(e){}}
+  /* Medición (solo con cookies aceptadas; sitio.js carga después, por eso se espera si todavía no está). */
+  function medir(ev,p,id){if(window.lkTrack){window.lkTrack(ev,p,id);return}document.addEventListener('DOMContentLoaded',function(){window.lkTrack&&window.lkTrack(ev,p,id)})}
+  function datosMeta(k){return {value:final(k),currency:'USD',content_ids:[k+'-'+cart.fmt],content_type:'product',num_items:1,plan:k+'-'+cart.fmt}}
+  /* InitiateCheckout: al entrar a "Finalizar compra" (o al pagar, si no pasó por ahí). Una vez por plan y formato. */
+  var inicioMedido={};
+  function medirInicio(){if(!cart.plan)return;var c=cart.plan+'-'+cart.fmt;if(inicioMedido[c])return;inicioMedido[c]=1;var d=datosMeta(cart.plan);d.soporte=!!cart.sup;medir('inicio_pago',d)}
+  function entrarFin(reemplazar){if(!cart.plan)return;closeCart();medirInicio();document.body.classList.add('fin');$('#finalizar').hidden=false;window.scrollTo(0,0);var u=location.pathname+'?plan='+cart.plan+'&fmt='+cart.fmt;try{if(reemplazar)history.replaceState({fin:1},'',u);else if(!(history.state&&history.state.fin))history.pushState({fin:1},'',u)}catch(e){}}
   function salirFin(desdeAtras){document.body.classList.remove('fin');$('#finalizar').hidden=true;try{if(!desdeAtras&&history.state&&history.state.fin)history.replaceState(null,'',location.pathname)}catch(e){}window.scrollTo(0,0)}
   window.addEventListener('popstate',function(e){if(e.state&&e.state.fin)entrarFin(true);else if(document.body.classList.contains('fin'))salirFin(true)});
   function openCart(){var tt=$('#toast');if(tt)tt.hidden=true;$('#drawer').hidden=false;$('#drawer-bg').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var x=$('#drawer .x');x&&x.focus()},50)}
@@ -1258,7 +1264,7 @@ footer .flinks{flex-wrap:wrap}
     return ppLoad;
   }
   function ppCall(body){return fetch(PP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:Promise.reject(j)})})}
-  function conCupon(b){if(mailOk(cart.email))b.email=String(cart.email).trim();if(cart.cupon)b.cupon=cart.cupon.codigo;return b}
+  function conCupon(b){if(mailOk(cart.email))b.email=String(cart.email).trim();if(cart.cupon)b.cupon=cart.cupon.codigo;var md=window.lkMedicion&&window.lkMedicion();if(md){b.medir=true;b.fbp=md.fbp;b.fbc=md.fbc}return b}
   function errorCupon(m,msg){m.innerHTML=MODAL_X+'<h3 id="modal-t">No se pudo aplicar el cupón</h3><p>'+escH(msg||'Probá de nuevo en unos minutos.')+' No se te cobró nada.</p><button class="btn btn-main" type="button" data-sin-cupon>Seguir sin cupón</button>'}
   function checkoutPP(tarjeta){
     var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup,plan=cart.plan,fmt=cart.fmt,total=final(cart.plan),ppErr='';
@@ -1285,7 +1291,7 @@ footer .flinks{flex-wrap:wrap}
           if(d.status==='CUPON_USADO'){errorCupon(m,d.error);return}
           if(d.status==='REVIEW'){m.innerHTML=MODAL_X+'<h3 id="modal-t">Recibí tu pago</h3><p>Lo reviso a mano y te escribo por mail en el día con los próximos pasos.</p>';try{localStorage.removeItem(KEY)}catch(e){}return}
           if(d.status!=='COMPLETED')throw 0;
-          if(window.lkTrack)window.lkTrack('compra',{value:total,currency:'USD',plan:plan+'-'+fmt});
+          if(window.lkTrack)window.lkTrack('compra',{value:total,currency:'USD',content_ids:[plan+'-'+fmt],content_type:'product',num_items:1,plan:plan+'-'+fmt},d.venta);
           try{localStorage.removeItem(KEY)}catch(e){}
           if(sup){
             m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">¡Armado pagado! Falta 1 paso</h3><p>En unos minutos te llega el KIT incluido por mail. Ahora activá el soporte mensual. PayPal lo cobra solo cada mes y lo podés cancelar cuando quieras desde tu cuenta.</p>'+sum+'<button class="btn btn-main" type="button" id="pp-sub">2. Activar el soporte ('+usd(SUP.price)+'/mes)</button><a class="btn btn-ghost" style="margin-top:10px" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>';
@@ -1314,7 +1320,7 @@ footer .flinks{flex-wrap:wrap}
   function checkout(cur){
     LAST_CUR=cur==='card'?'usd':cur;
     if(!mailOk(cart.email)){mailMsg='Escribí el mail donde querés recibir tu compra.';render();var mi=$$('[data-mail]').filter(function(x){return x.offsetParent})[0];if(mi){mi.focus();mi.scrollIntoView({block:'center',behavior:'smooth'})}return}
-    if(window.lkTrack)window.lkTrack('inicio_pago',{plan:cart.plan+'-'+cart.fmt,moneda:cur,soporte:cart.sup});
+    medirInicio();var dm=datosMeta(cart.plan);dm.payment_type=cur==='ars'?'mercadopago':cur==='card'?'tarjeta':'paypal';medir('metodo_pago',dm);
     if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
     if(cur==='ars'&&MP_API){checkoutMP();return}
     if(cur==='card'&&PP_API){checkoutPP(true);return}
@@ -1373,8 +1379,9 @@ footer .flinks{flex-wrap:wrap}
   $('#addon-cb').addEventListener('change',function(e){if(!cart.plan||cart.plan==='kit'){e.target.checked=false;return}cart.sup=e.target.checked;render();if(cart.sup){bump();toast('Soporte mensual agregado')}});
   $('#addon').addEventListener('click',function(){if(!cart.plan){toast('Primero elegí Starter o Pro');var pl=$('.shop-plans .plans');pl&&pl.scrollIntoView({behavior:'smooth',block:'center'})}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}});
-  if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}}catch(e){}}
+  if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}/* Link personal de cupón (?cupon=CODIGO): deja el código escrito; el descuento lo valida el servidor al tocar Aplicar. */var qc=String(us.get('cupon')||'').trim().toUpperCase();if(/^[A-Z0-9]{3,24}$/.test(qc)&&!cart.cupon){cupUI.open=true;cupUI.c=qc}}catch(e){}}
   render();
+  if(CO){var vc=SEL||cart.plan||'kit';try{var qs0=new URLSearchParams(location.search).get('sel');if(qs0&&PLANS[qs0])vc=qs0}catch(e){}if(!/[?&]pago=/.test(location.search))medir('ver_producto',datosMeta(vc))}
   try{var qsel=new URLSearchParams(location.search).get('sel');if(CO&&qsel&&PLANS[qsel]){SEL=qsel;pintarTienda()}}catch(e){}
   try{if(CO&&cart.plan&&new URLSearchParams(location.search).get('plan')&&!new URLSearchParams(location.search).get('pago'))entrarFin(true)}catch(e){}
   /* Vuelta desde Mercado Pago o PayPal (?pago=ok|pendiente|error|soporte|cancelado) */
