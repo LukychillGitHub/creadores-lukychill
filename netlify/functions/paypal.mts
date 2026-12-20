@@ -6,6 +6,7 @@ import type { Config, Context } from "@netlify/functions";
 import { facturarVenta } from "../lib/facturas.mts";
 import { reservarCupon, leerReserva, confirmarCupon, pagadorYaUso } from "../lib/cupones.mts";
 import { mailValido, guardarPedido, leerPedido } from "../lib/pedidos.mts";
+import { enviarMeta, fbpValido, fbcValido } from "../lib/meta.mts";
 // custom_id del pedido de PayPal: "c-<reserva del cupón>" y/o "p-<pedido>", separados por "|".
 const reservaDe = (c: string) => (c.match(/(?:^|\|)c-([a-f0-9]{16})/) || [])[1] || "";
 const pedidoDe = (c: string) => (c.match(/(?:^|\|)p-([a-f0-9]{12})/) || [])[1] || "";
@@ -57,9 +58,13 @@ export default async (req: Request, context: Context) => {
         usd = c.usd; res = c.res;
       }
       // Mail donde el comprador quiere recibir la compra (puede ser distinto al de su cuenta de PayPal).
-      const mail = mailValido(b.email);
+      // Si aceptó las cookies de medición, también los datos para avisarle la compra a Meta.
+      const mail = mailValido(b.email), medir = b.medir === true;
       let pedido = "";
-      if (mail) { try { pedido = await guardarPedido({ email: mail }); } catch (e) { console.error("pedido", e); } }
+      if (mail || medir) {
+        const meta = medir ? { meta: true, fbp: fbpValido(b.fbp), fbc: fbcValido(b.fbc), ip: context.ip, ua: req.headers.get("user-agent")?.slice(0, 500) || undefined } : {};
+        try { pedido = await guardarPedido({ ...(mail ? { email: mail } : {}), ...meta }); } catch (e) { console.error("pedido", e); }
+      }
       const custom = [res ? "c-" + res : "", pedido ? "p-" + pedido : ""].filter(Boolean).join("|");
       const v = usd.toFixed(2);
       const o = await pp("/v2/checkout/orders", {
@@ -135,6 +140,12 @@ export default async (req: Request, context: Context) => {
         soporte: false, soportePedido, ...(cupon ? { cupon } : {}),
       });
       if (r === "error") console.error("PAGO COBRADO SIN REGISTRAR", ventaId, plan, monto, cliente.email);
+      // Compra para Meta (API de Conversiones), con el mismo id que manda el píxel desde la página: cuenta una sola vez.
+      if (ped?.meta) context.waitUntil(enviarMeta({
+        nombre: "Purchase", id: ventaId, url: SITE + "/comprar.html",
+        usuario: { email: cliente.email, ip: ped.ip, ua: ped.ua, fbp: ped.fbp, fbc: ped.fbc },
+        datos: { currency: "USD", value: monto, content_ids: [plan], content_type: "product", num_items: 1 },
+      }));
       // Factura: C en dólares si el comprador es de Argentina, E (exportación) si es del exterior.
       const pais = String(c.payer?.address?.country_code || "");
       // En segundo plano, para no demorar la respuesta al comprador (si falla, la reintenta facturas-pendientes).
@@ -144,7 +155,7 @@ export default async (req: Request, context: Context) => {
         await guardarVentaSoporte(ventaId, { medio: "pp", email: c.payer?.email_address || cliente.email });
         try { await ventasSoporte().set("pp-orden/" + id, ventaId); } catch (e) { console.error("soporte-ventas", e); }
       }
-      return json({ status: "COMPLETED" });
+      return json({ status: "COMPLETED", venta: ventaId });
     }
 
     if (b.action === "subscribe") {

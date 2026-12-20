@@ -1351,7 +1351,7 @@ footer .flinks{flex-wrap:wrap}
     var p=PLANS[cart.plan],m=$('#modal-box'),sup=cart.sup;
     m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">Preparando tu pago…</h3><p>Te llevamos a Mercado Pago en un instante.</p>';
     closeCart();$('#modal').hidden=false;document.body.style.overflow='hidden';
-    fetch(MP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:cart.plan,fmt:cart.fmt,sup:sup})})
+    fetch(MP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(conMedicion({plan:cart.plan,fmt:cart.fmt,sup:sup}))})
       .then(function(r){return r.ok?r.json():Promise.reject(r.status)})
       .then(function(d){
         if(!d.pago)throw 0;
@@ -1384,10 +1384,10 @@ footer .flinks{flex-wrap:wrap}
       $('#pp-btns').innerHTML='';
       window.paypal.Buttons({
         style:{layout:'vertical',shape:'pill',label:'pay'},
-        createOrder:function(){return ppCall({action:'create',plan:plan,fmt:fmt}).then(function(d){return d.id})},
+        createOrder:function(){return ppCall(conMedicion({action:'create',plan:plan,fmt:fmt})).then(function(d){return d.id})},
         onApprove:function(data){return ppCall({action:'capture',id:data.orderID,sup:!!sup}).then(function(d){
           if(d.status!=='COMPLETED')throw 0;
-          if(window.lkTrack)window.lkTrack('compra',{value:total,currency:'USD',plan:plan+'-'+fmt});
+          if(window.lkTrack)window.lkTrack('compra',{value:total,currency:'USD',content_ids:[plan+'-'+fmt],content_type:'product',num_items:1,plan:plan+'-'+fmt},d.venta);
           try{localStorage.removeItem(KEY)}catch(e){}
           if(sup){
             m.innerHTML=MODAL_X+'<div class="modal-ic">'+ICK+'</div><h3 id="modal-t">¡Armado pagado! Falta 1 paso</h3><p>Ahora activá el soporte mensual. PayPal lo cobra solo cada mes y lo podés cancelar cuando quieras desde tu cuenta.</p>'+sum+'<button class="btn btn-main" type="button" id="pp-sub">2. Activar el soporte ('+usd(SUP.price)+'/mes)</button><a class="btn btn-ghost" style="margin-top:10px" href="'+FORM_URL+'" target="_blank" rel="noopener">Completar el diagnóstico</a>';
@@ -1408,8 +1408,10 @@ footer .flinks{flex-wrap:wrap}
     function e(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
     g.innerHTML=TESTIMONIOS.map(function(t){return '<figure class="tcard reveal in">'+(t.resultado?'<div class="res hl">'+e(t.resultado)+'</div>':'')+'<q>'+e(t.texto)+'</q><figcaption class="who">'+(t.foto?'<img src="'+e(t.foto)+'" alt="" loading="lazy" width="40" height="40">':'')+'<span><b>'+e(t.nombre)+'</b>'+(t.link?'<a href="'+e(t.link)+'" target="_blank" rel="noopener">'+e(t.canal)+'</a>':e(t.canal))+'</span></figcaption></figure>'}).join('');
     sec.hidden=false;})();
+  /* Si aceptó las cookies, el servidor del cobro guarda estos datos y avisa la compra a Meta. */
+  function conMedicion(b){var md=window.lkMedicion&&window.lkMedicion();if(md){b.medir=true;b.fbp=md.fbp;b.fbc=md.fbc}return b}
   function checkout(cur){
-    if(window.lkTrack)window.lkTrack('inicio_pago',{plan:cart.plan+'-'+cart.fmt,moneda:cur,soporte:cart.sup});
+    if(window.lkTrack)window.lkTrack('inicio_pago',{value:precio(cart.plan),currency:'USD',content_ids:[cart.plan+'-'+cart.fmt],content_type:'product',num_items:1,plan:cart.plan+'-'+cart.fmt,moneda:cur,soporte:cart.sup});
     if(MODAL_DEFAULT===null)MODAL_DEFAULT=$('#modal-box').innerHTML;
     if(cur==='ars'&&MP_API){checkoutMP();return}
     if(cur==='usd'&&PP_API){checkoutPP();return}
@@ -1507,6 +1509,6 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.targe
 (function(){var sc=document.querySelectorAll('.scene');function fit(e){var w=e.clientWidth,sw=+getComputedStyle(e).getPropertyValue('--sw');if(w&&sw)e.style.setProperty('--k',(w/sw).toFixed(4))}
 sc.forEach(fit);if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(x){fit(x.target)})});sc.forEach(function(e){ro.observe(e)})}else{addEventListener('resize',function(){sc.forEach(fit)})}})();
 </script>
-<script src="sitio.js?v=6" defer></script>
+<script src="sitio.js?v=7" defer></script>
 </body>
 </html>
