@@ -1324,7 +1324,7 @@ footer .flinks{flex-wrap:wrap}
   $('#addon-cb').addEventListener('change',function(e){if(!cart.plan||cart.plan==='kit'){e.target.checked=false;return}cart.sup=e.target.checked;render();if(cart.sup){bump();toast('Soporte mensual agregado')}});
   $('#addon').addEventListener('click',function(){if(!cart.plan){toast('Primero elegí Starter o Pro');var pl=$('.shop-plans .plans');pl&&pl.scrollIntoView({behavior:'smooth',block:'center'})}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();$('#modal').hidden=true;$('#modal-box').classList.remove('pago');document.body.style.overflow=''}});
-  if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}}catch(e){}}
+  if(CO){try{var us=new URLSearchParams(location.search),qp=us.get('plan'),qf=us.get('fmt');if(qf&&Object.prototype.hasOwnProperty.call(FMTS,qf))cart.fmt=qf;if(qp&&Object.prototype.hasOwnProperty.call(PLANS,qp)){cart.plan=qp;if(qp==='kit')cart.sup=false}/* Link personal de cupón (?cupon=CODIGO): deja el código escrito; el descuento lo valida el servidor al tocar Aplicar. */var qc=String(us.get('cupon')||'').trim().toUpperCase();if(/^[A-Z0-9]{3,24}$/.test(qc)&&!cart.cupon){cupUI.open=true;cupUI.c=qc}}catch(e){}}
   render();
   try{var qsel=new URLSearchParams(location.search).get('sel');if(CO&&qsel&&PLANS[qsel]){SEL=qsel;pintarTienda()}}catch(e){}
   try{if(CO&&cart.plan&&new URLSearchParams(location.search).get('plan')&&!new URLSearchParams(location.search).get('pago'))entrarFin(true)}catch(e){}

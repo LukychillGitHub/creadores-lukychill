@@ -11,6 +11,8 @@
 //
 // Para crear, cambiar o dar de baja un cupón: editá CUPONES y publicá.
 import { getStore } from "@netlify/blobs";
+import { createHash } from "node:crypto";
+import { CREADORES, CREADOR } from "./cupones-creadores.mts";
 
 export type Cupon = { pct: number; max: number; planes: string[] };
 export const CUPONES: Record<string, Cupon> = {
@@ -28,7 +30,11 @@ function codigoPrueba(): string {
   const v = String((globalThis as any).Netlify?.env?.get("CUPON_PRUEBA") || "").trim().toUpperCase();
   return /^[A-Z0-9]{8,24}$/.test(v) && !propio(CUPONES, v) ? v : "";
 }
-const cuponDe = (c: string): Cupon | null => (propio(CUPONES, c) ? CUPONES[c] : c && c === codigoPrueba() ? PRUEBA : null);
+// Cupones personales de creadores: en el repositorio solo está el hash de cada código (ver cupones-creadores.mts).
+const hashCodigo = (c: string) => createHash("sha256").update("lukychill-cupon|" + c).digest("hex");
+const esCreador = (c: string) => /^[A-Z0-9]{6,24}$/.test(c) && propio(CREADORES, hashCodigo(c));
+const cuponDe = (c: string): Cupon | null =>
+  propio(CUPONES, c) ? CUPONES[c] : c && c === codigoPrueba() ? PRUEBA : c && esCreador(c) ? CREADOR : null;
 const RESERVA_MS = 2 * 60 * 60 * 1000;
 const propio = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 const store = () => getStore({ name: "cupones", consistency: "strong" });
