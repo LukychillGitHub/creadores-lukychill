@@ -1,6 +1,6 @@
 # Lukychill · Editor de videos con IA para creadores
 
-> El Editor Lukychill es un editor de videos con inteligencia artificial que se instala en la compu del creador (Windows o Mac) y edita automáticamente Shorts, Reels, TikTok y videos largos de YouTube con su estilo: corta silencios y tomas repetidas, pone subtítulos, zooms, música y la marca del creador. Funciona con Claude, la IA de Anthropic (el usuario necesita su propio plan Pro o Max de Claude, desde USD 20 por mes, no incluido; el plan gratis no alcanza). Se paga una sola vez, desde USD 70. Lo creó Lukychill, creador de contenido de Rocket League, en Argentina.
+> El Editor Lukychill es un editor de videos con inteligencia artificial que se instala en la compu del creador (Windows o Mac) y edita automáticamente Shorts, Reels, TikTok y videos largos de YouTube con su estilo: corta silencios y tomas repetidas, pone subtítulos, zooms, música y la marca del creador. Funciona con Claude o con Codex, la IA de ChatGPT (el usuario necesita su propio plan Pro o Max de Claude, o Plus o superior de ChatGPT, desde USD 20 por mes, no incluido; el plan gratis no alcanza). Se paga una sola vez, desde USD 70. Lo creó Lukychill, creador de contenido de Rocket League, en Argentina.
 
 ## Qué hace
 - Recetas de edición por tipo de video. Verticales (9:16): hablando a cámara, tutorial en pasos, tutorial gaming y gameplay. Horizontales para YouTube (16:9): video hablado, tutorial de pantalla, partida comentada y directo a video (de horas de directo a 15 a 30 minutos).
@@ -9,8 +9,8 @@
 - Marca del creador (fuentes, colores, logo) y ajustes guardados video a video.
 - En videos largos: capítulos y miniatura con la marca. El formato Combo saca de 3 a 5 Shorts de cada video largo.
 - Plan Pro: análisis de estadísticas de YouTube, TikTok e Instagram, banco de 20 a 30 ideas y plan para grabar en tandas.
-- Estudio Lukychill: la app del editor (se abre en el navegador, corre en la compu). Se elige la pantalla (cámara arriba, juego arriba, cámara en esquina o a medida), los subtítulos (16 estilos, 41 letras, fijos o siguiendo la cara), el gancho y los títulos; Claude muestra un plan con fotos del video final antes de editar. Antes de editar revisa que haya un plan Pro o Max y estima tiempo y uso del plan; modo Rápido; música y efectos nivelados solos; retoma el video si se cierra. Viene en KIT, Starter y Pro.
-- Requisitos: Windows o Mac; mínimo 4 núcleos, 8 GB de RAM y 15 GB libres, sin placa de video; recomendado 8 núcleos y 16 GB. Plan Pro de Claude: unos 5 a 7 videos de 3 minutos cada 5 horas (estimado); Max rinde de 5 a 20 veces más.
+- Estudio Lukychill: la app del editor (se abre en el navegador, corre en la compu). Se elige la pantalla (cámara arriba, juego arriba, cámara en esquina o a medida), los subtítulos (16 estilos, 41 letras, fijos o siguiendo la cara), el gancho y los títulos; la IA muestra un plan con fotos del video final antes de editar. Antes de editar revisa que haya un plan pago de Claude o ChatGPT y estima tiempo y uso del plan; modo Rápido; música y efectos nivelados solos; retoma el video si se cierra. Viene en KIT, Starter y Pro.
+- Requisitos: Windows o Mac; mínimo 4 núcleos, 8 GB de RAM y 15 GB libres, sin placa de video; recomendado 8 núcleos y 16 GB. Con el plan Pro de Claude: unos 5 a 7 videos de 3 minutos cada 5 horas (estimado); Max rinde de 5 a 20 veces más.
 - No hace falta saber editar. La edición se hace en la compu del usuario y no se piden contraseñas de sus cuentas.
 
 ## Planes y precios (pago único, en dólares)
